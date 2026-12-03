@@ -1,0 +1,42 @@
+% ****************************************************************************
+% Testrahmen für Kapitel 2.1.1 – kompiliert das Kapitel eigenständig.
+% Format nach den FBI-Empfehlungen der h_da: A4, Ränder links 3,5 cm,
+% sonst 3 cm, Serifenschrift 11 pt, Zeilenabstand 1,5, Absätze mit Abstand.
+% Übersetzen:  latexmk -pdf kap_2_1_1_standalone.tex
+%   (oder: pdflatex -> biber -> pdflatex -> pdflatex)
+% ****************************************************************************
+\documentclass[paper=a4, fontsize=11pt, parskip=half, numbers=noenddot]{scrreprt}
+
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{csquotes}
+\usepackage{mathptmx}                       % Times (Text und Mathematik)
+\usepackage[left=3.5cm, right=3cm, top=3cm, bottom=3cm,
+            headsep=1cm, footskip=1.5cm]{geometry}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage{siunitx}
+\sisetup{locale=DE}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{literatur.bib}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+% Nur für die Nummerierung 2 / 2.1 / 2.1.1 wie in der Arbeit:
+\setcounter{chapter}{1}
+\chapter{Grundlagen}
+\section{Drohne und Kamera}
+
+\input{kapitel/kap_2_1_1_abbildungsgeometrie}
+
+{\sloppy\printbibliography}
+
+\end{document}

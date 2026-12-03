@@ -19,3 +19,4 @@ kaggle_output/
 
 # Testergebnisse (eval_pipeline.py) - gross wegen Bildern, werden neu erzeugt
 Tests/
+Quellen/32_Szeliski_2022_Computer_Vision_Buch.pdf

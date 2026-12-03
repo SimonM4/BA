@@ -1,0 +1,185 @@
+% ****************************************************************************
+% Abschnitt 2.1.2  Abbildungsgeometrie und Bodenpixelgröße
+% (wird in kapitel/02_grundlagen.tex eingebunden)
+% ****************************************************************************
+
+\subsection{Abbildungsgeometrie und Bodenpixelgröße}
+\label{subsec:abbildungsgeometrie}
+
+Ob ein Kennzeichen aus der Luft erkannt werden kann, hängt wesentlich davon ab,
+wie groß es im Kamerabild abgebildet wird. Diese Größe wird durch die
+Abbildungsgeometrie der Kamera bestimmt. Im Folgenden werden dazu das
+Lochkameramodell, die Umrechnung auf Pixel, die Bodenpixelgröße, englisch \ac{GSD}, und der Einfluss eines schrägen Blickwinkels beschrieben.
+
+Als Modell der Bildentstehung wird in der Computer Vision üblicherweise die
+Lochkamera mit perspektivischer Projektion verwendet~\cite{szeliski2022,torralba2024}.
+Dabei verlaufen alle abbildenden Lichtstrahlen durch einen Punkt, das
+Projektionszentrum~$O$. Die Bildebene liegt im Abstand der Brennweite~$f$ hinter
+dem Projektionszentrum und senkrecht zur optischen Achse
+(Abbildung~\ref{fig:lochkamera}); das Bild entsteht dort um \ang{180} gedreht. Zur
+Vereinfachung wird üblicherweise eine virtuelle Bildebene im gleichen Abstand vor
+dem Projektionszentrum betrachtet, auf der das Bild aufrecht erscheint und die
+Bildkoordinaten dasselbe Vorzeichen wie die Objektkoordinaten
+haben~\cite{torralba2024}. Ein Punkt mit den Kamerakoordinaten $(X, Y, Z)$, wobei
+$Z$ die Entfernung entlang der optischen Achse bezeichnet, wird nach dem
+Strahlensatz auf die Bildkoordinaten in der virtuellen Bildebene
+\begin{equation}
+  x = f\,\frac{X}{Z}, \qquad y = f\,\frac{Y}{Z}
+  \label{eq:projektion}
+\end{equation}
+abgebildet~\cite{szeliski2022}. Die Bildgröße eines Objekts nimmt also umgekehrt
+proportional zu seiner Entfernung ab; die Entfernung selbst lässt sich aus einem
+einzelnen Bild ohne Zusatzinformation wie die bekannte Objektgröße nicht mehr
+bestimmen~\cite{szeliski2022}. Reale Objektive weichen durch Verzeichnung von
+diesem idealen Modell ab~\cite{szeliski2022}. Diese Abweichungen werden in dieser
+Arbeit vernachlässigt.
+
+\begin{figure}[tb]
+  \centering
+  \input{abbildungen/abb_2_1_lochkamera}
+  \caption[Lochkameramodell]{Lochkameramodell. Ein Objekt der Höhe~$H$ im
+    Abstand~$Z$ wird auf dem Sensor mit der Höhe $b = f\,H/Z$ abgebildet (eigene
+    Darstellung nach~\cite{szeliski2022}).}
+  \label{fig:lochkamera}
+\end{figure}
+
+Der Bildsensor tastet die Bildebene in einem regelmäßigen Raster ab. Mit dem
+Pixelabstand~$p$ ergibt sich die Brennweite in Pixeln zu
+$f_{\mathrm{px}} = f/p$; zusammen mit der Lage des Bildhauptpunkts bildet sie im
+vereinfachten Modell mit quadratischen Pixeln und ohne Scherung der Sensorachsen
+die intrinsischen Parameter der Kamera~\cite{szeliski2022,torralba2024}. Ein Objekt
+der Höhe~$H$, das im Abstand~$Z$ senkrecht zur optischen Achse ausgerichtet ist,
+wird auf dem Sensor mit der Höhe $b = f\,H/Z$ abgebildet und erscheint im Bild
+somit mit einer Höhe von
+\begin{equation}
+  N = \frac{f\,H}{Z\,p} = \frac{f_{\mathrm{px}}\,H}{Z}
+  \label{eq:pixelhoehe}
+\end{equation}
+Pixeln. Datenblätter von Drohnenkameras nennen häufig nur den Bildwinkel und eine
+auf das Kleinbildformat umgerechnete Brennweite, nicht jedoch die tatsächliche
+Brennweite und die Pixelgröße. In diesem Fall lässt sich $f_{\mathrm{px}}$ aus dem
+horizontalen Bildwinkel~$\alpha_{\mathrm{H}}$ und der Bildbreite~$W$ in Pixeln
+bestimmen~\cite[Gl.~(2.60)]{szeliski2022}:
+\begin{equation}
+  f_{\mathrm{px}} = \frac{W}{2\tan(\alpha_{\mathrm{H}}/2)}
+  \label{eq:fpx}
+\end{equation}
+
+Gleichung~\eqref{eq:fpx} setzt voraus, dass sich Bildwinkel und Bildbreite auf
+dasselbe Bild beziehen. Wird für Videoaufnahmen nur ein Ausschnitt des Sensors
+verwendet, verringert sich der wirksame Bildwinkel entsprechend, während
+$f_{\mathrm{px}}$ unverändert bleibt; wird das Bild dagegen herunterskaliert oder
+werden benachbarte Pixel zusammengefasst (Binning), sinkt $f_{\mathrm{px}}$ bei
+unverändertem Bildwinkel im selben Verhältnis wie die Bildbreite. Zudem ist zu
+prüfen, ob ein angegebener Bildwinkel horizontal oder diagonal gemeint ist. Bei
+der Weitwinkelkamera der DJI Matrice~4TD etwa passt das angegebene Sichtfeld von
+\ang{82} zur Kleinbildbrennweite von \qty{24}{\milli\metre}~\cite{dji2026dock3}
+nur als diagonaler Bildwinkel: Mit der Kleinbilddiagonale von
+\qty{43.3}{\milli\metre} ergibt sich
+$2\arctan(\qty{43.3}{\milli\metre}/\qty{48}{\milli\metre}) \approx \ang{84}$, mit
+der Kleinbildbreite von \qty{36}{\milli\metre} dagegen nur
+$2\arctan(\qty{36}{\milli\metre}/\qty{48}{\milli\metre}) \approx \ang{74}$. Für
+einen diagonalen Bildwinkel~$\alpha_{\mathrm{D}}$ ist
+Gleichung~\eqref{eq:fpx} mit der Bilddiagonale in Pixeln statt mit~$W$
+anzuwenden; bei einem Seitenverhältnis von 4:3 gilt damit
+$\tan(\alpha_{\mathrm{H}}/2) = \num{0.8}\,\tan(\alpha_{\mathrm{D}}/2)$. Wird
+$\alpha_{\mathrm{D}}$ irrtümlich als horizontaler Bildwinkel eingesetzt, ergibt
+sich $f_{\mathrm{px}}$ um \qty{20}{\percent} zu klein.
+
+Die \acs{GSD} bezeichnet den Abstand der Mittelpunkte zweier
+benachbarter Pixel, gemessen am Boden~\cite{maset2024}. In der drohnengestützten
+Photogrammetrie dient sie als Bezugsgröße für die erreichbare
+Genauigkeit~\cite{colomina2014}. Blickt die Kamera senkrecht auf eine ebene Fläche
+(Nadiraufnahme), sind Bild- und Bodenebene parallel, und der Bildmaßstab ist im
+gesamten Bild konstant; die Maßstabszahl beträgt $h/f$ mit der Flughöhe~$h$ über
+Grund~\cite{maset2024}. Multipliziert mit der Pixelgröße ergibt sich
+\begin{equation}
+  \mathrm{GSD} = \frac{h\,p}{f} = \frac{h}{f_{\mathrm{px}}}
+  \label{eq:gsd}
+\end{equation}
+\cite{maset2024}. Die \acs{GSD} ist dabei ein geometrischer Abtastabstand; wie fein
+Details tatsächlich aufgelöst werden, hängt zusätzlich von Unschärfe, Rauschen und
+Kompression ab~\cite[Abschn.~2.3]{szeliski2022}, deren Einfluss in
+Abschnitt~\ref{sec:simulation} simuliert wird. Analog zur \acs{GSD} beträgt der Abtastabstand in einer Objektebene, die
+im Abstand~$Z$ senkrecht zur optischen Achse liegt, $s_Z = Z/f_{\mathrm{px}}$,
+sodass sich die Pixelhöhe nach Gleichung~\eqref{eq:pixelhoehe} als $N = H/s_Z$
+schreiben lässt. Für ein einzeiliges deutsches Kennzeichen mit einer Höhe von
+$H_{\mathrm{KZ}} = \qty{110}{\milli\metre}$~\cite[Anl.~4]{fzv2023} kann damit für
+jede Kamera und Entfernung abgeschätzt werden, wie viele Pixel für die Erkennung
+zur Verfügung stehen.
+
+Bei Aufnahmen aus der Luft wird ein Kennzeichen in der Regel nicht frontal,
+sondern unter einem Winkel~$\theta$ zwischen Blickrichtung und Flächennormale des
+Kennzeichens gesehen (Abbildung~\ref{fig:schraegblick}). Senkrecht zur
+Blickrichtung ist dann nur noch die projizierte Höhe
+$H_{\mathrm{KZ}}\cos\theta$ wirksam: Das Kennzeichen erscheint in vertikaler
+Richtung gestaucht, während seine Breite bei rein vertikaler Neigung erhalten
+bleibt. Gleichzeitig vergrößert sich bei gegebener Flughöhe die Entfernung zum
+Kennzeichen. Für ein senkrecht stehendes Kennzeichen, das frontal unter dem
+Depressionswinkel~$\theta$ betrachtet wird, stimmt dieser mit dem Winkel zur
+Flächennormale überein. Bezeichnet $h$ den Höhenunterschied zwischen Kamera und
+Kennzeichenmitte, beträgt die Entfernung $D = h/\sin\theta$, sodass aus
+Gleichung~\eqref{eq:pixelhoehe}
+\begin{equation}
+  N = \frac{f_{\mathrm{px}}\,H_{\mathrm{KZ}}\cos\theta}{D}
+    = \frac{f_{\mathrm{px}}\,H_{\mathrm{KZ}}\sin\theta\cos\theta}{h}
+  \label{eq:schraeg}
+\end{equation}
+folgt. Die Pixelhöhe des Kennzeichens hängt damit nicht nur von der Höhe~$h$,
+sondern über den Faktor $\sin\theta\cos\theta$ auch vom Blickwinkel ab. Bei fester
+Höhe~$h$ wird sie für $\theta = \ang{45}$ maximal; bei steilerem Blick überwiegt
+die Stauchung, bei flacherem Blick die zunehmende Entfernung.
+
+Wird das Kennzeichen seitlich versetzt betrachtet, bleibt
+Gleichung~\eqref{eq:schraeg} mit $\theta$ als Depressionswinkel gültig, da die
+Höhenrichtung eines senkrecht stehenden Kennzeichens weiterhin den Winkel
+$\ang{90} - \theta$ mit der Blickrichtung einschließt; verkürzt wird dann nur die
+wirksame Breite. Ist das Kennzeichen selbst um einen Winkel~$\tau$ nach hinten
+geneigt -- beim vorderen Kennzeichen sind bis zu \ang{30}
+zulässig~\cite[\S~12 Abs.~8]{fzv2023} --, wird der Stauchungsfaktor bei frontaler
+Betrachtung zu $\cos(\theta - \tau)$, während $D = h/\sin\theta$ unverändert
+bleibt. Zudem sind Kennzeichen nicht auf dem Boden, sondern am Fahrzeug
+angebracht; beim vorderen Kennzeichen liegt der untere Rand mindestens
+\qty{200}{\milli\metre} über der Fahrbahn~\cite[\S~12 Abs.~8]{fzv2023}. Die
+Flughöhe über Grund ist daher um die Höhe der Kennzeichenmitte größer als~$h$.
+Wird $h$ vereinfachend der Flughöhe gleichgesetzt, wird $N$ unterschätzt, bei
+einer Kennzeichenmitte \qty{0.5}{\metre} über der Fahrbahn um etwa
+\qty{5}{\percent} bei \qty{10}{\metre} und um etwa \qty{1}{\percent} bei
+\qty{50}{\metre} Flughöhe.
+
+\begin{figure}[tb]
+  \centering
+  \input{abbildungen/abb_2_2_schraegblick}
+  \caption[Schräger Blick auf ein senkrecht stehendes Kennzeichen]{Schräger Blick
+    auf ein senkrecht stehendes Kennzeichen aus der Höhe~$h$ über der
+    Kennzeichenmitte. Wirksam ist die projizierte Höhe $H_{\mathrm{KZ}}\cos\theta$
+    in der Entfernung~$D$ (eigene Darstellung).}
+  \label{fig:schraegblick}
+\end{figure}
+
+Gleichung~\eqref{eq:schraeg} beschreibt die Verhältnisse in der Bildmitte, also
+für ein Kennzeichen auf der optischen Achse. Bei Schrägaufnahmen ändert sich der
+Bildmaßstab der Bodenebene über das Bild hinweg; selbst im Bildhauptpunkt
+unterscheidet er sich bei einer Neigung~$\varphi$ der optischen Achse gegen die
+Lotrichtung in Neigungsrichtung (Faktor $1/\cos^2\varphi$) und quer dazu (Faktor
+$1/\cos\varphi$) gegenüber einer Nadiraufnahme aus derselben
+Höhe~\cite{maset2024}. Ist die Kamera auf das Kennzeichen gerichtet, gilt
+$\varphi = \ang{90} - \theta$. Die in der Literatur verbreitete Formel für die \acs{GSD}
+von Schrägbildern beschreibt exakt nur den Maßstab quer zur Neigungsrichtung, und
+die bekannten Formeln gelten nur für eine Neigung um eine einzige
+Achse~\cite{maset2024}. Für das senkrecht stehende Kennzeichen ist dagegen
+Gleichung~\eqref{eq:schraeg} maßgeblich, da nicht die Boden-, sondern die
+Kennzeichenebene abgetastet wird. Außerhalb der Bildmitte wird ein kleines,
+senkrecht zum Sichtstrahl ausgerichtetes Objekt bei verzeichnungsfreier Abbildung
+größer abgebildet als in gleicher Entfernung auf der optischen Achse: Aus
+$x = f\tan\alpha$ folgt in radialer Richtung der Faktor $1/\cos^2\alpha$ und quer
+dazu $1/\cos\alpha$, wobei $\alpha$ der Winkel zwischen Sichtstrahl und optischer
+Achse ist. Gleichung~\eqref{eq:schraeg}, angewendet auf den Sichtstrahl zum
+Kennzeichen, ist dort daher eine konservative Abschätzung. Da ein Kennzeichen nur
+einen kleinen Teil des Bildes einnimmt, wird für die Betrachtungen in dieser
+Arbeit ein lokal konstanter Maßstab angenommen.
+
+Die effektive Pixelhöhe des Kennzeichens ist somit die Größe, über die Auflösung,
+Entfernung und Blickwinkel gemeinsam auf die Erkennbarkeit wirken. Sie bildet die
+Grundlage für die Simulation in Abschnitt~\ref{sec:simulation} und für die Ableitung
+der Flughöhe in Kapitel~\ref{ch:flughoehe}.

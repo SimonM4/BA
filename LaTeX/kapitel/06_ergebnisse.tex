@@ -1,0 +1,63 @@
+% ****************************************************************************
+% Kapitel 6  Ergebnisse
+% ****************************************************************************
+\chapter{Ergebnisse}
+\label{ch:ergebnisse}
+
+\hinweis{Umfang: ca.~9~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Ergebnisse
+  werden zunächst je Stufe, dann für die Gesamtpipeline und die simulierten
+  Bedingungen dargestellt. Nur beschreiben, noch nicht interpretieren.}
+
+\section{Fahrzeugdetektion}
+\label{sec:ergebnis-fahrzeug}
+
+\hinweis{mAP50 / mAP50-95 auf VisDrone test-dev, Beispielbilder.}
+
+\section{Kennzeichendetektion}
+\label{sec:ergebnis-kennzeichen}
+
+\hinweis{mAP50 / mAP50-95 auf der Testmenge, Einfluss der Kennzeichengröße.}
+
+\section{Zeichenerkennung}
+\label{sec:ergebnis-zeichen}
+
+\hinweis{\begin{itemize}
+  \item Validierungsgenauigkeit, Exact Match und CER auf echten deutschen
+    Kennzeichen, Vergleich beider Trainingsläufe, typische Fehler
+  \item Hier Tabelle einfügen: \enquote{Vergleich der beiden Trainingsläufe der
+    Zeichenerkennung}. Beschriftung von Tabellen steht über, von Abbildungen unter
+    dem Objekt.
+\end{itemize}}
+
+\section{Gesamtpipeline}
+\label{sec:ergebnis-gesamt}
+
+\hinweis{Ergebnisse auf vollständigen Bildern, Fehlerfortpflanzung zwischen den
+  Stufen.}
+
+\section{Einfluss der simulierten Drohnenbedingungen}
+\label{sec:ergebnis-simulation}
+
+\hinweis{Überleitung: Kernergebnis der Arbeit.}
+
+\subsection{Auflösung}
+\label{subsec:ergebnis-aufloesung}
+
+\hinweis{Erkennungsrate über der Kennzeichenhöhe in Pixeln; Mindest-Pixelhöhe nach
+  dem Zuverlässigkeitskriterium.}
+
+\subsection{Blickwinkel}
+\label{subsec:ergebnis-winkel}
+
+\hinweis{Erkennungsrate über dem Winkel; maximaler zulässiger Winkel.}
+
+\subsection{Bildqualität}
+\label{subsec:ergebnis-bildqualitaet}
+
+\hinweis{Einfluss von Unschärfe und JPEG-Kompression; Kombination mit geringer
+  Auflösung.}
+
+\section{Laufzeit}
+\label{sec:ergebnis-laufzeit}
+
+\hinweis{Inferenzzeiten je Stufe; Einschätzung der Echtzeitfähigkeit.}

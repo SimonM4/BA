@@ -1,0 +1,25 @@
+%*******************************************************
+% Acronyms
+%*******************************************************
+\automark[section]{chapter}
+\renewcommand{\chaptermark}[1]{\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace\spacedlowsmallcaps{#1}}}
+\refstepcounter{dummy}
+\pdfbookmark[0]{Abk\"{u}rzungsverzeichnis}{abkuerzungsverzeichnis}
+\markboth{\spacedlowsmallcaps{Abk\"{u}rzungsverzeichnis}}{\spacedlowsmallcaps{Abk\"{u}rzungsverzeichnis}}
+\chapter*{\condENGLISH{Acronyms}{Abk\"{u}rzungsverzeichnis}}
+
+% Abkürzungen hier eintragen (alphabetisch). Im Verzeichnis erscheinen nur
+% Abkürzungen, die im Text mit \ac{}, \acs{} oder \acl{} verwendet werden.
+\begin{acronym}[DSGVO]
+  \acro{ALPR}{Automatic License Plate Recognition}
+  \acro{CER}{Character Error Rate}
+  \acro{CNN}{Convolutional Neural Network}
+  \acro{DSGVO}{Datenschutz-Grundverordnung}
+  \acro{GSD}{Ground Sampling Distance}
+  \acro{IoU}{Intersection over Union}
+  \acro{mAP}{mean Average Precision}
+  \acro{OCR}{Optical Character Recognition}
+  \acro{UAV}{Unmanned Aerial Vehicle}
+  \acro{YOLO}{You Only Look Once}
+\end{acronym}

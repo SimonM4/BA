@@ -1,0 +1,88 @@
+% ****************************************************************************
+% Kapitel 4  Methodik
+% ****************************************************************************
+\chapter{Methodik}
+\label{ch:methodik}
+
+\hinweis{Umfang: ca.~10~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Dieses
+  Kapitel beschreibt Konzept, Daten, Training und Versuchsdesign.}
+
+\section{Gesamtkonzept der dreistufigen Pipeline}
+\label{sec:konzept}
+
+\hinweis{\begin{itemize}
+  \item Stufe~1: Fahrzeugdetektion (YOLO26n), Stufe~2: Kennzeichendetektion
+    (YOLO26n), Stufe~3: Segmentierung + Zeichen-CNN + Syntaxprüfung
+  \item Video: Objektverfolgung (IoU-Tracking) und Mehrheitsentscheid über mehrere
+    Bilder
+  \item Hier Abbildung einfügen: \enquote{Aufbau der dreistufigen
+    Erkennungspipeline (eigene Darstellung)}
+\end{itemize}}
+
+\section{Datensätze}
+\label{sec:datensaetze}
+
+\hinweis{Überleitung: Für jede Stufe wird ein eigener Datensatz verwendet.}
+
+\subsection{VisDrone für die Fahrzeugdetektion}
+\label{subsec:visdrone}
+
+\hinweis{Umfang, Klassen, Aufteilung Train/Val/Test-dev, Umwandlung ins YOLO-Format
+  [3].}
+
+\subsection{Kennzeichendatensätze für die Kennzeichendetektion}
+\label{subsec:kennzeichendaten}
+
+\hinweis{Herkunft der Datensätze, Vereinheitlichung der Labels, Aufteilung.}
+
+\subsection{Synthetische Zeichendaten und deutsche Testkennzeichen}
+\label{subsec:testkennzeichen}
+
+\hinweis{\begin{itemize}
+  \item Erzeugung synthetischer Zeichen und Kennzeichen; Negativbeispiele
+    (\enquote{kein Zeichen})
+  \item Testmenge: nur deutsche Kennzeichen mit manuell erfasstem Klartext; Größe
+    der Testmenge offen nennen
+\end{itemize}}
+
+\section{Training}
+\label{sec:training}
+
+\hinweis{Überleitung: Unterschiedliche Trainingsstrategien je Stufe.}
+
+\subsection{Stufe 1 und 2: Transfer Learning mit YOLO26n}
+\label{subsec:training-yolo}
+
+\hinweis{Hyperparameter (Epochen, Bildgröße, Batch), Augmentierung, Hardware.}
+
+\subsection{Stufe 3: Zeichen-CNN mit Drohnen-Augmentierung}
+\label{subsec:training-cnn}
+
+\hinweis{\begin{itemize}
+  \item Architektur (ca.~0,32~Mio. Parameter, 37~Klassen inkl. \enquote{kein
+    Zeichen})
+  \item Augmentierung: Verkleinerung auf 10--28~px, Unschärfe, Rauschen, JPEG,
+    affine Verzerrung, Strichstärke
+  \item Zwei Trainingsläufe (CPU 15~Epochen, Kaggle-GPU 60~Epochen)
+\end{itemize}}
+
+\section{Simulation von Drohnenbedingungen}
+\label{sec:simulation}
+
+\hinweis{\begin{itemize}
+  \item Auflösung: Herunterskalieren auf definierte Kennzeichenhöhen in Pixeln
+  \item Blickwinkel: perspektivische Stauchung um $\cos\theta$ in definierten
+    Winkelschritten (Geometrie: Abschnitt~\ref{subsec:abbildungsgeometrie})
+  \item Bildqualität: Gauß-Unschärfe und JPEG-Kompressionsstufen
+  \item Begründung der gewählten Stufen und Grenzen der Simulation
+\end{itemize}}
+
+\section{Versuchsdesign und Definition von Zuverlässigkeit}
+\label{sec:versuchsdesign}
+
+\hinweis{\begin{itemize}
+  \item Festlegung eines messbaren Kriteriums, z.\,B. \enquote{Exact-Match-Rate
+    $\geq X$\,\% bzw. CER $\leq Y$\,\%} -- mit Begründung; Konfidenzintervall nach
+    Wilson [19], Vergleich zweier Modelle nach McNemar [20]
+  \item Getrennte Bewertung jeder Stufe und der Gesamtpipeline
+\end{itemize}}

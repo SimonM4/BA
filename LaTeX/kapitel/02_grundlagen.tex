@@ -1,0 +1,176 @@
+% ****************************************************************************
+% Kapitel 2  Grundlagen
+% ****************************************************************************
+\chapter{Grundlagen}
+\label{ch:grundlagen}
+
+\hinweis{Umfang: ca.~10~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Dieses
+  Kapitel stellt die technischen und fachlichen Grundlagen vor, die für das
+  Verständnis der Pipeline und der Auswertung notwendig sind.}
+
+\section{Drohnen und Kameratechnik}
+\label{sec:drohnen-kamera}
+
+\hinweis{Überleitung: Für die spätere Ableitung der Flughöhe werden die
+  Kameraeigenschaften und die Abbildungsgeometrie benötigt.}
+
+\subsection{DJI Matrice 4TD}
+\label{subsec:matrice}
+
+\hinweis{\begin{itemize}
+  \item Technische Daten der Kameras (Sensorgröße, Auflösung, Brennweiten,
+    Zoomstufen) -- Quelle: offizielles Datenblatt von DJI [5]
+  \item Relevante rechtliche Rahmenbedingungen für Flughöhen (EU-Drohnenverordnung
+    [29], LuftVO) kurz nennen
+\end{itemize}}
+
+% Abschnitt 2.1.2 (bereits geschrieben)
+\input{kapitel/02_grundlagen_abbildungsgeometrie}
+
+\section{Deutsche Kfz-Kennzeichen}
+\label{sec:kennzeichen}
+
+Ob ein Kennzeichen automatisch erkannt werden kann, hängt auch davon ab, welche
+Zeichen es enthalten darf, wie diese angeordnet sind und in welcher Größe sie
+aufgebracht werden. Für Deutschland sind diese Eigenschaften in der
+Fahrzeug-Zulassungsverordnung (FZV) verbindlich festgelegt~\cite{fzv2023}. Im
+Folgenden werden Aufbau, Gestaltung und Schrift der Kennzeichen beschrieben.
+Daraus werden Folgerungen für die automatische Erkennung abgeleitet.
+
+\paragraph{Aufbau.}
+Das Kennzeichen dient der Identifizierung des Halters. Es besteht aus einem
+Unterscheidungszeichen mit ein bis drei Buchstaben für den Verwaltungsbezirk, in
+dem das Fahrzeug zugelassen ist, und aus einer fahrzeugbezogenen
+Erkennungsnummer~\cite[§~9 Abs.~1]{fzv2023}. Die Erkennungsnummer setzt sich aus
+einer Gruppe von einem oder zwei Buchstaben und einer Zahlengruppe zusammen. Die
+Zahlengruppe umfasst die Werte 1 bis 9999, sodass sie ein- bis vierstellig ist
+und nicht mit einer Null beginnt. In der Erkennungsnummer sind die Umlaute Ä, Ö
+und Ü ausgeschlossen~\cite[Anl.~1]{fzv2023}. Insgesamt darf ein Kennzeichen
+höchstens acht Stellen umfassen~\cite[Anl.~4 Abschn.~1 Nr.~4]{fzv2023}. Ein
+Kennzeichen wie \enquote{DA-AB 1234} schöpft diese Länge mit zwei, zwei und vier
+Stellen vollständig aus.
+
+Neben dem allgemeinen Kennzeichen gibt es Sonderformen. Oldtimerkennzeichen
+tragen hinter der Erkennungsnummer den Kennbuchstaben \enquote{H}%
+~\cite[§~10 Abs.~1]{fzv2023}, Kennzeichen elektrisch betriebener Fahrzeuge den
+Kennbuchstaben \enquote{E}~\cite[§~11 Abs.~2]{fzv2023}. Beide Kennbuchstaben
+werden ohne Leerzeichen in derselben Schriftart angefügt. Dafür sinkt die
+zulässige Zahl der übrigen Stellen, beim einzeiligen Oldtimerkennzeichen
+z.\,B. auf sieben~\cite[Anl.~4 Abschn.~4 und~5a]{fzv2023}. Saisonkennzeichen
+geben hinter der Erkennungsnummer in einem eigenen Feld den Betriebszeitraum in
+Monaten an~\cite[§~10 Abs.~3, Anl.~4 Abschn.~5]{fzv2023}. Darüber hinaus gibt es
+Kennzeichen mit abweichendem Aufbau. Kurzzeit- und rote Kennzeichen haben eine
+rein numerische, mit \enquote{03} bis \enquote{07} beginnende
+Erkennungsnummer~\cite[§§~41--43]{fzv2023}. Dienstfahrzeuge von Bund und Ländern
+führen eigene Unterscheidungszeichen wie \enquote{Y} für die
+Bundeswehr~\cite[Anl.~2]{fzv2023}. Diese Sonderfälle werden in dieser Arbeit
+nicht betrachtet.
+
+\paragraph{Gestaltung und Abmessungen.}
+Unterscheidungszeichen und Erkennungsnummer werden in schwarzer Schrift auf
+weißem, schwarz gerandetem Grund aufgebracht~\cite[§~12 Abs.~1]{fzv2023}. Das
+Kennzeichenschild muss reflektieren und der Norm DIN~74069 entsprechen. Es darf
+weder spiegeln noch verdeckt oder verschmutzt sein~\cite[§~12 Abs.~2]{fzv2023}.
+Einzeilige Kennzeichen sind höchstens \qty{520}{\milli\metre} breit und
+\qty{110}{\milli\metre} hoch, zweizeilige höchstens \qty{340}{\milli\metre} breit
+und \qty{200}{\milli\metre} hoch~\cite[Anl.~4 Abschn.~1 Nr.~1]{fzv2023}. Am
+linken Rand befindet sich das Euro-Feld mit Sternenkranz und dem
+Nationalitätszeichen \enquote{D}~\cite[Anl.~4 Abschn.~1 Nr.~3]{fzv2023}. Hinzu
+kommen Felder für die Prüf- und Stempelplaketten, die zwischen
+Unterscheidungszeichen und Erkennungsnummer liegen%
+~\cite[Anl.~4 Abschn.~1 Nr.~6]{fzv2023}. Die Betrachtungen dieser Arbeit
+beziehen sich auf einzeilige Kennzeichen.
+
+\paragraph{Schrift.}
+Die Beschriftung erfolgt in der fälschungserschwerenden Schrift
+(FE-Schrift)~\cite[Anl.~4 Abschn.~1 Nr.~2.1]{fzv2023}. Sie gibt es als
+Mittelschrift und als Engschrift, beide mit einer Schrifthöhe von
+\qty{75}{\milli\metre}~\cite[Anl.~4 Abschn.~1 Nr.~2.2]{fzv2023}. Grundsätzlich
+ist die Mittelschrift zu verwenden. Nur wenn die zulässige Länge des Kennzeichens
+dafür nicht ausreicht, darf für einzelne Zeichengruppen die schmalere Engschrift
+eingesetzt werden~\cite[Anl.~4 Abschn.~1 Nr.~4]{fzv2023}. Die Schrift nimmt
+damit etwa \qty{68}{\percent} der Schildhöhe ein (\qty{75}{\milli\metre} von
+\qty{110}{\milli\metre}). Für ein Kennzeichen, das nach
+Gleichung~\eqref{eq:pixelhoehe} mit 20~Pixeln Höhe abgebildet wird, ergibt sich
+daraus eine Zeichenhöhe von rund 14~Pixeln. Bei Engschrift stehen zudem in
+horizontaler Richtung weniger Pixel je Zeichen zur Verfügung.
+
+\paragraph{Folgerungen für die Erkennung.}
+Aus den Vorgaben der FZV ergeben sich drei Eigenschaften, die die automatische
+Erkennung unterstützen:
+\begin{itemize}
+  \item \textbf{Begrenzter Zeichenvorrat:} In der Erkennungsnummer kommen nur die
+    26~Buchstaben A--Z und die zehn Ziffern vor. Die Zeichenerkennung lässt sich
+    daher als Klassifikation mit einer festen, kleinen Zahl von Klassen
+    formulieren.
+  \item \textbf{Feste Syntax:} Ein allgemeines Kennzeichen folgt dem Muster aus
+    ein bis drei Buchstaben, ein bis zwei Buchstaben und einer ein- bis
+    vierstelligen Zahl ohne führende Null, optional ergänzt um \enquote{H} oder
+    \enquote{E}, mit höchstens acht Stellen. Damit ist für jede Position
+    festgelegt, ob dort ein Buchstabe oder eine Ziffer stehen muss. Optisch
+    ähnliche Zeichenpaare wie O/0, I/1, B/8 oder S/5 lassen sich so anhand ihrer
+    Position auflösen. Lesungen, die das Muster verletzen, können als fehlerhaft
+    verworfen werden.
+  \item \textbf{Trennung der Gruppen:} Die Grenze zwischen Unterscheidungszeichen
+    und Buchstabengruppe lässt sich aus der Zeichenfolge allein nicht bestimmen.
+    \enquote{B-AB 12} und \enquote{BA-B 12} bestehen aus denselben Zeichen. Für
+    eine eindeutige Lesung muss daher der räumliche Abstand im Bild ausgewertet
+    werden, der durch die Plakettenfelder entsteht.
+\end{itemize}
+Diese Eigenschaften werden in der Zeichenerkennung und der syntaxgestützten
+Dekodierung der entwickelten Pipeline genutzt
+(Abschnitt~\ref{sec:konzept}). % TODO: Verweis prüfen – im Originaltext stand „Abschnitt 4.4“
+
+\section{Objekterkennung mit neuronalen Netzen}
+\label{sec:objekterkennung}
+
+\hinweis{Überleitung: Stufe~1 und~2 der Pipeline sind Objektdetektoren, Stufe~3 ein
+  Klassifikator.}
+
+\subsection{Faltungsnetze}
+\label{subsec:cnn}
+
+\hinweis{Faltung, Pooling, Aktivierung, Klassifikationskopf; LeNet als historische
+  Grundlage [18].}
+
+\subsection{Ein- und zweistufige Detektoren}
+\label{subsec:detektoren}
+
+\hinweis{Zweistufig: Faster R-CNN (Ren et~al., im Quellenordner als
+  \texttt{1506.01497v3.pdf}, noch ohne Nummer); einstufig: YOLO [16]; Vor- und
+  Nachteile bezüglich Geschwindigkeit und Genauigkeit.}
+
+\subsection{Die YOLO-Familie und YOLO26}
+\label{subsec:yolo}
+
+\hinweis{\begin{itemize}
+  \item Entwicklung von YOLOv1 bis YOLO26 [16], [17]; Übersichtsarbeiten und
+    Mosaic-Augmentierung (YOLOv4) liegen noch nicht im Quellenordner
+  \item Besonderheiten von YOLO26 (u.\,a. NMS-freie Inferenz) [17] und Wahl der
+    Variante \enquote{n} wegen geringer Rechenanforderungen
+\end{itemize}}
+
+\subsection{Transfer Learning}
+\label{subsec:transfer}
+
+\hinweis{Vortrainierte COCO-Gewichte als Ausgangspunkt; Begründung bei begrenzten
+  Daten.}
+
+\section{Zeichenerkennung}
+\label{sec:zeichenerkennung}
+
+\hinweis{\begin{itemize}
+  \item Segmentierungsbasierte Einzelzeichenerkennung vs.\ sequenzielle Erkennung
+    (CRNN; Quelle noch nicht im Quellenordner)
+  \item Begründung der gewählten Variante (Segmentierung + CNN)
+\end{itemize}}
+
+\section{Bewertungsmetriken}
+\label{sec:metriken}
+
+\hinweis{\begin{itemize}
+  \item Detektion: IoU, Precision, Recall, mAP50, mAP50-95
+  \item Zeichenerkennung: Exact-Match-Rate, Character Error Rate
+    (Levenshtein-Distanz [21] / Zeichenanzahl)
+  \item Laufzeit: Inferenzzeit pro Bild bzw. Bilder pro Sekunde
+\end{itemize}}

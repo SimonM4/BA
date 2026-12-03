@@ -1,0 +1,47 @@
+% Abbildung 2.2: Schräger Blick auf ein senkrecht stehendes Kennzeichen
+% (TikZ, benötigt \usetikzlibrary{arrows.meta,calc})
+% Geometrie exakt: D = h/sin(theta), rote Strecke = H_KZ*cos(theta),
+% senkrecht zum Sichtstrahl durch die Kennzeichenmitte. Kennzeichen überhöht.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>={Stealth[length=2.2mm]}]
+  \pgfmathsetmacro{\th}{40}                 % Depressionswinkel theta
+  \pgfmathsetmacro{\h}{4.45}                % Höhe über der Kennzeichenmitte
+  \pgfmathsetmacro{\yc}{1.15}               % Höhe der Kennzeichenmitte über Grund
+  \pgfmathsetmacro{\Hp}{1.3}                % Kennzeichenhöhe (überhöht)
+  \pgfmathsetmacro{\yk}{\yc+\h}             % Kamerahöhe über Grund
+  \pgfmathsetmacro{\X}{\h/tan(\th)}         % horizontaler Abstand
+  \pgfmathsetmacro{\L}{\Hp*cos(\th)/2}      % halbe projizierte Höhe
+  \coordinate (K) at (0,\yk);
+  \coordinate (M) at (\X,\yc);
+  % Boden
+  \draw[thick] (-1.6,0) -- (\X+3.3,0);
+  \node[gray, anchor=north west] at (-1.5,-0.1) {Boden};
+  % Fahrzeug (angedeutet)
+  \filldraw[fill=gray!8, draw=gray!60] (\X+0.22,0.38) rectangle (\X+3.0,2.35);
+  \filldraw[fill=gray!20, draw=gray!60] (\X+2.3,0.3) circle (0.3);
+  \node[gray, anchor=north east] at (\X+2.95,2.3) {Fahrzeug};
+  % Kennzeichen
+  \filldraw[fill=gray!30, draw=black] (\X,\yc-\Hp/2) rectangle (\X+0.22,\yc+\Hp/2);
+  \node[anchor=west] at (\X+0.3,\yc-\Hp/2+0.15) {$H_{\mathrm{KZ}}$};
+  \node[gray, anchor=north] at (\X+0.11,-0.1) {Kennzeichen};
+  % Kamera
+  \filldraw[fill=gray!30, draw=black, rounded corners=2pt] (-0.4,\yk-0.16) rectangle (0.4,\yk+0.16);
+  \node[anchor=south] at (0,\yk+0.2) {Kamera};
+  % Horizontale durch die Kamera und Winkel theta
+  \draw[gray, dashed] (0.4,\yk) -- (2.7,\yk);
+  \draw (K) ++(1.4,0) arc[start angle=0, end angle=-\th, radius=1.4];
+  \node at ($(K)+(-\th/2:1.75)$) {$\theta$};
+  % Höhe der Kennzeichenmitte und h
+  \draw[gray!70, dashed] (0,\yc) -- (M);
+  \node[gray, anchor=north west, font=\footnotesize] at (0.1,\yc-0.02) {Höhe der Kennzeichenmitte};
+  \draw[<->, dashed] (0,\yk-0.2) -- node[left] {$h$} (0,\yc);
+  % Sichtstrahlen
+  \draw[gray] (K) -- (\X,\yc+\Hp/2);
+  \draw[gray] (K) -- (\X,\yc-\Hp/2);
+  \draw[thick] (K) -- (M);
+  \node[anchor=south west] at ($(K)!0.55!(M)+(0.15,0.25)$) {$D = h/\sin\theta$};
+  % projizierte Höhe H_KZ cos(theta)
+  \draw[line width=2.5pt, red!75!black]
+    ($(M)+({-\L*sin(\th)},{-\L*cos(\th)})$) -- ($(M)+({\L*sin(\th)},{\L*cos(\th)})$);
+  \node[red!75!black, anchor=west] at ($(M)+({\L*sin(\th)+0.1},{\L*cos(\th)+0.05})$)
+    {$H_{\mathrm{KZ}}\cos\theta$};
+\end{tikzpicture}

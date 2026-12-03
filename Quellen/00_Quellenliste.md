@@ -1,5 +1,6 @@
 # Quellen des Exposés – Lesestand (Stand 12.11.2026)
 
+Aktualisiert 30.11.2026: Status je Quelle mit ✅ bzw. → markiert. Nummern unverändert.
 Nummern = Literaturverzeichnis des Exposés [1]–[29]. arXiv-Dateien sind Preprints; zitiert wird die veröffentlichte Fassung (DOI im Exposé).
 
 ## Im Ordner vorhanden (17)
@@ -24,17 +25,26 @@ Nummern = Literaturverzeichnis des Exposés [1]–[29]. arXiv-Dateien sind Prepr
 | 29 | 29_EU_2019-947_Betrieb_unbemannter_Luftfahrzeuge.pdf | UAS.OPEN.010: 120 m |
 
 ## Selbst herunterladen (frei, aber nicht automatisch abrufbar)
-- [1] Shashirangana et al. 2021, IEEE Access (Open Access): https://doi.org/10.1109/ACCESS.2020.3047929 → auf der IEEE-Seite „PDF“ klicken.
-- [18] LeCun et al. 1998 (Autorenseite): http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf
+- [1] Shashirangana et al. 2021, IEEE Access (Open Access): https://doi.org/10.1109/ACCESS.2020.3047929 → auf der IEEE-Seite „PDF“ klicken. ✅ vorhanden (01_Shashirangana_2021_ALPR_Survey.pdf)
+- [18] LeCun et al. 1998 (Autorenseite): http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf ✅ vorhanden seit 30.11.2026 (18_LeCun_1998_Gradient-Based_Learning.pdf, IEEE-Fassung)
 
 ## Über die h_da-Bibliothek (Lizenz/VPN bzw. Shibboleth-Login, oder Ausleihe/Fernleihe)
-- [8] Mokayed et al. 2021, Pattern Recognition Letters 148 – https://doi.org/10.1016/j.patrec.2021.05.002
-- [9] Maisuria et al. 2024, Springer LNNS – https://doi.org/10.1007/978-981-97-6995-7_11
-- [11] Hartley & Zisserman, Multiple View Geometry, 2. Aufl. 2004 (Buch)
-- [12] Colomina & Molina 2014, ISPRS J. 92 – https://doi.org/10.1016/j.isprsjprs.2014.02.013
-- [13] Johnson 1958, Image Intensifier Symposium, AD 220160 (alter Bericht; Fernleihe/DTIC)
-- [14] IEC 62676-4:2014 (Norm; über Normendatenbank der Bibliothek, falls lizenziert)
-- [15] Gonzalez & Woods, Digital Image Processing, 4. Aufl. 2018 (Buch)
-- [19] Wilson 1927, JASA 22 – https://doi.org/10.1080/01621459.1927.10502953
-- [20] McNemar 1947, Psychometrika 12 – https://doi.org/10.1007/BF02295996
-- [21] Levenshtein 1966, Soviet Physics Doklady 10 (Fernleihe)
+- [8] Mokayed et al. 2021, Pattern Recognition Letters 148 – https://doi.org/10.1016/j.patrec.2021.05.002 ✅ vorhanden seit 30.11.2026 (08_Mokayed_2021_DCT-PCM_Drone_LP.pdf)
+- [9] Maisuria et al. 2024, Springer LNNS – https://doi.org/10.1007/978-981-97-6995-7_11 ✅ vorhanden seit 30.11.2026 (09_Maisuria_2024_D-ALPR.pdf, nur das Kapitel S. 139–151)
+- [11] Hartley & Zisserman, Multiple View Geometry, 2. Aufl. 2004 (Buch) → such_da: gedruckt, ausleihbar (Zentralbibliothek)
+- [12] Colomina & Molina 2014, ISPRS J. 92 – https://doi.org/10.1016/j.isprsjprs.2014.02.013 ✅ vorhanden seit 30.11.2026 (12_Colomina_Molina_2014_UAS_Photogrammetry.pdf, Open Access)
+- [13] Johnson 1958, Image Intensifier Symposium, AD 220160 (alter Bericht; Fernleihe/DTIC) → such_da: nicht vorhanden → Fernleihe
+- [14] IEC 62676-4:2014 (Norm; über Normendatenbank der Bibliothek, falls lizenziert) → such_da: über VDE NormenBibliothek (online, Login „Hochschule Darmstadt“)
+- [15] Gonzalez & Woods, Digital Image Processing, 4. Aufl. 2018 (Buch) → such_da: 4. Aufl. gedruckt, ausleihbar (Zentralbibliothek)
+- [19] Wilson 1927, JASA 22 – https://doi.org/10.1080/01621459.1927.10502953 → such_da: JASA als eJournal (Taylor & Francis), Login „Hochschule Darmstadt“ nötig
+- [20] McNemar 1947, Psychometrika 12 – https://doi.org/10.1007/BF02295996 ✅ vorhanden seit 30.11.2026 (20_McNemar_1947_Correlated_Proportions.pdf)
+- [21] Levenshtein 1966, Soviet Physics Doklady 10 (Fernleihe) → such_da: nicht vorhanden → Fernleihe
+
+## Bachelorarbeit – Kap. 1.1.1 Abbildungsgeometrie und Bodenauflösung (ergänzt 30.11.2026)
+Benötigt: [11] Hartley & Zisserman 2004 (Lochkamera, Projektion, cos θ), [12] Colomina & Molina 2014 (GSD im UAS-Kontext) – beide oben gelistet; [12] seit 30.11.2026 vorhanden, [11] ausleihen – sowie neu:
+- [30] T. Luhmann, S. Robson, S. Kyle, J. Boehm, Close-Range Photogrammetry and 3D Imaging, 3. Aufl., De Gruyter, 2019 – Bildmaßstab/GSD-Formel → fehlt, Buch ausleihen (Datei 30_Luhmann_2019_Close-Range_Photogrammetry_FEHLT_Buch.txt) → such_da: englische Ausgabe nicht vorhanden; Alternative: Luhmann, Nahbereichsphotogrammetrie, 4. Aufl., Wichmann 2018 (ausleihbar)
+
+## Neu für Kap. 2.1.1 Abbildungsgeometrie und Bodenauflösung (ergänzt 30.11.2026, frei bzw. über h_da zugänglich)
+- [31] E. Maset, A. Fusiello, „Scales of oblique photographs updated“, ISPRS Journal of Photogrammetry and Remote Sensing, vol. 207, pp. 198–202, 2024, doi:10.1016/j.isprsjprs.2023.12.003. → frei: Postprint der Autoren https://fusiello.github.io/papers/photo24.pdf ✅ vorhanden seit 30.11.2026 (31_Maset_Fusiello_2024_Scales_Oblique_Photographs.pdf, Postprint der Autoren mit Errata; zitiert wird die Verlagsfassung). Inhalt: GSD bei Nadir- und Schrägaufnahmen, exakte Maßstabsformeln abhängig vom Neigungswinkel (cos-Terme) – Beleg für GSD-Definition und Schrägblick.
+- [32] R. Szeliski, Computer Vision: Algorithms and Applications, 2. Aufl., Springer (Texts in Computer Science), Cham, 2022, doi:10.1007/978-3-030-34372-9. → frei: Autorenfassung (Final Draft) https://szeliski.org/Book/ ; Verlagsfassung über SpringerLink (h_da-Lizenz). Kap. 2 „Image formation“: perspektivische Projektion, Lochkamera, Kameramatrix – Ersatz/Ergänzung zu [11], solange das Buch nicht ausgeliehen ist. ✅ vorhanden seit 30.11.2026 (Verlagsfassung über SpringerLink/h_da): 32_Szeliski_2022_Computer_Vision_Buch.pdf und 32_Szeliski_2022_Kap02_Image_Formation.pdf (Kap. 2, für 2.1.1).
+- [33] A. Torralba, P. Isola, W. T. Freeman, Foundations of Computer Vision, MIT Press, Cambridge, MA, 2024. → frei online: https://visionbook.mit.edu/ (Kap. 5 „Imaging“, Kap. 39 „Camera Modeling and Calibration“) – Lochkameramodell und Projektion. ✅ als PDF gesichert am 30.11.2026 (Webseiten-Druck): 33_Torralba_2024_FoundationsCV_Kap05_Imaging.pdf, 33_Torralba_2024_FoundationsCV_Kap39_Camera_Modeling.pdf (Online-Quelle, Zugriffsdatum 30.11.2026 angeben).

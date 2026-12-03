@@ -1,0 +1,56 @@
+% ****************************************************************************
+% ba-einstellungen.tex – Ergänzungen zum h_da-Template für diese Arbeit
+% (wird in thesis.tex nach den beiden Template-Konfigurationen geladen)
+% ****************************************************************************
+
+% ----------------------------------------------------------------------------
+% 1. Zusätzliche Pakete
+% ----------------------------------------------------------------------------
+\usepackage{siunitx}                 % Zahlen und Einheiten: \qty{110}{\milli\metre}, \ang{45}
+\sisetup{locale=DE}                  % Dezimalkomma, deutsche Abstände
+\usepackage{tikz}                    % eigene Abbildungen (Ordner abbildungen/)
+\usetikzlibrary{arrows.meta,calc}
+
+% ----------------------------------------------------------------------------
+% 2. Arbeitshinweise aus der Gliederung (graue Kästen)
+%    Vor der Abgabe ausblenden:  \hinweisefalse
+% ----------------------------------------------------------------------------
+\newif\ifhinweise
+\hinweisetrue
+\newcommand{\hinweis}[1]{%
+  \ifhinweise
+    \par\medskip\noindent
+    \colorbox{black!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\color{black!60}\textit{Hinweis:} #1}}%
+    \par\medskip
+  \fi}
+
+% ----------------------------------------------------------------------------
+% 3. Feste Quellennummern
+%    Jede Quelle trägt in literatur.bib ihre Nummer aus dem Quellen-Ordner
+%    (Feld  shorthand = {12}).  Diese Nummer erscheint im Text und im
+%    Literaturverzeichnis; sortiert wird ebenfalls nach ihr. Nummern werden
+%    nie neu vergeben – neue Quellen bekommen die nächste freie Nummer.
+% ----------------------------------------------------------------------------
+\DeclareSortingTemplate{quellennummer}{%
+  \sort{\field[padside=left,padwidth=4,padchar=0]{shorthand}}%
+  \sort{\citeorder}}
+\ExecuteBibliographyOptions{sorting=quellennummer}
+
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{%
+        \iffieldundef{shorthand}
+          {\printfield{labelprefix}\printfield{labelnumber}}
+          {\printfield{shorthand}}}}
+     {\setlength{\labelwidth}{\shorthandwidth}%
+      \ifdimless{\labelwidth}{\labelnumberwidth}
+        {\setlength{\labelwidth}{\labelnumberwidth}}{}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}}%
+      \renewcommand*{\makelabel}[1]{\hss##1}}
+  {\endlist}
+  {\item}

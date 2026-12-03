@@ -1,0 +1,2 @@
+T. Luhmann, S. Robson, S. Kyle, J. Boehm: Close-Range Photogrammetry and 3D Imaging, 3. Aufl., De Gruyter, 2019.
+Fehlt noch: Buch über h_da-Bibliothek ausleihen. Benötigt für Kap. 1.1.1 (GSD-Formel, Bildmaßstab).
