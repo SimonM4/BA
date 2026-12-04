@@ -8,118 +8,61 @@
   Kapitel stellt die technischen und fachlichen Grundlagen vor, die für das
   Verständnis der Pipeline und der Auswertung notwendig sind.}
 
-\section{Drohnen und Kameratechnik}
-\label{sec:drohnen-kamera}
-
-\hinweis{Überleitung: Für die spätere Ableitung der Flughöhe werden die
-  Kameraeigenschaften und die Abbildungsgeometrie benötigt.}
-
-\subsection{DJI Matrice 4TD}
-\label{subsec:matrice}
-
-\hinweis{\begin{itemize}
-  \item Technische Daten der Kameras (Sensorgröße, Auflösung, Brennweiten,
-    Zoomstufen) -- Quelle: offizielles Datenblatt von DJI [5]
-  \item Relevante rechtliche Rahmenbedingungen für Flughöhen (EU-Drohnenverordnung
-    [29], LuftVO) kurz nennen
-\end{itemize}}
-
-% Abschnitt 2.1.2 (bereits geschrieben)
+% Abschnitt 2.1 Abbildungsgeometrie
 \input{kapitel/02_grundlagen_abbildungsgeometrie}
 
 \section{Deutsche Kfz-Kennzeichen}
 \label{sec:kennzeichen}
 
-Ob ein Kennzeichen automatisch erkannt werden kann, hängt auch davon ab, welche
-Zeichen es enthalten darf, wie diese angeordnet sind und in welcher Größe sie
-aufgebracht werden. Für Deutschland sind diese Eigenschaften in der
-Fahrzeug-Zulassungsverordnung (FZV) verbindlich festgelegt~\cite{fzv2023}. Im
-Folgenden werden Aufbau, Gestaltung und Schrift der Kennzeichen beschrieben.
-Daraus werden Folgerungen für die automatische Erkennung abgeleitet.
+Für die automatische Erkennung ist entscheidend, welche Zeichen ein Kennzeichen
+enthalten darf, wie sie angeordnet sind und in welcher Größe sie aufgebracht
+werden. In Deutschland ist dies in der Fahrzeug-Zulassungsverordnung (FZV)
+festgelegt~\cite{fzv2023}.
 
 \paragraph{Aufbau.}
-Das Kennzeichen dient der Identifizierung des Halters. Es besteht aus einem
-Unterscheidungszeichen mit ein bis drei Buchstaben für den Verwaltungsbezirk, in
-dem das Fahrzeug zugelassen ist, und aus einer fahrzeugbezogenen
-Erkennungsnummer~\cite[§~9 Abs.~1]{fzv2023}. Die Erkennungsnummer setzt sich aus
-einer Gruppe von einem oder zwei Buchstaben und einer Zahlengruppe zusammen. Die
-Zahlengruppe umfasst die Werte 1 bis 9999, sodass sie ein- bis vierstellig ist
-und nicht mit einer Null beginnt. In der Erkennungsnummer sind die Umlaute Ä, Ö
-und Ü ausgeschlossen~\cite[Anl.~1]{fzv2023}. Insgesamt darf ein Kennzeichen
-höchstens acht Stellen umfassen~\cite[Anl.~4 Abschn.~1 Nr.~4]{fzv2023}. Ein
-Kennzeichen wie \enquote{DA-AB 1234} schöpft diese Länge mit zwei, zwei und vier
-Stellen vollständig aus.
+Ein Kennzeichen besteht aus einem Unterscheidungszeichen mit ein bis drei
+Buchstaben für den Verwaltungsbezirk und einer fahrzeugbezogenen
+Erkennungsnummer~\cite[§~9 Abs.~1]{fzv2023}. Die Erkennungsnummer umfasst ein
+oder zwei Buchstaben ohne Umlaute sowie eine Zahl von 1 bis 9999~\cite[Anl.~1]{fzv2023}.
+Insgesamt sind höchstens acht Stellen zulässig, z.\,B. \enquote{DA-SM 1234}~\cite[Anl.~4 Abschn.~1 Nr.~4]{fzv2023}.
+Oldtimer- und Elektrokennzeichen tragen hinter der Erkennungsnummer zusätzlich
+den Kennbuchstaben \enquote{H} bzw.\ \enquote{E}~\cite[§§~10, 11]{fzv2023}.
+Saisonkennzeichen, rein numerische Kurzzeit- und rote Kennzeichen sowie
+Dienstkennzeichen nach Anlage~2 der FZV weichen davon ab und werden in dieser
+Arbeit nicht betrachtet.
 
-Neben dem allgemeinen Kennzeichen gibt es Sonderformen. Oldtimerkennzeichen
-tragen hinter der Erkennungsnummer den Kennbuchstaben \enquote{H}%
-~\cite[§~10 Abs.~1]{fzv2023}, Kennzeichen elektrisch betriebener Fahrzeuge den
-Kennbuchstaben \enquote{E}~\cite[§~11 Abs.~2]{fzv2023}. Beide Kennbuchstaben
-werden ohne Leerzeichen in derselben Schriftart angefügt. Dafür sinkt die
-zulässige Zahl der übrigen Stellen, beim einzeiligen Oldtimerkennzeichen
-z.\,B. auf sieben~\cite[Anl.~4 Abschn.~4 und~5a]{fzv2023}. Saisonkennzeichen
-geben hinter der Erkennungsnummer in einem eigenen Feld den Betriebszeitraum in
-Monaten an~\cite[§~10 Abs.~3, Anl.~4 Abschn.~5]{fzv2023}. Darüber hinaus gibt es
-Kennzeichen mit abweichendem Aufbau. Kurzzeit- und rote Kennzeichen haben eine
-rein numerische, mit \enquote{03} bis \enquote{07} beginnende
-Erkennungsnummer~\cite[§§~41--43]{fzv2023}. Dienstfahrzeuge von Bund und Ländern
-führen eigene Unterscheidungszeichen wie \enquote{Y} für die
-Bundeswehr~\cite[Anl.~2]{fzv2023}. Diese Sonderfälle werden in dieser Arbeit
-nicht betrachtet.
+\paragraph{Gestaltung und Schrift.}
+Die Beschriftung ist schwarz auf weißem, schwarz gerandetem und reflektierendem
+Grund~\cite[§~12 Abs.~1 und~2]{fzv2023}. Einzeilige Kennzeichen, auf die sich
+diese Arbeit beschränkt, sind höchstens \qty{520}{\milli\metre} breit und
+\qty{110}{\milli\metre} hoch. Am linken Rand liegt das Euro-Feld, zwischen
+Unterscheidungszeichen und Erkennungsnummer befinden sich die
+Plakettenfelder~\cite[Anl.~4 Abschn.~1 Nr.~1, 3 und~6]{fzv2023}
+(Abbildung~\ref{fig:kennzeichen}). Verwendet wird die fälschungserschwerende
+Schrift (FE-Schrift) als Mittelschrift oder, wenn der Platz nicht ausreicht, als
+schmalere Engschrift, jeweils \qty{75}{\milli\metre} hoch~\cite[Anl.~4 Abschn.~1 Nr.~2 und~4]{fzv2023}.
+Die Zeichen nehmen damit etwa \qty{68}{\percent} der Schildhöhe ein. Bei einer
+Kennzeichenhöhe von beispielsweise 20~Pixeln nach
+Gleichung~\eqref{eq:pixelhoehe} sind sie rund 14~Pixel hoch.
 
-\paragraph{Gestaltung und Abmessungen.}
-Unterscheidungszeichen und Erkennungsnummer werden in schwarzer Schrift auf
-weißem, schwarz gerandetem Grund aufgebracht~\cite[§~12 Abs.~1]{fzv2023}. Das
-Kennzeichenschild muss reflektieren und der Norm DIN~74069 entsprechen. Es darf
-weder spiegeln noch verdeckt oder verschmutzt sein~\cite[§~12 Abs.~2]{fzv2023}.
-Einzeilige Kennzeichen sind höchstens \qty{520}{\milli\metre} breit und
-\qty{110}{\milli\metre} hoch, zweizeilige höchstens \qty{340}{\milli\metre} breit
-und \qty{200}{\milli\metre} hoch~\cite[Anl.~4 Abschn.~1 Nr.~1]{fzv2023}. Am
-linken Rand befindet sich das Euro-Feld mit Sternenkranz und dem
-Nationalitätszeichen \enquote{D}~\cite[Anl.~4 Abschn.~1 Nr.~3]{fzv2023}. Hinzu
-kommen Felder für die Prüf- und Stempelplaketten, die zwischen
-Unterscheidungszeichen und Erkennungsnummer liegen%
-~\cite[Anl.~4 Abschn.~1 Nr.~6]{fzv2023}. Die Betrachtungen dieser Arbeit
-beziehen sich auf einzeilige Kennzeichen.
-
-\paragraph{Schrift.}
-Die Beschriftung erfolgt in der fälschungserschwerenden Schrift
-(FE-Schrift)~\cite[Anl.~4 Abschn.~1 Nr.~2.1]{fzv2023}. Sie gibt es als
-Mittelschrift und als Engschrift, beide mit einer Schrifthöhe von
-\qty{75}{\milli\metre}~\cite[Anl.~4 Abschn.~1 Nr.~2.2]{fzv2023}. Grundsätzlich
-ist die Mittelschrift zu verwenden. Nur wenn die zulässige Länge des Kennzeichens
-dafür nicht ausreicht, darf für einzelne Zeichengruppen die schmalere Engschrift
-eingesetzt werden~\cite[Anl.~4 Abschn.~1 Nr.~4]{fzv2023}. Die Schrift nimmt
-damit etwa \qty{68}{\percent} der Schildhöhe ein (\qty{75}{\milli\metre} von
-\qty{110}{\milli\metre}). Für ein Kennzeichen, das nach
-Gleichung~\eqref{eq:pixelhoehe} mit 20~Pixeln Höhe abgebildet wird, ergibt sich
-daraus eine Zeichenhöhe von rund 14~Pixeln. Bei Engschrift stehen zudem in
-horizontaler Richtung weniger Pixel je Zeichen zur Verfügung.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{abbildungen/abb_2_3_kennzeichen}
+  \caption[Abmessungen eines einzeiligen Kennzeichens]{Abmessungen eines
+    einzeiligen Kennzeichens in mm. Mit * markierte Abstände betragen mindestens
+    \qty{8}{\milli\metre}, mit ** markierte \qtyrange{8}{10}{\milli\metre}
+    (eigene Darstellung nach~\cite[Anl.~4 Abschn.~2 Nr.~1]{fzv2023}).}
+  \label{fig:kennzeichen}
+\end{figure}
 
 \paragraph{Folgerungen für die Erkennung.}
-Aus den Vorgaben der FZV ergeben sich drei Eigenschaften, die die automatische
-Erkennung unterstützen:
-\begin{itemize}
-  \item \textbf{Begrenzter Zeichenvorrat:} In der Erkennungsnummer kommen nur die
-    26~Buchstaben A--Z und die zehn Ziffern vor. Die Zeichenerkennung lässt sich
-    daher als Klassifikation mit einer festen, kleinen Zahl von Klassen
-    formulieren.
-  \item \textbf{Feste Syntax:} Ein allgemeines Kennzeichen folgt dem Muster aus
-    ein bis drei Buchstaben, ein bis zwei Buchstaben und einer ein- bis
-    vierstelligen Zahl ohne führende Null, optional ergänzt um \enquote{H} oder
-    \enquote{E}, mit höchstens acht Stellen. Damit ist für jede Position
-    festgelegt, ob dort ein Buchstabe oder eine Ziffer stehen muss. Optisch
-    ähnliche Zeichenpaare wie O/0, I/1, B/8 oder S/5 lassen sich so anhand ihrer
-    Position auflösen. Lesungen, die das Muster verletzen, können als fehlerhaft
-    verworfen werden.
-  \item \textbf{Trennung der Gruppen:} Die Grenze zwischen Unterscheidungszeichen
-    und Buchstabengruppe lässt sich aus der Zeichenfolge allein nicht bestimmen.
-    \enquote{B-AB 12} und \enquote{BA-B 12} bestehen aus denselben Zeichen. Für
-    eine eindeutige Lesung muss daher der räumliche Abstand im Bild ausgewertet
-    werden, der durch die Plakettenfelder entsteht.
-\end{itemize}
-Diese Eigenschaften werden in der Zeichenerkennung und der syntaxgestützten
-Dekodierung der entwickelten Pipeline genutzt
-(Abschnitt~\ref{sec:konzept}). % TODO: Verweis prüfen – im Originaltext stand „Abschnitt 4.4“
+Die Erkennungsnummer verwendet nur 26~Buchstaben und zehn Ziffern. Die
+Zeichenerkennung lässt sich daher als Klassifikation mit wenigen festen Klassen
+umsetzen. Die feste Syntax legt für jede Position fest, ob dort ein Buchstabe
+oder eine Ziffer stehen muss. So lassen sich ähnliche Zeichen wie O/0 oder I/1
+unterscheiden und ungültige Lesungen verwerfen. Die Grenze zwischen
+Unterscheidungszeichen und Erkennungsnummer ist dagegen nur über den Abstand im
+Bild bestimmbar, z.\,B. bei \enquote{B-AB 12} gegenüber \enquote{BA-B 12}.
 
 \section{Objekterkennung mit neuronalen Netzen}
 \label{sec:objekterkennung}
