@@ -1,0 +1,18 @@
+% Abbildung: Max-Pooling 2x2, Schrittweite 2 (TikZ, eigene Darstellung)
+\begin{tikzpicture}[font=\small,x=0.7cm,y=0.7cm,>={Stealth[length=2mm]}]
+  \foreach [count=\r] \row in {{3,1,0,2},{1,0,1,4},{0,2,5,1},{1,1,0,3}}
+    \foreach [count=\c] \v in \row {
+      \pgfmathtruncatemacro{\q}{(\r>2)*2+(\c>2)}
+      \ifcase\q \def\col{blue!15}\or\def\col{orange!20}\or\def\col{green!15}\or\def\col{red!15}\fi
+      \draw[fill=\col] (\c-1,4-\r) rectangle ++(1,1);
+      \node at (\c-0.5,4.5-\r) {\v};
+    }
+  \draw[very thick] (0,0) rectangle (4,4); \draw[very thick] (2,0) -- (2,4); \draw[very thick] (0,2) -- (4,2);
+  \node at (2,-0.6) {Merkmalskarte $4\times4$};
+  \draw[->,thick] (4.6,2) -- node[above] {Maximum} (6.6,2);
+  \foreach \r/\c/\v/\col in {1/1/3/blue!15,1/2/4/orange!20,2/1/2/green!15,2/2/5/red!15} {
+    \draw[fill=\col,very thick] (7+\c-1,3-\r) rectangle ++(1,1);
+    \node at (7+\c-0.5,3.5-\r) {\v};
+  }
+  \node at (8,-0.6) {Ergebnis $2\times2$};
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+% ****************************************************************************
+% Abschnitt 2.3.2  Ein- und zweistufige Detektoren  (Budget ca. 1.500 Zeichen)
+% (wird in kapitel/02_grundlagen.tex eingebunden)
+% Quellen: [32] Szeliski 2022 (Abschn. 6.3.3), [37] Ren et al. 2017,
+%          [16] Redmon et al. 2016
+% ****************************************************************************
+
+\subsection{Ein- und zweistufige Detektoren}
+\label{subsec:detektoren}
+
+Ein Objektdetektor bestimmt für jedes Objekt im Bild dessen Klasse und einen
+umschließenden Rahmen (englisch \textit{bounding box}). Detektoren auf Basis von
+Faltungsnetzen werden in zweistufige und einstufige Verfahren
+unterteilt~\cite[Abschn.~6.3.3 und~6.7]{szeliski2022}.
+
+\paragraph{Zweistufige Detektoren.}
+Zweistufige Detektoren schlagen zunächst Bildbereiche vor, in denen sich ein
+Objekt befinden könnte. Im zweiten Schritt wird jeder dieser Bereiche
+klassifiziert und sein Rahmen verfeinert~\cite[S.~304\,f.]{szeliski2022}. Ein
+bekannter Vertreter ist Faster R-CNN. Es besteht aus einem Faltungsnetz, das
+Regionen vorschlägt (\textit{Region Proposal Network}), und einem Detektor, der
+diese Regionen auswertet, wobei beide dieselben Faltungsschichten
+nutzen~\cite[Abschn.~3]{ren2017}. Mit dem Netz VGG-16 erreicht Faster R-CNN auf
+einer GPU rund fünf Bilder pro Sekunde~\cite[Abschn.~1]{ren2017}.
+
+\paragraph{Einstufige Detektoren.}
+Einstufige Detektoren verzichten auf den Zwischenschritt der Regionsvorschläge.
+Ein einziges Netz gibt die Detektionen direkt für viele Bildpositionen aus.
+Beispiele sind SSD, RetinaNet und die \ac{YOLO}-Familie~\cite[S.~306]{szeliski2022}.
+\ac{YOLO} fasst die Detektion als ein einziges Regressionsproblem auf und sagt
+Rahmen und Klassenwahrscheinlichkeiten in einem Durchlauf für das gesamte Bild
+vorher~\cite[Abschn.~1]{redmon2016}.
+
+\paragraph{Vergleich.}
+Einstufige Detektoren arbeiten deutlich schneller, zweistufige erreichten im
+Vergleich von Redmon et~al.\ jedoch eine höhere Genauigkeit. Auf dem Datensatz PASCAL VOC 2007 verarbeitet \ac{YOLO} 45 Bilder pro
+Sekunde bei einer \ac{mAP} (Abschnitt~\ref{sec:metriken}) von
+\qty{63,4}{\percent}, Faster R-CNN mit VGG-16 dagegen sieben Bilder pro Sekunde
+bei \qty{73,2}{\percent}~\cite[Tab.~1]{redmon2016}. \ac{YOLO} macht mehr Fehler
+bei der Lage der Rahmen, hält aber seltener Hintergrund für ein
+Objekt~\cite[Abschn.~4.2]{redmon2016}. Zudem hat es Schwierigkeiten mit kleinen
+Objekten, besonders wenn diese in Gruppen auftreten~\cite[Abschn.~2.4
+und~4.4]{redmon2016}. Diese Schwäche ist für diese Arbeit relevant, da Kennzeichen
+aus der Luft nur wenige Pixel groß abgebildet werden
+(Abschnitt~\ref{subsec:abbildungsgeometrie}). Wegen der kurzen
+Verarbeitungszeit, die für die Auswertung von Videobildern erforderlich ist,
+werden in den Stufen~1 und~2 der Pipeline dennoch einstufige Detektoren
+eingesetzt.

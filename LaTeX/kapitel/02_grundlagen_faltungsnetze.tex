@@ -1,0 +1,101 @@
+% ****************************************************************************
+% Abschnitt 2.3.1  Faltungsnetze  (Aufbau Schicht für Schicht, 05.12.2026)
+% Budget ca. 3.500 Zeichen + 3 Abb.
+% (wird in kapitel/02_grundlagen.tex eingebunden)
+% Quellen: [18] LeCun et al. 1998, [32] Szeliski 2022 (Kap. 5), [16] Redmon 2016
+% Nicht eingebunden, aber im Ordner abbildungen/ vorhanden:
+%   abb_2_4_neuron, abb_2_5_netz, abb_2_9_fehler, abb_2_10_vollverbunden
+% ****************************************************************************
+
+\subsection{Faltungsnetze}
+\label{subsec:cnn}
+
+Alle Modelle, die in dieser Arbeit trainiert werden, sind Faltungsnetze, englisch
+\ac{CNN}. Ein solches Netz besteht aus einer Folge von Schichten
+(Abbildung~\ref{fig:cnn-aufbau}), die im Folgenden in der Reihenfolge des
+Datenflusses beschrieben werden. Die meisten dieser Schichten bestehen aus künstlichen
+Neuronen. Ein Neuron bildet die gewichtete Summe seiner Eingänge, addiert einen
+Bias und gibt das Ergebnis über eine nichtlineare Aktivierungsfunktion weiter.
+Gewichte und Bias werden beim Training gelernt~\cite[Abschn.~5.3.1]{szeliski2022}.
+Die Schichten unterscheiden sich darin, wie ihre Neuronen mit der vorherigen
+Schicht verbunden sind.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{abbildungen/abb_2_6_cnn_aufbau}}
+  \caption[Grundaufbau eines Faltungsnetzes]{Grundaufbau eines Faltungsnetzes am
+    Beispiel der Zeichenerkennung.}
+  \label{fig:cnn-aufbau}
+\end{figure}
+
+\paragraph{Eingabeschicht (Input Layer).}
+Die Eingabeschicht nimmt das Bild als Matrix von Pixelwerten auf~\cite[Abb.~5.35]{szeliski2022}. Die Bildgröße ist fest vorgegeben.
+Zeichen werden daher vorab annähernd auf diese Größe normiert
+und zentriert~\cite[S.~2282\,f.]{lecun1998}.
+
+\paragraph{Faltungsschicht (Convolutional Layer).}
+Wäre jedes Neuron mit allen Pixeln verbunden, entstünden sehr viele Gewichte, und
+ein Merkmal müsste für jede Bildposition gesondert gelernt
+werden~\cite[S.~2282\,f.]{lecun1998}. In einer Faltungsschicht ist jedes Neuron
+deshalb nur mit einem kleinen Ausschnitt der vorherigen Schicht verbunden, seinem
+rezeptiven Feld~\cite[S.~2283]{lecun1998}. Die zugehörigen Gewichte bilden den
+Faltungskern, der schrittweise über die Eingabe geführt wird. An jeder Position
+werden die überlagerten Werte multipliziert und aufsummiert. Die Ergebnisse
+bilden eine Merkmalskarte (englisch \textit{feature map})~\cite[S.~2283\,f.]{lecun1998}.
+Abbildung~\ref{fig:faltung} zeigt einen Kern, der auf schräge Linien anspricht.
+Wo das Bild diesem Muster entspricht, entsteht ein hoher Wert.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\input{abbildungen/abb_2_7_faltung}}
+  \caption[Rechenbeispiel einer Faltung]{Rechenbeispiel einer Faltung ohne
+    Auffüllen des Randes und mit Schrittweite~1. Orange: eine Kernposition und das
+    zugehörige Ergebnis.}
+  \label{fig:faltung}
+\end{figure}
+
+Alle Neuronen einer Merkmalskarte teilen sich dieselben Gewichte. Ein Merkmal wird
+so an jeder Position erkannt, muss aber nur einmal gelernt
+werden~\cite[S.~2283]{lecun1998}. Frühe
+Faltungsschichten reagieren auf Kanten und Ecken, spätere kombinieren diese zu
+Merkmalen höherer Ordnung~\cite[S.~2283]{lecun1998}.
+
+\paragraph{Pooling-Schicht (Pooling Layer).}
+Nach der Erkennung eines Merkmals ist seine genaue Position weniger relevant als
+seine Lage relativ zu anderen Merkmalen~\cite[S.~2284]{lecun1998}. Die
+Pooling-Schicht verringert daher die Auflösung der
+Merkmalskarten~\cite[S.~2284]{lecun1998}. Beim
+Max-Pooling wird aus jedem $2 \times 2$-Fenster nur der größte Wert übernommen,
+sodass sich Breite und Höhe halbieren (Abbildung~\ref{fig:pooling})~\cite[Abschn.~5.4.1]{szeliski2022}.
+Die geringere Auflösung macht das Netz unempfindlicher gegenüber kleinen
+Verschiebungen~\cite[S.~2284]{lecun1998}, wenn auch nicht vollständig
+verschiebungsinvariant~\cite[Abschn.~5.4.1]{szeliski2022}. Zudem sinkt der
+Rechenaufwand der folgenden Schichten~\cite[Abb.~5.34]{szeliski2022}. Faltungs- und Pooling-Schichten
+wechseln sich mehrfach ab, wobei die Auflösung sinkt und die Zahl der
+Merkmalskarten steigt~\cite[S.~2284]{lecun1998}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{abbildungen/abb_2_8_pooling}
+  \caption[Beispiel für Max-Pooling]{Max-Pooling mit $2 \times 2$-Fenstern und
+    Schrittweite~2 (nach~\cite[Abschn.~5.4.1]{szeliski2022}).}
+  \label{fig:pooling}
+\end{figure}
+
+\paragraph{Vollständig verbundene Schicht (Fully Connected Layer).}
+In dieser Schicht ist jedes Neuron mit allen Neuronen der vorherigen Schicht
+verbunden~\cite[Abschn.~5.3.1]{szeliski2022}. Sie verknüpft so die Merkmale
+aller Bildbereiche und berechnet daraus die Werte für die einzelnen
+Klassen~\cite[Abb.~5.33]{szeliski2022}.
+
+\paragraph{Ausgabeschicht (Output Layer).}
+Die Ausgabeschicht besitzt ein Neuron pro Klasse~\cite[Abb.~5.33]{szeliski2022}.
+Ihre Ausgabewerte $s_1, \dots, s_K$ für $K$ Klassen werden mit der
+Softmax-Funktion in Wahrscheinlichkeiten umgerechnet~\cite[Gl.~(5.3),
+Abschn.~5.3.2]{szeliski2022}:
+\begin{equation}
+  p_k = \frac{\exp(s_k)}{\sum_{j=1}^{K} \exp(s_j)}
+  \label{eq:softmax}
+\end{equation}
+Alle $p_k$ liegen zwischen null und eins und ergeben in Summe eins. Ausgegeben
+wird die Klasse mit der größten Wahrscheinlichkeit.

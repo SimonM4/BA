@@ -1,0 +1,29 @@
+% Abbildung: Rechenbeispiel Faltung (TikZ, eigene Darstellung)
+% Eingabe 5x5, Kern 3x3 (Diagonale), Ergebnis 3x3 ohne Padding, Schrittweite 1
+\begin{tikzpicture}[font=\small,x=0.62cm,y=0.62cm]
+  % Eingabe (Zeile 1 oben)
+  \foreach [count=\r] \row in {{1,1,0,0,0},{0,1,1,0,0},{0,0,1,1,0},{0,0,0,1,1},{1,0,0,0,1}}
+    \foreach [count=\c] \v in \row {
+      \draw[fill=blue!8] (\c-1,5-\r) rectangle ++(1,1);
+      \node at (\c-0.5,5.5-\r) {\v};
+    }
+  \draw[very thick,orange] (0,2) rectangle (3,5);
+  \node at (2.5,-0.7) {Eingabe $5\times5$};
+  \node at (6.0,2.5) {\Large $\ast$};
+  % Kern
+  \foreach [count=\r] \row in {{1,0,0},{0,1,0},{0,0,1}}
+    \foreach [count=\c] \v in \row {
+      \draw[fill=orange!15] (7+\c-1,4-\r) rectangle ++(1,1);
+      \node at (7+\c-0.5,4.5-\r) {\v};
+    }
+  \node at (8.5,-0.7) {Kern $3\times3$};
+  \node at (11.0,2.5) {\Large $=$};
+  % Ergebnis
+  \foreach [count=\r] \row in {{3,3,0},{0,3,3},{0,0,3}}
+    \foreach [count=\c] \v in \row {
+      \draw[fill=green!8] (12+\c-1,4-\r) rectangle ++(1,1);
+      \node at (12+\c-0.5,4.5-\r) {\v};
+    }
+  \draw[very thick,orange] (12,3) rectangle (13,4);
+  \node at (13.5,-0.7) {Merkmalskarte $3\times3$};
+\end{tikzpicture}

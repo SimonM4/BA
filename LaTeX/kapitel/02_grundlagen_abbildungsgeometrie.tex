@@ -39,8 +39,8 @@ vernachlässigt. Die abgeleiteten Flughöhen sind daher als Näherung zu versteh
   \centering
   \input{abbildungen/abb_2_1_lochkamera}
   \caption[Lochkameramodell]{Lochkameramodell. Ein Objekt der Höhe~$H$ im
-    Abstand~$Z$ wird auf dem Sensor mit der Höhe $b = f\,H/Z$ abgebildet (eigene
-    Darstellung nach~\cite{torralba2024}).}
+    Abstand~$Z$ wird auf dem Sensor mit der Höhe $b = f\,H/Z$ abgebildet
+    (nach~\cite{torralba2024}).}
   \label{fig:lochkamera}
 \end{figure}
 
@@ -74,12 +74,10 @@ unverändertem Bildwinkel im selben Verhältnis wie die Bildbreite. Zudem ist zu
 prüfen, ob ein angegebener Bildwinkel horizontal oder diagonal gemeint ist. Für
 einen diagonalen Bildwinkel~$\alpha_{\mathrm{D}}$ ist
 Gleichung~\eqref{eq:fpx} mit der Bilddiagonale in Pixeln statt mit~$W$
-anzuwenden. Bei einem Seitenverhältnis von 4:3 gilt damit
-$\tan(\alpha_{\mathrm{H}}/2) = \num{0.8}\,\tan(\alpha_{\mathrm{D}}/2)$.
+anzuwenden. 
 
 Die \acs{GSD} gibt an, welche Strecke am Boden ein einzelnes Pixel
-abdeckt~\cite{maset2024}. Auch die Genauigkeit von Vermessungen mit Drohnen
-wird häufig in \acs{GSD} angegeben~\cite{colomina2014}. Blickt die Kamera senkrecht auf eine ebene Fläche,
+abdeckt~\cite{maset2024}. Blickt die Kamera senkrecht auf eine ebene Fläche,
 sind Bild- und Bodenebene parallel, und der Bildmaßstab ist im
 gesamten Bild konstant. Die Maßstabszahl beträgt $h/f$ mit der Flughöhe~$h$ über
 Grund~\cite{maset2024}. Multipliziert mit der Pixelgröße ergibt sich
@@ -124,18 +122,15 @@ Wird das Kennzeichen seitlich versetzt betrachtet, bleibt
 Gleichung~\eqref{eq:schraeg} mit $\theta$ als Depressionswinkel gültig, da die
 Höhenrichtung eines senkrecht stehenden Kennzeichens weiterhin den Winkel
 $\ang{90} - \theta$ mit der Blickrichtung einschließt. Verkürzt wird dann nur die
-wirksame Breite. Ist das Kennzeichen selbst um einen Winkel~$\tau$ nach hinten
-geneigt -- beim vorderen Kennzeichen sind bis zu \ang{30}
-zulässig~\cite[\S~12 Abs.~8]{fzv2023} --, wird der Stauchungsfaktor bei frontaler
+wirksame Breite. Beim vorderen Kennzeichen ist eine Neigung nach hinten um bis zu
+\ang{30} zulässig~\cite[\S~12 Abs.~8]{fzv2023}. Ist das Kennzeichen um einen
+Winkel~$\tau$ nach hinten geneigt, wird der Stauchungsfaktor bei frontaler
 Betrachtung zu $\cos(\theta - \tau)$, während $D = h/\sin\theta$ unverändert
 bleibt. Zudem sind Kennzeichen nicht auf dem Boden, sondern am Fahrzeug
 angebracht. Beim vorderen Kennzeichen liegt der untere Rand mindestens
 \qty{200}{\milli\metre} über der Fahrbahn~\cite[\S~12 Abs.~8]{fzv2023}. Die
 Flughöhe über Grund ist daher um die Höhe der Kennzeichenmitte größer als~$h$.
-Wird $h$ vereinfachend der Flughöhe gleichgesetzt, wird $N$ unterschätzt, bei
-einer Kennzeichenmitte \qty{0.5}{\metre} über der Fahrbahn um etwa
-\qty{5}{\percent} bei \qty{10}{\metre} und um etwa \qty{1}{\percent} bei
-\qty{50}{\metre} Flughöhe.
+
 
 \begin{figure}[tb]
   \centering
@@ -143,11 +138,11 @@ einer Kennzeichenmitte \qty{0.5}{\metre} über der Fahrbahn um etwa
   \caption[Schräger Blick auf ein senkrecht stehendes Kennzeichen]{Schräger Blick
     auf ein senkrecht stehendes Kennzeichen aus der Höhe~$h$ über der
     Kennzeichenmitte. Wirksam ist die projizierte Höhe $H_{\mathrm{KZ}}\cos\theta$
-    in der Entfernung~$D$ (eigene Darstellung).}
+    in der Entfernung~$D$.}
   \label{fig:schraegblick}
 \end{figure}
 
-Gleichung~\eqref{eq:schraeg} beschreibt die Verhältnisse in der Bildmitte, also
+Die Gleichung~\eqref{eq:schraeg} beschreibt die Verhältnisse in der Bildmitte, also
 für ein Kennzeichen auf der optischen Achse. Bei Schrägaufnahmen ändert sich der
 Bildmaßstab der Bodenebene über das Bild hinweg. Selbst im Bildhauptpunkt
 unterscheidet er sich bei einer Neigung~$\varphi$ der optischen Achse gegen die

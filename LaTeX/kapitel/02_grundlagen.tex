@@ -51,7 +51,7 @@ Gleichung~\eqref{eq:pixelhoehe} sind sie rund 14~Pixel hoch.
   \caption[Abmessungen eines einzeiligen Kennzeichens]{Abmessungen eines
     einzeiligen Kennzeichens in mm. Mit * markierte Abstände betragen mindestens
     \qty{8}{\milli\metre}, mit ** markierte \qtyrange{8}{10}{\milli\metre}
-    (eigene Darstellung nach~\cite[Anl.~4 Abschn.~2 Nr.~1]{fzv2023}).}
+    (nach~\cite[Anl.~4 Abschn.~2 Nr.~1]{fzv2023}).}
   \label{fig:kennzeichen}
 \end{figure}
 
@@ -70,18 +70,11 @@ Bild bestimmbar, z.\,B. bei \enquote{B-AB 12} gegenüber \enquote{BA-B 12}.
 \hinweis{Überleitung: Stufe~1 und~2 der Pipeline sind Objektdetektoren, Stufe~3 ein
   Klassifikator.}
 
-\subsection{Faltungsnetze}
-\label{subsec:cnn}
+% Abschnitt 2.3.1 Faltungsnetze
+\input{kapitel/02_grundlagen_faltungsnetze}
 
-\hinweis{Faltung, Pooling, Aktivierung, Klassifikationskopf; LeNet als historische
-  Grundlage [18].}
-
-\subsection{Ein- und zweistufige Detektoren}
-\label{subsec:detektoren}
-
-\hinweis{Zweistufig: Faster R-CNN (Ren et~al., im Quellenordner als
-  \texttt{1506.01497v3.pdf}, noch ohne Nummer); einstufig: YOLO [16]; Vor- und
-  Nachteile bezüglich Geschwindigkeit und Genauigkeit.}
+% Abschnitt 2.3.2 Ein- und zweistufige Detektoren
+\input{kapitel/02_grundlagen_detektoren}
 
 \subsection{Die YOLO-Familie und YOLO26}
 \label{subsec:yolo}

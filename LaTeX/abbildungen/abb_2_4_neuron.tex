@@ -1,0 +1,35 @@
+% Abbildung: Künstliches Neuron (TikZ, eigene Darstellung)
+% benötigt \usetikzlibrary{arrows.meta,positioning}
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]},
+    inp/.style={circle,draw,fill=blue!10,minimum size=7mm,inner sep=0pt}]
+  % Eingänge
+  \node[inp] (x1) at (0,1.8) {$x_1$};
+  \node[inp] (x2) at (0,0.6) {$x_2$};
+  \node at (0,-0.4) {$\vdots$};
+  \node[inp] (xn) at (0,-1.5) {$x_n$};
+  \node[gray,align=center] at (0,-2.6) {Eingänge};
+  % Summe
+  \node[circle,draw,thick,fill=gray!15,minimum size=16mm] (sum) at (4,0)
+    {$\displaystyle s=\sum_i w_i x_i + b$};
+  \draw[->] (x1) -- node[above,sloped] {$w_1$} (sum);
+  \draw[->] (x2) -- node[above,sloped] {$w_2$} (sum);
+  \draw[->] (xn) -- node[below,sloped] {$w_n$} (sum);
+  % Bias
+  \node[inp,fill=orange!15] (b) at (4,2.4) {$1$};
+  \draw[->] (b) -- node[right] {$b$} (sum);
+  \node[gray,anchor=west] at (4.4,2.4) {Bias};
+  \node[gray] at (1.9,2.1) {Gewichte};
+  \node[gray,align=center] at (4,-2.6) {gewichtete Summe};
+  % Aktivierungsfunktion mit ReLU-Skizze
+  \draw[thick,fill=green!8] (6.9,-0.9) rectangle (8.7,0.9);
+  \draw[->,gray] (7.1,-0.6) -- (8.55,-0.6);
+  \draw[->,gray] (7.8,-0.75) -- (7.8,0.75);
+  \draw[very thick,green!50!black] (7.15,-0.6) -- (7.8,-0.6) -- (8.4,0.6);
+  \node[gray] at (7.8,-1.3) {$h(s)$};
+  \node[gray,align=center] at (7.8,-2.6) {Aktivierungsfunktion};
+  \draw[->] (sum) -- (6.9,0);
+  % Ausgang
+  \node[inp,fill=red!12] (y) at (10.2,0) {$y$};
+  \draw[->] (8.7,0) -- (y);
+  \node[gray] at (10.2,0.8) {Ausgang};
+\end{tikzpicture}

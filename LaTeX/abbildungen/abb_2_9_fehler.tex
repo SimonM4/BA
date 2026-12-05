@@ -1,0 +1,20 @@
+% Abbildung: Fehler eines Netzes, Beispiel mit drei Klassen (TikZ, eigene Darstellung)
+\begin{tikzpicture}[font=\small,
+    n/.style={circle,draw,minimum size=9mm,inner sep=0pt,fill=red!12}]
+  \node[draw,rounded corners,fill=gray!15,minimum width=2.6cm,minimum height=3.2cm,align=center] (net) at (0,0) {neuronales\\Netz};
+  \node[draw,fill=blue!8,minimum size=9mm] (img) at (-3,0) {\Large\textsf{A}};
+  \draw[-{Stealth[length=2mm]}] (img) -- (net);
+  \node[gray] at (-3,-0.9) {Eingabe};
+  \foreach \i/\k/\p/\t in {1/A/0{,}7/1,2/B/0{,}2/0,3/8/0{,}1/0} {
+    \node[n] (o\i) at (3,{1.3-(\i-1)*1.3}) {\p};
+    \draw (net.east) -- (o\i);
+    \node at (4.8,{1.3-(\i-1)*1.3}) {\k};
+    \node at (6.6,{1.3-(\i-1)*1.3}) {\t};
+  }
+  \node[gray] at (3,2.2) {Ausgabe $p_k$};
+  \node[gray] at (4.8,2.2) {Klasse};
+  \node[gray] at (6.6,2.2) {Sollwert $t_k$};
+  \node[align=left,anchor=north west] at (-3.6,-2.2) {%
+    Quadratischer Fehler: $\sum_k (t_k - p_k)^2 = 0{,}3^2 + 0{,}2^2 + 0{,}1^2 = 0{,}14$\\[2pt]
+    Kreuzentropie: $-\log p_{\mathrm{A}} = -\log 0{,}7 \approx 0{,}36$};
+\end{tikzpicture}
