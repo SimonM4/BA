@@ -24,6 +24,14 @@
 
 \hinweis{\begin{itemize}
   \item Kleine Objekte in Luftbildern, VisDrone [3]
+  \item Aus 2.3.2 verschoben: Vergleich YOLO und Faster R-CNN auf PASCAL VOC 2007:
+    YOLO 45 Bilder/s bei \qty{63,4}{\percent} mAP, Faster R-CNN (VGG-16) 7 Bilder/s
+    bei \qty{73,2}{\percent} [16, Tab.~1]. YOLO macht mehr Lokalisierungsfehler,
+    aber weniger Hintergrundfehler als Fast R-CNN [16, Abschn.~4.2]. YOLO hat
+    Schwierigkeiten mit kleinen Objekten, besonders in Gruppen [16, Abschn.~2.4
+    und~4.4] -- relevant, da Kennzeichen aus der Luft nur wenige Pixel groß sind
+    (Verweis auf Abschnitt~\ref{subsec:abbildungsgeometrie}). Hinweis: Zahlen von
+    2016, neuere YOLO-Versionen einordnen.
   \item Kennzeichenerkennung mit Drohnen [8]--[10], [25], [26]: Welche Flughöhen
     und Winkel wurden untersucht?
 \end{itemize}}

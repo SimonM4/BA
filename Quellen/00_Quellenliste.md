@@ -58,3 +58,15 @@ Stand 05.12.2026, später: Abbildungen als eigene TikZ-Darstellungen nachgezeich
 ## Neu für Kap. 2.3.2 Ein- und zweistufige Detektoren (ergänzt 05.12.2026)
 - [37] S. Ren, K. He, R. Girshick, J. Sun, „Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks“, IEEE TPAMI, vol. 39, no. 6, pp. 1137–1149, 2017. ✅ vorhanden: 37_Ren_2017_Faster_R-CNN_Region_Proposal_Networks.pdf (arXiv-Fassung v3 vom 06.01.2016, entspricht der Zeitschriftenfassung; vorher 1506.01497v3.pdf). Zitiert wird die TPAMI-Fassung.
 
+
+## Neu für Kap. 2.3.3 Die YOLO-Familie und YOLO26 (ergänzt 07.12.2026)
+- [38] M. Yurdakul, H. Sazak, M. Kotan, Ş. Taşdemir, „A Review of YOLO Family from YOLOv1 to YOLO26“, Preprints.org, 27.02.2026, doi:10.20944/preprints202602.1844.v1. ✅ vorhanden: 38_Yurdakul_2026_Review_YOLO_v1_bis_YOLO26.pdf (vorher preprints202602.1844.v1.pdf, 41 Seiten). Nicht peer-reviewed → nur für den Überblick der Entwicklungslinie, einzelne Meilensteine mit den Originalarbeiten belegen.
+
+## Neu für Kap. 2.3.3 YOLO-Familie und YOLO26 – weitere Quellen (ergänzt 07.12.2026)
+[17] und [38] sind jetzt auch in literatur.bib eingetragen (Schlüssel jocher2026, yurdakul2026).
+- [39] J. Redmon, A. Farhadi, „YOLO9000: Better, Faster, Stronger“, Proc. IEEE CVPR, Honolulu, 2017, pp. 6517–6525, doi:10.1109/CVPR.2017.690 (CVF-Open-Access-Fassung paginiert 7263–7271). ✅ vorhanden seit 07.12.2026 (39_Redmon_2017_YOLO9000.pdf, CVF Open Access); Quelle: https://openaccess.thecvf.com/content_cvpr_2017/papers/Redmon_YOLO9000_Better_Faster_CVPR_2017_paper.pdf – zitiert: Abschn. 2 „Better“ (Ankerboxen, Batch-Normalisierung, keine vollverbundenen Schichten).
+- [40] A. Bochkovskiy, C.-Y. Wang, H.-Y. M. Liao, „YOLOv4: Optimal Speed and Accuracy of Object Detection“, arXiv:2004.10934, 2020 (nur Preprint, keine begutachtete Fassung). ✅ vorhanden seit 07.12.2026 (40_Bochkovskiy_2020_YOLOv4.pdf, arXiv v1); Quelle: https://arxiv.org/pdf/2004.10934 – zitiert: Abschn. 3.3 (Mosaic mischt vier Trainingsbilder).
+- [41] A. Wang, H. Chen, L. Liu, K. Chen, Z. Lin, J. Han, G. Ding, „YOLOv10: Real-Time End-to-End Object Detection“, Advances in Neural Information Processing Systems 37 (NeurIPS 2024), arXiv:2405.14458. → FEHLT, frei: https://arxiv.org/pdf/2405.14458 (v2 = Camera-ready) ✅ vorhanden seit 07.12.2026 (41_Wang_2024_YOLOv10.pdf, arXiv) – zitiert: Abschn. 3.1 (Consistent Dual Assignments, NMS-frei).
+- [42] T.-Y. Lin et al., „Microsoft COCO: Common Objects in Context“, ECCV 2014, LNCS 8693, Springer, pp. 740–755, doi:10.1007/978-3-319-10602-1_48. ✅ vorhanden seit 07.12.2026 (42_Lin_2014_Microsoft_COCO.pdf, arXiv:1405.0312v3; zitiert wird die ECCV-Fassung) – zitiert: nur als Name des Datensatzes.
+
+Stand 07.12.2026, später: Abschnitt 2.3.3 gekürzt → [38]–[42] werden derzeit nicht zitiert (Nummern bleiben reserviert, Einträge bleiben in literatur.bib).

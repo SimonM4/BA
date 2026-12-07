@@ -1,0 +1,66 @@
+
+% --- Quellen fuer Abschnitt 2.3.3 Die YOLO-Familie und YOLO26 (ergaenzt 07.12.2026) ---
+@online{jocher2026,
+  shorthand  = {17},
+  author     = {Jocher, Glenn and Qiu, Jing and Liu, Mengyu and Lyu, Shuai and Akyon, Fatih Cagatay and Kalfaoglu, Muhammet Esat},
+  title      = {Ultralytics {YOLO26}: Unified Real-Time End-to-End Vision Models},
+  eprint     = {2606.03748},
+  eprinttype = {arXiv},
+  eprintclass = {cs.CV},
+  year       = {2026},
+}
+
+@online{yurdakul2026,
+  shorthand  = {38},
+  author     = {Yurdakul, Mustafa and Sazak, Halenur and Kotan, Muhammed and Ta{\c{s}}demir, {\c{S}}akir},
+  title      = {A Review of {YOLO} Family from {YOLOv1} to {YOLO26}},
+  organization = {Preprints.org},
+  note       = {Preprint, nicht begutachtet},
+  date       = {2026-02-27},
+  doi        = {10.20944/preprints202602.1844.v1},
+}
+
+@inproceedings{redmon2017,
+  shorthand = {39},
+  author    = {Redmon, Joseph and Farhadi, Ali},
+  title     = {{YOLO9000}: Better, Faster, Stronger},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  location  = {Honolulu, HI},
+  pages     = {6517--6525},
+  year      = {2017},
+  doi       = {10.1109/CVPR.2017.690},
+}
+
+@online{bochkovskiy2020,
+  shorthand  = {40},
+  author     = {Bochkovskiy, Alexey and Wang, Chien-Yao and Liao, Hong-Yuan Mark},
+  title      = {{YOLOv4}: Optimal Speed and Accuracy of Object Detection},
+  eprint     = {2004.10934},
+  eprinttype = {arXiv},
+  eprintclass = {cs.CV},
+  year       = {2020},
+}
+
+@inproceedings{wang2024,
+  shorthand = {41},
+  author    = {Wang, Ao and Chen, Hui and Liu, Lihao and Chen, Kai and Lin, Zijia and Han, Jungong and Ding, Guiguang},
+  title     = {{YOLOv10}: Real-Time End-to-End Object Detection},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  year      = {2024},
+  eprint    = {2405.14458},
+  eprinttype = {arXiv},
+}
+
+@inproceedings{lin2014,
+  shorthand = {42},
+  author    = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
+  title     = {Microsoft {COCO}: Common Objects in Context},
+  booktitle = {Computer Vision -- ECCV 2014},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {8693},
+  publisher = {Springer},
+  location  = {Cham},
+  pages     = {740--755},
+  year      = {2014},
+  doi       = {10.1007/978-3-319-10602-1_48},
+}

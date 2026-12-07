@@ -1,0 +1,7 @@
+
+## Neu für Kap. 2.3.3 YOLO-Familie und YOLO26 – weitere Quellen (ergänzt 07.12.2026)
+[17] und [38] sind jetzt auch in literatur.bib eingetragen (Schlüssel jocher2026, yurdakul2026).
+- [39] J. Redmon, A. Farhadi, „YOLO9000: Better, Faster, Stronger“, Proc. IEEE CVPR, Honolulu, 2017, pp. 6517–6525, doi:10.1109/CVPR.2017.690 (CVF-Open-Access-Fassung paginiert 7263–7271). → FEHLT, frei: https://openaccess.thecvf.com/content_cvpr_2017/papers/Redmon_YOLO9000_Better_Faster_CVPR_2017_paper.pdf – zitiert: Abschn. 2 „Better“ (Ankerboxen, Batch-Normalisierung, keine vollverbundenen Schichten).
+- [40] A. Bochkovskiy, C.-Y. Wang, H.-Y. M. Liao, „YOLOv4: Optimal Speed and Accuracy of Object Detection“, arXiv:2004.10934, 2020 (nur Preprint, keine begutachtete Fassung). → FEHLT, frei: https://arxiv.org/pdf/2004.10934 – zitiert: Abschn. 3.3 (Mosaic mischt vier Trainingsbilder).
+- [41] A. Wang, H. Chen, L. Liu, K. Chen, Z. Lin, J. Han, G. Ding, „YOLOv10: Real-Time End-to-End Object Detection“, Advances in Neural Information Processing Systems 37 (NeurIPS 2024), arXiv:2405.14458. → FEHLT, frei: https://arxiv.org/pdf/2405.14458 (v2 = Camera-ready) – zitiert: Abschn. 3.1 (Consistent Dual Assignments, NMS-frei).
+- [42] T.-Y. Lin et al., „Microsoft COCO: Common Objects in Context“, ECCV 2014, LNCS 8693, Springer, pp. 740–755, doi:10.1007/978-3-319-10602-1_48. → FEHLT, über SpringerLink (h_da) oder frei als arXiv:1405.0312 – zitiert: nur als Name des Datensatzes.

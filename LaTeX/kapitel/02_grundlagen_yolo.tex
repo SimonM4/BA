@@ -1,0 +1,77 @@
+% ****************************************************************************
+% Abschnitt 2.3.3  Die YOLO-Familie und YOLO26  (07.12.2026, gekuerzt)
+% Aufbau nach Simons Entwurf: Was ist YOLO, Vorteile, Funktionsweise + Abb.,
+% Nachteile, YOLO26.
+% (wird in kapitel/02_grundlagen.tex eingebunden)
+% Quellen: [16] Redmon et al. 2016, [17] Jocher et al. 2026, [32] Szeliski 2022
+% Abb. 2.11 = unveraenderte Kopie von Abb. 2 aus [16], nur Beschriftung
+% uebersetzt -> Quellenangabe "aus", nicht "nach".
+% Nicht mehr zitiert (Nummern bleiben reserviert): [38]-[42]
+% ****************************************************************************
+
+\subsection{Die YOLO-Familie und YOLO26}
+\label{subsec:yolo}
+
+\ac{YOLO} ist ein einstufiger Detektor
+(vgl.\ Abschnitt~\ref{subsec:detektoren}), den Redmon et~al.\ 2016 vorgestellt
+haben und der gezielt auf Geschwindigkeit ausgelegt
+ist~\cite[Abschn.~1 und~3]{redmon2016}. Die
+YOLO-Familie ist der in der Industrie am weitesten verbreitete
+Echtzeitdetektor~\cite[Abschn.~1]{jocher2026}. YOLO fasst die Objekterkennung als
+ein einziges Regressionsproblem auf. Ein Netz berechnet aus dem vollständigen
+Bild in einem Durchlauf die Rahmen und die Klassenwahrscheinlichkeiten, das Bild
+wird also nur einmal betrachtet~\cite[Abschn.~1]{redmon2016}. Mehrstufige
+Verfahren sind langsam und schwer zu optimieren, weil ihre Komponenten getrennt
+trainiert werden müssen~\cite[Abschn.~1]{redmon2016}. YOLO wird dagegen als
+Ganzes direkt auf vollständigen Bildern trainiert und dabei unmittelbar auf die
+Erkennungsleistung hin optimiert~\cite[Abschn.~1 und~6]{redmon2016}.
+
+Zur Erkennung teilt YOLO das Eingabebild in ein Raster aus $S \times S$ Zellen
+(Abbildung~\ref{fig:yolo-modell}). Fällt der Mittelpunkt eines Objekts in eine
+Zelle, ist diese für seine Erkennung zuständig~\cite[Abschn.~2]{redmon2016}.
+Jede Zelle sagt $B$~Rahmen mit
+je einem Konfidenzwert sowie $C$~Klassenwahrscheinlichkeiten voraus. Der
+Konfidenzwert gibt an, wie sicher das Modell ist, dass der Rahmen ein Objekt
+enthält, und wie genau der Rahmen dieses umschließt~\cite[Abschn.~2]{redmon2016}.
+Das ursprüngliche Netz besteht aus 24~Faltungsschichten und zwei vollständig verbundenen
+Schichten~\cite[Abschn.~2.1]{redmon2016}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{abbildungen/abb_2_11_yolo_modell.png}
+  \caption[Funktionsweise von YOLO]{Funktionsweise von YOLO. Jede Zelle des
+    $S \times S$-Rasters sagt Rahmen mit Konfidenzwerten und
+    Klassenwahrscheinlichkeiten voraus. Daraus ergeben sich die endgültigen
+    Detektionen (aus~\cite[Abb.~2]{redmon2016}, Beschriftung ins Deutsche
+    übersetzt).}
+  \label{fig:yolo-modell}
+\end{figure}
+
+Der Nachteil von YOLO war bei seiner Veröffentlichung eine geringere Genauigkeit
+als bei den besten Detektoren. Vor allem kleine Objekte lokalisierte YOLO
+ungenau~\cite[Abschn.~1 und~4.4]{redmon2016}. Da jede Zelle nur zwei Rahmen und
+eine Klasse vorhersagt, werden kleine, dicht beieinanderliegende Objekte schlecht
+erkannt~\cite[Abschn.~2.4]{redmon2016}. Zudem arbeitet das Netz mit relativ
+groben Merkmalen~\cite[Abschn.~2.4]{redmon2016}. Die häufigste Fehlerursache
+sind falsche Lokalisierungen~\cite[Abschn.~2.4]{redmon2016}.
+
+\paragraph{YOLO26.}
+YOLO26 von Ultralytics baut auf YOLO11 auf~\cite[Abschn.~1]{jocher2026}. Von
+seinen Neuerungen gegenüber früheren YOLO-Versionen sind für diese Arbeit drei
+wichtig. Erstens kommt YOLO26 standardmäßig ohne \ac{NMS} aus. Bei herkömmlichen Detektoren können für ein
+Objekt mehrere überlappende Rahmen entstehen~\cite[Abschn.~2.3]{redmon2016}. Die
+\ac{NMS} verwirft dann alle Rahmen, die sich zu stark mit einem Rahmen höherer
+Konfidenz überlappen~\cite[S.~303]{szeliski2022}. YOLO26 lernt dagegen im
+Training, je Objekt nur einen Rahmen
+auszugeben~\cite[Abschn.~3.2.1]{jocher2026}. Zweitens wurde das Modul für den \ac{DFL} entfernt, wodurch vor allem kleine
+Modelle weniger Parameter und Rechenaufwand benötigen~\cite[Abschn.~3.2.2]{jocher2026}.
+Drittens sorgt das \ac{STAL} dafür, dass auch sehr kleine Objekte im Training
+berücksichtigt werden~\cite[Abschn.~3.3.3]{jocher2026}. Bisher konnten Objekte,
+die kleiner als der kleinste Rasterabstand der Merkmalskarten sind, ganz ohne
+Trainingssignal bleiben~\cite[Abschn.~1 und~3.3.3]{jocher2026}. Für diese Arbeit ist das relevant, da
+Kennzeichen aus der Luft nur wenige Pixel groß abgebildet werden können
+(vgl.\ Abschnitt~\ref{subsec:abbildungsgeometrie}).
+
+YOLO26 wird in fünf Größen von n bis x angeboten~\cite[Abschn.~3.5]{jocher2026}.
+Die kleinste Variante YOLO26n, die in dieser Arbeit eingesetzt wird, hat
+2,4~Mio. Parameter~\cite[Tab.~7]{jocher2026}.
