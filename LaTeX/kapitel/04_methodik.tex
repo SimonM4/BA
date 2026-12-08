@@ -57,7 +57,13 @@
 \subsection{Stufe 1 und 2: Transfer Learning mit YOLO26n}
 \label{subsec:training-yolo}
 
-\hinweis{Hyperparameter (Epochen, Bildgröße, Batch), Augmentierung, Hardware.}
+\hinweis{\begin{itemize}
+  \item Zuerst 2--3 Sätze Transfer Learning (Definition, Backbone und Head,
+    Begründung bei wenig Daten und Rechenzeit, Risiko Domain Gap). Verschoben aus Kap.~2 (dort entfällt Transfer Learning).
+    Quellen: Szeliski 2022 [32] Abschn.~5.4.7, Safran 2024 [22], Pan \& Yang 2010 und
+    Yosinski 2014 (beide noch beschaffen), COCO [42]
+  \item Hyperparameter (Epochen, Bildgröße, Batch), Augmentierung, Hardware.
+\end{itemize}}
 
 \subsection{Stufe 3: Zeichen-CNN mit Drohnen-Augmentierung}
 \label{subsec:training-cnn}
@@ -68,6 +74,11 @@
   \item Augmentierung: Verkleinerung auf 10--28~px, Unschärfe, Rauschen, JPEG,
     affine Verzerrung, Strichstärke
   \item Zwei Trainingsläufe (CPU 15~Epochen, Kaggle-GPU 60~Epochen)
+  \item Verschoben aus Kap.~2: Begründung, warum Segmentierung plus Einzelzeichen-CNN
+    gewählt wurde (statt segmentierungsfrei). Quellen: Safran 2024 [22] (eigenes
+    kleines CNN für Zeichen), LeCun 1998 [18], Laroca 2021 [2]
+  \item Verschoben nach Kap.~8: Segmentierungsfehler (erstes \enquote{L} von
+    \enquote{LIP} abgeschnitten) als Eigenschaft dieses Ansatzes einordnen
 \end{itemize}}
 
 \section{Simulation von Drohnenbedingungen}
