@@ -1,0 +1,94 @@
+% ****************************************************************************
+% Abschnitt 2.5  Bewertungsmetriken  (09.12.2026)
+% (wird in kapitel/02_grundlagen.tex eingebunden)
+% Quellen: [44] Padilla 2021, [46] Google 2026 (nur Precision/Recall), [43] Navarro 2001, [16] Redmon 2016, [2] Laroca 2021
+% ****************************************************************************
+
+\section{Bewertungsmetriken}
+\label{sec:metriken}
+
+Um zu beurteilen, wie zuverlässig ein \ac{ALPR}-System arbeitet, braucht man
+messbare Bewertungsmetriken. Erst mit ihnen lassen sich verschiedene Modelle
+vergleichen und der Einfluss von Auflösung, Blickwinkel und Bildqualität beziffern.
+Weil ein mehrstufiges System Fahrzeuge und Kennzeichen zuerst findet und dann liest,
+wird jede Teilaufgabe mit eigenen Metriken bewertet. Für das Finden werden die
+üblichen Metriken der Objekterkennung verwendet, für das Lesen zwei Metriken für
+Zeichenfolgen. Da das System auf einer Drohne möglichst in Echtzeit arbeiten soll,
+kommt die Laufzeit als weitere Größe hinzu.
+
+\paragraph{Intersection over Union.}
+Ob ein vorhergesagter Rahmen ein Objekt richtig trifft, wird über die Überlappung
+mit dem annotierten Rahmen (englisch \textit{ground truth}) bestimmt. Das gängige
+Maß dafür ist die \acf{IoU}, auch Jaccard-Index genannt. Sie ist die Fläche der
+Schnittmenge beider Rahmen geteilt durch die Fläche ihrer
+Vereinigung~\cite[S.~8]{padilla2021}:
+\begin{equation}
+  \mathrm{IoU} = \frac{\text{Fläche}(B_p \cap B_{gt})}{\text{Fläche}(B_p \cup B_{gt})}
+  \label{eq:iou}
+\end{equation}
+Dabei ist $B_p$ der vorhergesagte und $B_{gt}$ der annotierte Rahmen. Die \ac{IoU}
+liegt zwischen~0 (keine Überlappung) und~1 (exakte Übereinstimmung). Eine Detektion
+gilt als richtig, wenn ihre \ac{IoU} einen festgelegten Schwellwert
+überschreitet~\cite[S.~8]{padilla2021}.
+
+\paragraph{Precision und Recall.}
+Anhand der \ac{IoU} wird jede Detektion als richtig positiv (TP) oder falsch positiv
+(FP) eingeordnet. Ein FP ist eine Detektion ohne zugehöriges Objekt oder mit zu
+ungenauem Rahmen. Ein annotiertes Objekt, das nicht gefunden wurde, zählt als falsch
+negativ (FN)~\cite[S.~8\,f.]{padilla2021}. Daraus ergeben sich zwei
+Kennzahlen~\cite[S.~9]{padilla2021}\cite{google2026}:
+\begin{equation}
+  \mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}}
+  \qquad
+  \mathrm{Recall} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}
+  \label{eq:precision-recall}
+\end{equation}
+Die Precision gibt an, welcher Anteil der Detektionen richtig ist. Der Recall gibt
+an, welcher Anteil der vorhandenen Objekte gefunden wurde~\cite{google2026}.
+
+\paragraph{Average Precision.}
+Ein Detektor gibt zu jedem Rahmen eine Konfidenz aus, also einen Wert dafür, wie
+sicher er sich ist. Nur Detektionen oberhalb einer Konfidenzschwelle werden
+berücksichtigt. Eine höhere Schwelle verringert den Recall~\cite[S.~9]{padilla2021}\cite{google2026}. Verschiebt man die Schwelle
+schrittweise, entsteht eine Precision-Recall-Kurve. Die Fläche unter dieser zuvor
+geglätteten Kurve ist die Average Precision (AP) einer
+Klasse~\cite[S.~10]{padilla2021}. Sie fasst die Qualität des Detektors unabhängig
+von einer einzelnen Konfidenzschwelle in einer Zahl zusammen. Der Mittelwert der AP über alle
+Klassen heißt \acf{mAP}~\cite[S.~11]{padilla2021}.
+
+\paragraph{mAP50 und mAP50-95.}
+Unabhängig von der Konfidenzschwelle hängt die \ac{mAP} vom \ac{IoU}-Schwellwert
+ab, ab dem eine Detektion als richtig gilt. Die mAP50 verwendet den Schwellwert~0,5. Die mAP50-95 mittelt über zehn
+Schwellwerte von 0,50 bis~0,95~\cite[S.~17]{padilla2021}.
+
+\paragraph{Exact-Match-Rate.}
+Für die Zeichenerkennung ist entscheidend, ob ein Kennzeichen vollständig richtig
+gelesen wurde. Die Exact-Match-Rate ist der Anteil der Kennzeichen, deren erkannte
+Zeichenfolge exakt mit der korrekten übereinstimmt. Schon ein einziges falsches
+Zeichen macht die Lesung falsch.
+
+\paragraph{Character Error Rate.}
+Die \acf{CER} zeigt zusätzlich, wie viele Zeichen falsch sind. Sie beruht auf der
+Levenshtein-Distanz $d_{Lev}$, der minimalen Anzahl von Einfügungen, Löschungen und
+Ersetzungen, die eine Zeichenfolge in eine andere überführt~\cite[Abschn.~3.1]{navarro2001}.
+Die \ac{CER} setzt diese Distanz zwischen erkannter Folge~$h$ und korrekter Folge~$g$
+ins Verhältnis zur Länge der korrekten Folge:
+\begin{equation}
+  \mathrm{CER} = \frac{d_{Lev}(h, g)}{|g|}
+  \label{eq:cer}
+\end{equation}
+Eine \ac{CER} von~0 bedeutet eine fehlerfreie Lesung.
+
+\paragraph{Laufzeit.}
+Für den Einsatz auf einer Drohne ist neben der Genauigkeit die
+Verarbeitungsgeschwindigkeit wichtig. Sie wird als Inferenzzeit pro Bild oder als
+Anzahl verarbeiteter Bilder pro Sekunde (englisch \textit{frames per second}, fps)
+angegeben~\cite[Abschn.~1]{redmon2016}. Als echtzeitfähig gilt ein System in der
+Literatur meist ab 30~fps. Diese Grenze ergibt sich aus der Bildrate, mit der gängige
+Kameras Videos aufzeichnen~\cite[Abschn.~1]{laroca2021}.
+
+\hinweis{\begin{itemize}
+  \item Optional: Everingham 2010 [45] Abschn.~4.2 als Ursprung des
+    \ac{IoU}-Schwellwerts~0,5 ergänzen (derzeit nicht zitiert)
+  \item F1-Score bewusst weggelassen, da er in Kap.~6 nicht verwendet wird
+\end{itemize}}
