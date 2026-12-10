@@ -24,12 +24,12 @@ Schicht verbunden sind.
   \centering
   \resizebox{\textwidth}{!}{\input{abbildungen/abb_2_6_cnn_aufbau}}
   \caption[Grundaufbau eines Faltungsnetzes]{Grundaufbau eines Faltungsnetzes am
-    Beispiel der Zeichenerkennung.}
+    Beispiel der Zeichenerkennung (nach~\cite{tds2019transfer}).}
   \label{fig:cnn-aufbau}
 \end{figure}
 
 \paragraph{Eingabeschicht (Input Layer).}
-Die Eingabeschicht nimmt das Bild als Matrix von Pixelwerten auf~\cite[Abb.~5.35]{szeliski2022}. Die Bildgröße ist fest vorgegeben.
+Die Eingabeschicht nimmt das Bild als Matrix von Pixelwerten auf~\cite[S.~2284]{lecun1998}. Die Bildgröße ist fest vorgegeben.
 Zeichen werden daher vorab annähernd auf diese Größe normiert
 und zentriert~\cite[S.~2282\,f.]{lecun1998}.
 
@@ -69,8 +69,8 @@ Max-Pooling wird aus jedem $2 \times 2$-Fenster nur der größte Wert übernomme
 sodass sich Breite und Höhe halbieren (Abbildung~\ref{fig:pooling})~\cite[Abschn.~5.4.1]{szeliski2022}.
 Die geringere Auflösung macht das Netz unempfindlicher gegenüber kleinen
 Verschiebungen~\cite[S.~2284]{lecun1998}, wenn auch nicht vollständig
-verschiebungsinvariant~\cite[Abschn.~5.4.1]{szeliski2022}. Zudem sinkt der
-Rechenaufwand der folgenden Schichten~\cite[Abb.~5.34]{szeliski2022}. Faltungs- und Pooling-Schichten
+verschiebungsinvariant~\cite[Abschn.~5.4.1]{szeliski2022}. Da Breite und Höhe halbiert werden, muss eine folgende Schicht zudem nur noch
+ein Viertel der Positionen berechnen. Faltungs- und Pooling-Schichten
 wechseln sich mehrfach ab, wobei die Auflösung sinkt und die Zahl der
 Merkmalskarten steigt~\cite[S.~2284]{lecun1998}.
 

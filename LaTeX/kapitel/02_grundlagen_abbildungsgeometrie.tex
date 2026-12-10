@@ -12,7 +12,7 @@ Abbildungsgeometrie der Kamera bestimmt. Im Folgenden werden dazu das
 Lochkameramodell, die Umrechnung auf Pixel, die Bodenpixelgröße, englisch \ac{GSD}, und der Einfluss eines schrägen Blickwinkels beschrieben.
 
 Als Modell der Bildentstehung wird in der Computer Vision üblicherweise die
-Lochkamera mit perspektivischer Projektion verwendet~\cite{szeliski2022,torralba2024}.
+Lochkamera mit perspektivischer Projektion verwendet~\cites[S.~43]{szeliski2022}[Abschn.~5.3]{torralba2024}.
 Dabei verlaufen alle abbildenden Lichtstrahlen durch einen Punkt, das
 Projektionszentrum~$O$. Die Bildebene liegt im Abstand der Brennweite~$f$ hinter
 dem Projektionszentrum und senkrecht zur optischen Achse
@@ -20,17 +20,17 @@ dem Projektionszentrum und senkrecht zur optischen Achse
 Vereinfachung wird üblicherweise eine virtuelle Bildebene im gleichen Abstand vor
 dem Projektionszentrum betrachtet, auf der das Bild aufrecht erscheint und die
 Bildkoordinaten dasselbe Vorzeichen wie die Objektkoordinaten
-haben~\cite{torralba2024}. Ein Punkt mit den Kamerakoordinaten $(X, Y, Z)$, wobei
+haben~\cite[Abschn.~5.3.1]{torralba2024}. Ein Punkt mit den Kamerakoordinaten $(X, Y, Z)$, wobei
 $Z$ die Entfernung entlang der optischen Achse bezeichnet, wird nach dem
-Strahlensatz auf die Bildkoordinaten in der virtuellen Bildebene abgebildet~\cite{szeliski2022,torralba2024}.
+Strahlensatz auf die Bildkoordinaten in der virtuellen Bildebene abgebildet~\cites[S.~43]{szeliski2022}[Abschn.~5.3.1]{torralba2024}.
 \begin{equation}
   x = f\,\frac{X}{Z}, \qquad y = f\,\frac{Y}{Z}
   \label{eq:projektion}
 \end{equation}
  Die Bildgröße eines Objekts nimmt also umgekehrt
-proportional zu seiner Entfernung ab. Die Entfernung selbst lässt sich aus einem
+proportional zu seiner Entfernung ab~\cite[Abschn.~5.3.1]{torralba2024}. Die Entfernung selbst lässt sich aus einem
 einzelnen Bild ohne Zusatzinformation wie die bekannte Objektgröße nicht mehr
-bestimmen~\cite{szeliski2022,torralba2024}. Reale Objektive weichen vom idealen Lochkameramodell durch
+bestimmen~\cite[S.~43]{szeliski2022}. Reale Objektive weichen vom idealen Lochkameramodell durch
 Verzeichnung ab, bei der gerade Linien gekrümmt abgebildet
 werden~\cite[Abschn.~2.1.5]{szeliski2022}. Diese Abweichungen werden in dieser Arbeit
 vernachlässigt. Die abgeleiteten Flughöhen sind daher als Näherung zu verstehen.
@@ -40,7 +40,7 @@ vernachlässigt. Die abgeleiteten Flughöhen sind daher als Näherung zu versteh
   \input{abbildungen/abb_2_1_lochkamera}
   \caption[Lochkameramodell]{Lochkameramodell. Ein Objekt der Höhe~$H$ im
     Abstand~$Z$ wird auf dem Sensor mit der Höhe $b = f\,H/Z$ abgebildet
-    (nach~\cite{torralba2024}).}
+    (nach~\cite[Abb.~5.9]{torralba2024}).}
   \label{fig:lochkamera}
 \end{figure}
 
@@ -48,7 +48,7 @@ Der Bildsensor tastet die Bildebene in einem regelmäßigen Raster ab. Mit dem
 Pixelabstand~$p$ ergibt sich die Brennweite in Pixeln zu
 $f_{\mathrm{px}} = f/p$. Zusammen mit der Lage des Bildhauptpunkts bildet sie im
 vereinfachten Modell mit quadratischen Pixeln und ohne Scherung der Sensorachsen
-die inneren Kameraparameter~\cite{szeliski2022,torralba2024}. Ein Objekt
+die inneren Kameraparameter~\cites[S.~46\,f.]{szeliski2022}[Abschn.~39.3.1]{torralba2024}. Ein Objekt
 der Höhe~$H$, das im Abstand~$Z$ senkrecht zur optischen Achse ausgerichtet ist,
 wird auf dem Sensor mit der Höhe $b = f\,H/Z$ abgebildet und erscheint im Bild
 somit mit einer Höhe von
@@ -77,22 +77,22 @@ Gleichung~\eqref{eq:fpx} mit der Bilddiagonale in Pixeln statt mit~$W$
 anzuwenden. 
 
 Die \acs{GSD} gibt an, welche Strecke am Boden ein einzelnes Pixel
-abdeckt~\cite{maset2024}. Blickt die Kamera senkrecht auf eine ebene Fläche,
+abdeckt~\cite[Abschn.~2]{maset2024}. Blickt die Kamera senkrecht auf eine ebene Fläche,
 sind Bild- und Bodenebene parallel, und der Bildmaßstab ist im
 gesamten Bild konstant. Die Maßstabszahl beträgt $h/f$ mit der Flughöhe~$h$ über
-Grund~\cite{maset2024}. Multipliziert mit der Pixelgröße ergibt sich
+Grund~\cite[Abschn.~3, Gl.~(28)]{maset2024}. Multipliziert mit der Pixelgröße ergibt sich
 \begin{equation}
   \mathrm{GSD} = \frac{h\,p}{f} = \frac{h}{f_{\mathrm{px}}}
   \label{eq:gsd}
 \end{equation}
-\cite{maset2024}. Die \acs{GSD} ist dabei ein geometrischer Abtastabstand. Wie fein
+\cite[Gl.~(2) und~(28)]{maset2024}. Die \acs{GSD} ist dabei ein geometrischer Abtastabstand. Wie fein
 Details tatsächlich aufgelöst werden, hängt zusätzlich von Unschärfe, Rauschen und
-Kompression ab~\cite[Abschn.~2.3]{szeliski2022}, deren Einfluss in
-Abschnitt~\ref{sec:simulation} simuliert wird. Analog zur \acs{GSD} beträgt der Abtastabstand in einer Objektebene, die
+Kompression ab~\cite[Abschn.~2.3]{szeliski2022}. Davon wird in
+Abschnitt~\ref{sec:simulation} die Unschärfe simuliert. Analog zur \acs{GSD} beträgt der Abtastabstand in einer Objektebene, die
 im Abstand~$Z$ senkrecht zur optischen Achse liegt, $s_Z = Z/f_{\mathrm{px}}$,
 sodass sich die Pixelhöhe nach Gleichung~\eqref{eq:pixelhoehe} als $N = H/s_Z$
 schreiben lässt. Für ein einzeiliges deutsches Kennzeichen mit einer Höhe von
-$H_{\mathrm{KZ}} = \qty{110}{\milli\metre}$~\cite[Anl.~4]{fzv2023} kann damit für
+$H_{\mathrm{KZ}} = \qty{110}{\milli\metre}$~\cite[Anl.~4 Abschn.~1 Nr.~1]{fzv2023} kann damit für
 jede Kamera und Entfernung abgeschätzt werden, wie viele Pixel für die Erkennung
 zur Verfügung stehen.
 
@@ -148,7 +148,7 @@ Bildmaßstab der Bodenebene über das Bild hinweg. Selbst im Bildhauptpunkt
 unterscheidet er sich bei einer Neigung~$\varphi$ der optischen Achse gegen die
 Lotrichtung in Neigungsrichtung (Faktor $1/\cos^2\varphi$) und quer dazu (Faktor
 $1/\cos\varphi$) gegenüber einem senkrechten Blick nach unten aus
-derselben Höhe~\cite{maset2024}.\footnote{In~\cite{maset2024} bezeichnet $\varphi$ die
+derselben Höhe~\cite[Gl.~(17) und~(18)]{maset2024}.\footnote{In~\cite[Abschn.~2 und~3.1]{maset2024} bezeichnet $\varphi$ die
   Drehung der Kamera, wobei der senkrechte Blick nach unten dort
   $\varphi = \pi$ entspricht. Der hier verwendete Neigungswinkel gegen die Lotrichtung
   entspricht dort dem Winkel $\gamma = \pi - \varphi$. Die Beträge der Faktoren
@@ -156,7 +156,7 @@ derselben Höhe~\cite{maset2024}.\footnote{In~\cite{maset2024} bezeichnet $\varp
 $\varphi = \ang{90} - \theta$. Die in der Literatur verbreitete Formel für die \acs{GSD}
 von Schrägbildern beschreibt exakt nur den Maßstab quer zur Neigungsrichtung, und
 die bekannten Formeln gelten nur für eine Neigung um eine einzige
-Achse~\cite{maset2024}. Für das senkrecht stehende Kennzeichen ist dagegen
+Achse~\cite[Abschn.~3.1 und~4]{maset2024}. Für das senkrecht stehende Kennzeichen ist dagegen
 Gleichung~\eqref{eq:schraeg} maßgeblich, da nicht die Boden-, sondern die
 Kennzeichenebene abgetastet wird. Außerhalb der Bildmitte wird ein kleines,
 senkrecht zum Sichtstrahl ausgerichtetes Objekt bei verzeichnungsfreier Abbildung

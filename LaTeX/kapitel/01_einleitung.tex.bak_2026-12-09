@@ -1,0 +1,52 @@
+% ****************************************************************************
+% Kapitel 1  Einleitung
+% ****************************************************************************
+\chapter{Einleitung}
+\label{ch:einleitung}
+
+\hinweis{Umfang: ca.~3~Seiten à ca.~2.000~Zeichen. Kurzer Einstieg (2--3~Sätze) in
+  das Thema: Drohnen werden zunehmend für Verkehrs- und Sicherheitsaufgaben
+  eingesetzt; die automatische Kennzeichenerkennung aus der Luft ist dabei durch
+  kleine Objektgrößen und schräge Blickwinkel erschwert.}
+
+\section{Motivation und Problemstellung}
+\label{sec:motivation}
+
+\hinweis{\begin{itemize}
+  \item Einsatzszenarien (z.\,B. Verkehrsüberwachung, Suche nach Fahrzeugen,
+    Parkraum) und warum Drohnen hier Vorteile bieten
+  \item Problem: Kennzeichen sind aus der Luft nur wenige Pixel groß, perspektivisch
+    verzerrt, unscharf und komprimiert
+  \item Bisherige ALPR-Systeme sind für bodengebundene Kameras optimiert
+    (Übersichtsarbeit im Quellenordner: [1])
+\end{itemize}}
+
+\section{Zielsetzung und Forschungsfrage}
+\label{sec:zielsetzung}
+
+\hinweis{\begin{itemize}
+  \item Forschungsfrage wörtlich: \enquote{Bis zu welchem Blickwinkel, welcher
+    Auflösung und welcher Bildqualität lässt sich eine Kennzeichenerkennung mit
+    simulierten Drohnenbedingungen zuverlässig betreiben, und welche Flughöhe ergibt
+    sich daraus für die DJI Matrice~4TD?}
+  \item Teilziele: (1)~dreistufige Erkennungspipeline aufbauen, (2)~Grenzen unter
+    simulierten Bedingungen messen, (3)~daraus maximale Flughöhe ableiten
+  \item Messbare Definition von \enquote{zuverlässig} ankündigen (wird in
+    Abschnitt~\ref{sec:versuchsdesign} festgelegt)
+\end{itemize}}
+
+\section{Abgrenzung}
+\label{sec:abgrenzung}
+
+\hinweis{\begin{itemize}
+  \item Nur deutsche Kennzeichen (einzeilig, FE-Schrift) im Test
+  \item Simulation statt realer Flugversuche; keine Echtzeit-Integration an Bord der
+    Drohne
+  \item Keine Behandlung von Nacht- und Wärmebildaufnahmen
+\end{itemize}}
+
+\section{Aufbau der Arbeit}
+\label{sec:aufbau}
+
+\hinweis{Ein Absatz, der kurz beschreibt, was in den Kapiteln~\ref{ch:grundlagen}
+  bis~\ref{ch:fazit} behandelt wird.}

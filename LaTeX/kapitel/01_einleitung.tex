@@ -17,32 +17,65 @@
     Parkraum) und warum Drohnen hier Vorteile bieten
   \item Problem: Kennzeichen sind aus der Luft nur wenige Pixel groß, perspektivisch
     verzerrt, unscharf und komprimiert
-  \item Bisherige ALPR-Systeme sind für bodengebundene Kameras optimiert
-    (Übersichtsarbeit im Quellenordner: [1])
+  \item Bisherige ALPR-Systeme setzen meist eine weitgehend frontale Ansicht
+    voraus [23, Abschn.~1], öffentliche Datensätze enthalten überwiegend frontale
+    Aufnahmen aus festen Blickwinkeln [1, S.~11216]. Drohnen kommen in [1] nicht vor.
 \end{itemize}}
 
 \section{Zielsetzung und Forschungsfrage}
 \label{sec:zielsetzung}
 
+Im Zentrum dieser Arbeit steht die folgende Leitfrage:
+
+\begin{quote}
+  \emph{Welche maximale Entfernung und Flughöhe gilt für Drohnen zur Erkennung
+  von Kennzeichen an PKWs?}
+\end{quote}
+
+Zur Beantwortung wird die Leitfrage in drei Teilfragen (TF) gegliedert, die
+jeweils einen Einflussfaktor auf die Erkennung isoliert betrachten:
+
+\begin{description}
+  \item[TF1 -- Auflösung:] Mit welcher Auflösung muss ein Kennzeichen
+    aufgezeichnet werden, damit es zuverlässig gefunden und gelesen werden kann?
+  \item[TF2 -- Blickwinkel:] Bis zu welchem Blickwinkel kann ein Kennzeichen
+    zuverlässig gefunden und gelesen werden?
+  \item[TF3 -- Bildqualität:] Bis zu welcher Unschärfe, etwa durch Fokusfehler
+    oder die Bewegung der Drohne, kann ein Kennzeichen zuverlässig gefunden und
+    gelesen werden?
+\end{description}
+
 \hinweis{\begin{itemize}
-  \item Forschungsfrage wörtlich: \enquote{Bis zu welchem Blickwinkel, welcher
-    Auflösung und welcher Bildqualität lässt sich eine Kennzeichenerkennung mit
-    simulierten Drohnenbedingungen zuverlässig betreiben, und welche Flughöhe ergibt
-    sich daraus für die DJI Matrice~4TD?}
-  \item Teilziele: (1)~dreistufige Erkennungspipeline aufbauen, (2)~Grenzen unter
-    simulierten Bedingungen messen, (3)~daraus maximale Flughöhe ableiten
-  \item Messbare Definition von \enquote{zuverlässig} ankündigen (wird in
-    Abschnitt~\ref{sec:versuchsdesign} festgelegt)
+  \item Entschieden 10.12.2026: TF3 umfasst nur Unschärfe (Fokus- bzw.\
+    Gauß-Unschärfe und Bewegungsunschärfe). Keine Kompressionsartefakte, kein
+    Rauschen, keine Pixelfehler, keine Witterung (siehe Abschnitt~\ref{sec:abgrenzung},
+    Ausblick in Abschnitt~\ref{sec:ausblick}). Exposé nannte in TF3 noch JPEG.
+  \item Abweichung vom Exposé: Leitfrage dort \enquote{für eine gegebene
+    Drohnenkamera}, TF4 (Ableitung der Flughöhe) und H1--H3 fehlen hier noch
 \end{itemize}}
+
+Was in diesem Zusammenhang unter \enquote{zuverlässig} zu verstehen ist, wird
+in Abschnitt~\ref{sec:versuchsdesign} anhand messbarer Kriterien festgelegt.
 
 \section{Abgrenzung}
 \label{sec:abgrenzung}
 
+Untersucht werden ausschließlich deutsche, einzeilige Kennzeichen.
+
 \hinweis{\begin{itemize}
-  \item Nur deutsche Kennzeichen (einzeilig, FE-Schrift) im Test
+  \item ggf. ergänzen: FE-Schrift
   \item Simulation statt realer Flugversuche; keine Echtzeit-Integration an Bord der
     Drohne
   \item Keine Behandlung von Nacht- und Wärmebildaufnahmen
+  \item Bildqualität nur als Unschärfe (TF3, entschieden 10.12.2026): keine Witterung
+    (Schnee, Nebel, Regen), kein Rauschen, keine Pixelfehler, keine
+    Kompressionsartefakte. Beleg, dass Witterung und Nacht eine eigene offene
+    Herausforderung sind: Shashirangana 2021 [1] S.~11218
+  \item Keine Geolokalisierung der Fahrzeuge
+  \item Unterscheidungszeichen mit Umlauten (z.\,B. TÜ, GÖ) werden vom Zeichen-CNN
+    (A--Z, 0--9) nicht abgedeckt, alternativ Ä, Ö, Ü als Klassen ergänzen
+  \item Keine zweizeiligen und keine Sonderkennzeichen (Saison-, Kurzzeit-, rote,
+    grüne, Dienstkennzeichen), vgl. Abschnitt~\ref{sec:kennzeichen}
 \end{itemize}}
 
 \section{Aufbau der Arbeit}

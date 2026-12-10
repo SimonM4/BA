@@ -10,17 +10,30 @@
 \section{Interpretation der Ergebnisse}
 \label{sec:interpretation}
 
-\hinweis{Engpass Zeichenerkennung (Segmentierung, Unterschied synthetische vs.\
-  echte Daten); Vergleich mit Literatur.}
+\hinweis{\begin{itemize}
+  \item Engpass Zeichenerkennung (Segmentierung, Unterschied synthetische vs.\ echte
+    Daten), Vergleich mit Literatur
+  \item Leithypothese und H1--H3 einzeln beantworten
+  \item Aus 4.3.2: Segmentierungsfehler (erstes \enquote{L} von \enquote{LIP}
+    abgeschnitten) als Eigenschaft des Ansatzes einordnen
+  \item Aus 2.3.1: Softmax-Ausgabe ist keine verlässliche Konfidenz
+  \item Aus 6.6: Bewertung der Echtzeitfähigkeit
+  \item Vergleichswerte für die Mindestpixelhöhe: Draghici setzt 15~px Zeichenhöhe
+    voraus [1, S.~11209], Johnson-Kriterium ca. 19~px [13], DORI 27,5~px [14] (beide
+    Dateien fehlen noch), MRTMD 76 $\times$ 22~px [26] (nur README, im Paper prüfen)
+\end{itemize}}
 
 \section{Grenzen der Arbeit und Validität}
 \label{sec:grenzen}
 
-\hinweis{Simulation vs.\ reale Flüge, kleine Testmenge (Konfidenz), Auswahl der
-  Datensätze.}
+\hinweis{Simulation vs.\ reale Flüge, kleine Testmenge (n = 13, Konfidenz), Auswahl
+  der Datensätze, Beinahe-Duplikate [27], Cross-Dataset-Generalisierung [28], affine
+  statt perspektivischer Simulation (falls nicht angeglichen), Testbilder nur bis ca.
+  40~px Kennzeichenhöhe.}
 
 \section{Rechtliche und ethische Aspekte}
 \label{sec:recht-ethik}
 
 \hinweis{Kennzeichen als personenbezogene Daten (DSGVO), Zweckbindung, Einsatz durch
-  Behörden.}
+  Behörden, rechtliche Rahmenbedingungen für Flughöhen ([29], LuftVO). Quellen für
+  DSGVO, BVerfG 1~BvR 142/15 und LuftVO fehlen noch im Quellenordner.}

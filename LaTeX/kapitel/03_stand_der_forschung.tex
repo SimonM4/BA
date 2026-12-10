@@ -11,7 +11,8 @@
 \label{sec:alpr}
 
 \hinweis{Überblick klassischer und lernbasierter ALPR-Verfahren (im Quellenordner:
-  [1], [2], [23], [24]).}
+  [1], [2], [23], [24], neu auch [47] Du 2013, [48] Laroca 2018, [49] Anagnostopoulos
+  2008, alle bereits in literatur.bib). Text vom 09.12.2026 wieder gelöscht.}
 
 \section{Mehrstufige YOLO-basierte Pipelines}
 \label{sec:pipelines}
@@ -22,9 +23,13 @@
   \item Verschoben aus Kap.~2 (Abschnitt Zeichenerkennung entfällt dort): kurz die zwei
     Grundansätze der Zeichenerkennung erklären, segmentierungsbasiert (Segmentierung,
     dann Einzelzeichen-CNN) und segmentierungsfrei (ganze Zeichenfolge). Quellen:
-    Shashirangana 2021 [1] S.~11204\,f., Xu 2018 [24] Abschn.~2.3, Laroca 2021 [2]
-    Abschn.~1 (Segmentierung fehleranfällig). Quelle für CRNN (Shi et~al.\ 2017) fehlt
-    noch.
+    Shashirangana 2021 [1] S.~11205 und~11212, Xu 2018 [24] Abschn.~2.3, Laroca 2021 [2]
+    Abschn.~1 (Segmentierung fehleranfällig). CRNN: Shi et~al.\ 2017 [50] liegt im
+    Quellenordner, noch in literatur.bib eintragen.
+  \item Abgrenzung zu 3.1 klären (3.1 ist noch offen): erst Fahrzeug, dann Kennzeichen
+    [48], mehrstufig gegen einstufig, Fehlerfortpflanzung nur in einem der beiden
+    Abschnitte. Schwerpunkt hier: Zeichenerkennung und Safran [22] als nächstverwandte
+    Arbeit.
 \end{itemize}}
 
 \section{Objekt- und Kennzeichenerkennung aus der Drohnenperspektive}
@@ -32,14 +37,10 @@
 
 \hinweis{\begin{itemize}
   \item Kleine Objekte in Luftbildern, VisDrone [3]
-  \item Aus 2.3.2 verschoben: Vergleich YOLO und Faster R-CNN auf PASCAL VOC 2007:
-    YOLO 45 Bilder/s bei \qty{63,4}{\percent} mAP, Faster R-CNN (VGG-16) 7 Bilder/s
-    bei \qty{73,2}{\percent} [16, Tab.~1]. YOLO macht mehr Lokalisierungsfehler,
-    aber weniger Hintergrundfehler als Fast R-CNN [16, Abschn.~4.2]. YOLO hat
-    Schwierigkeiten mit kleinen Objekten, besonders in Gruppen [16, Abschn.~2.4
-    und~4.4] -- relevant, da Kennzeichen aus der Luft nur wenige Pixel groß sind
-    (Verweis auf Abschnitt~\ref{subsec:abbildungsgeometrie}). Hinweis: Zahlen von
-    2016, neuere YOLO-Versionen einordnen.
+  \item VOC-2007-Vergleich YOLO gegen Faster R-CNN [16, Tab.~1] gehört nicht zur
+    Drohnenperspektive: nach 4.1 (Begründung einstufiger Detektor) oder streichen.
+    Die Schwäche von YOLO bei kleinen Objekten steht schon in
+    Abschnitt~\ref{subsec:yolo}, hier nur darauf verweisen.
   \item Kennzeichenerkennung mit Drohnen [8]--[10], [25], [26]: Welche Flughöhen
     und Winkel wurden untersucht?
 \end{itemize}}
@@ -48,5 +49,5 @@
 \label{sec:forschungsluecke}
 
 \hinweis{Kaum systematische Untersuchung der Grenzen (Pixelgröße, Winkel,
-  Bildqualität) mit Übertragung auf ein konkretes Drohnenmodell -- genau hier setzt
+  Bildqualität) mit Übertragung auf eine gegebene Drohnenkamera -- genau hier setzt
   die Arbeit an.}

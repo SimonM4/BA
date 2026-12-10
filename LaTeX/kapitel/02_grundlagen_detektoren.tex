@@ -11,14 +11,14 @@
 \label{subsec:detektoren}
 
 Ein Objektdetektor bestimmt für jedes Objekt im Bild dessen Klasse und einen
-umschließenden Rahmen (englisch \textit{bounding box})~\cite[S.~303]{szeliski2022}.
+umschließenden Rahmen (englisch \textit{bounding box})~\cite[S.~302]{szeliski2022}.
 Detektoren auf Basis von Faltungsnetzen werden in zweistufige und einstufige Verfahren
 unterteilt~\cite[Abschn.~6.3.3 und~6.7]{szeliski2022}.
 
 \paragraph{Zweistufige Detektoren.}
 Zweistufige Detektoren schlagen zunächst Bildbereiche vor, in denen sich ein
 Objekt befinden könnte. Im zweiten Schritt wird jeder dieser Bereiche
-klassifiziert und sein Rahmen verfeinert~\cite[Abschn.~1]{ren2017}\cite[Abschn.~1]{redmon2016}. Bei
+klassifiziert und sein Rahmen verfeinert~\cites[Abschn.~1]{redmon2016}[Abschn.~1]{ren2017}. Bei
 Faster R-CNN übernimmt ein eigenes Faltungsnetz, das \textit{Region Proposal
 Network}, die erste Stufe. Es nutzt dieselben Faltungsschichten wie der Detektor
 der zweiten Stufe, sodass die Regionsvorschläge kaum zusätzliche Rechenzeit
@@ -32,4 +32,4 @@ gesamten Bild vorher~\cite[Abschn.~1]{redmon2016}.
 Die beiden Ansätze unterscheiden sich vor allem im Verhältnis von
 Geschwindigkeit und Genauigkeit. Einstufige Detektoren arbeiten in der Regel
 deutlich schneller, zweistufige erreichen dafür häufig eine höhere
-Genauigkeit~\cite[Abb.~6.31a]{szeliski2022}\cite[Tab.~1]{redmon2016}.
+Genauigkeit~\cites[Tab.~1]{redmon2016}[Abb.~6.31a]{szeliski2022}.

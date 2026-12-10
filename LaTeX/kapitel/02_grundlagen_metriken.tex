@@ -1,7 +1,8 @@
 % ****************************************************************************
 % Abschnitt 2.5  Bewertungsmetriken  (09.12.2026)
 % (wird in kapitel/02_grundlagen.tex eingebunden)
-% Quellen: [44] Padilla 2021, [46] Google 2026 (nur Precision/Recall), [43] Navarro 2001, [16] Redmon 2016, [2] Laroca 2021
+% Quellen: [44] Padilla 2021, [43] Navarro 2001, [16] Redmon 2016, [2] Laroca 2021,
+%          [1] Shashirangana 2021 (IoU, S. 11215)
 % ****************************************************************************
 
 \section{Bewertungsmetriken}
@@ -21,7 +22,7 @@ Ob ein vorhergesagter Rahmen ein Objekt richtig trifft, wird über die Überlapp
 mit dem annotierten Rahmen (englisch \textit{ground truth}) bestimmt. Das gängige
 Maß dafür ist die \acf{IoU}, auch Jaccard-Index genannt. Sie ist die Fläche der
 Schnittmenge beider Rahmen geteilt durch die Fläche ihrer
-Vereinigung~\cite[S.~8]{padilla2021}:
+Vereinigung~\cites[S.~8]{padilla2021}[S.~11215]{shashirangana2021}:
 \begin{equation}
   \mathrm{IoU} = \frac{\text{Fläche}(B_p \cap B_{gt})}{\text{Fläche}(B_p \cup B_{gt})}
   \label{eq:iou}
@@ -29,14 +30,14 @@ Vereinigung~\cite[S.~8]{padilla2021}:
 Dabei ist $B_p$ der vorhergesagte und $B_{gt}$ der annotierte Rahmen. Die \ac{IoU}
 liegt zwischen~0 (keine Überlappung) und~1 (exakte Übereinstimmung). Eine Detektion
 gilt als richtig, wenn ihre \ac{IoU} einen festgelegten Schwellwert
-überschreitet~\cite[S.~8]{padilla2021}.
+überschreitet~\cites[S.~8]{padilla2021}[S.~11215]{shashirangana2021}.
 
 \paragraph{Precision und Recall.}
 Anhand der \ac{IoU} wird jede Detektion als richtig positiv (TP) oder falsch positiv
 (FP) eingeordnet. Ein FP ist eine Detektion ohne zugehöriges Objekt oder mit zu
 ungenauem Rahmen. Ein annotiertes Objekt, das nicht gefunden wurde, zählt als falsch
 negativ (FN)~\cite[S.~8\,f.]{padilla2021}. Daraus ergeben sich zwei
-Kennzahlen~\cite[S.~9]{padilla2021}\cite{google2026}:
+Kennzahlen~\cite[S.~9]{padilla2021}:
 \begin{equation}
   \mathrm{Precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}}
   \qquad
@@ -44,12 +45,12 @@ Kennzahlen~\cite[S.~9]{padilla2021}\cite{google2026}:
   \label{eq:precision-recall}
 \end{equation}
 Die Precision gibt an, welcher Anteil der Detektionen richtig ist. Der Recall gibt
-an, welcher Anteil der vorhandenen Objekte gefunden wurde~\cite{google2026}.
+an, welcher Anteil der vorhandenen Objekte gefunden wurde~\cite[S.~9]{padilla2021}.
 
 \paragraph{Average Precision.}
 Ein Detektor gibt zu jedem Rahmen eine Konfidenz aus, also einen Wert dafür, wie
 sicher er sich ist. Nur Detektionen oberhalb einer Konfidenzschwelle werden
-berücksichtigt. Eine höhere Schwelle verringert den Recall~\cite[S.~9]{padilla2021}\cite{google2026}. Verschiebt man die Schwelle
+berücksichtigt. Eine höhere Schwelle verringert den Recall~\cite[S.~9\,f.]{padilla2021}. Verschiebt man die Schwelle
 schrittweise, entsteht eine Precision-Recall-Kurve. Die Fläche unter dieser zuvor
 geglätteten Kurve ist die Average Precision (AP) einer
 Klasse~\cite[S.~10]{padilla2021}. Sie fasst die Qualität des Detektors unabhängig
@@ -64,8 +65,7 @@ Schwellwerte von 0,50 bis~0,95~\cite[S.~17]{padilla2021}.
 \paragraph{Exact-Match-Rate.}
 Für die Zeichenerkennung ist entscheidend, ob ein Kennzeichen vollständig richtig
 gelesen wurde. Die Exact-Match-Rate ist der Anteil der Kennzeichen, deren erkannte
-Zeichenfolge exakt mit der korrekten übereinstimmt. Schon ein einziges falsches
-Zeichen macht die Lesung falsch.
+Zeichenfolge exakt mit der korrekten übereinstimmt. Schon ein einziges falsches Zeichen macht die Lesung falsch~\cite[Abschn.~4.2]{laroca2021}.
 
 \paragraph{Character Error Rate.}
 Die \acf{CER} zeigt zusätzlich, wie viele Zeichen falsch sind. Sie beruht auf der

@@ -14,7 +14,8 @@
   \item Stufe~1: Fahrzeugdetektion (YOLO26n), Stufe~2: Kennzeichendetektion
     (YOLO26n), Stufe~3: Segmentierung + Zeichen-CNN + Syntaxprüfung
   \item Video: Objektverfolgung (IoU-Tracking) und Mehrheitsentscheid über mehrere
-    Bilder
+    Bilder. Wird weder in Kap.~2 erklärt noch in Kap.~6 ausgewertet: nur kurz nennen
+    (Details in 5.2) oder in Kap.~6 auswerten
   \item Aus 2.3.2 verschoben: Begründung für einstufige Detektoren in Stufe~1
     und~2 -- kurze Verarbeitungszeit für die Auswertung von Videobildern
     (Geschwindigkeit/Genauigkeit: [32, Abb.~6.31], [16, Tab.~1]), trotz bekannter
@@ -37,7 +38,9 @@
 \subsection{Kennzeichendatensätze für die Kennzeichendetektion}
 \label{subsec:kennzeichendaten}
 
-\hinweis{Herkunft der Datensätze, Vereinheitlichung der Labels, Aufteilung.}
+\hinweis{Herkunft und Lizenz der Datensätze, Vereinheitlichung der Labels,
+  Aufteilung. Duplikatprüfung Train/Test nach Laroca 2023 [27] (Roboflow-Daten
+  enthalten viele LIP-Kennzeichen).}
 
 \subsection{Synthetische Zeichendaten und deutsche Testkennzeichen}
 \label{subsec:testkennzeichen}
@@ -45,8 +48,8 @@
 \hinweis{\begin{itemize}
   \item Erzeugung synthetischer Zeichen und Kennzeichen; Negativbeispiele
     (\enquote{kein Zeichen})
-  \item Testmenge: nur deutsche Kennzeichen mit manuell erfasstem Klartext; Größe
-    der Testmenge offen nennen
+  \item Testmenge: nur deutsche Kennzeichen mit manuell erfasstem Klartext. Ziel laut
+    Exposé mindestens 100 Kennzeichen (Stand 28.10.: 13), Größe offen nennen
 \end{itemize}}
 
 \section{Training}
@@ -77,6 +80,8 @@
   \item Verschoben aus Kap.~2: Begründung, warum Segmentierung plus Einzelzeichen-CNN
     gewählt wurde (statt segmentierungsfrei). Quellen: Safran 2024 [22] (eigenes
     kleines CNN für Zeichen), LeCun 1998 [18], Laroca 2021 [2]
+  \item Verschoben aus 2.3.1 (Kürzung 05.12.): Kreuzentropie als Fehlerfunktion,
+    Optimierer und Datenaugmentierung hier einführen
   \item Verschoben nach Kap.~8: Segmentierungsfehler (erstes \enquote{L} von
     \enquote{LIP} abgeschnitten) als Eigenschaft dieses Ansatzes einordnen
 \end{itemize}}
@@ -88,7 +93,15 @@
   \item Auflösung: Herunterskalieren auf definierte Kennzeichenhöhen in Pixeln
   \item Blickwinkel: perspektivische Stauchung um $\cos\theta$ in definierten
     Winkelschritten (Geometrie: Abschnitt~\ref{subsec:abbildungsgeometrie})
-  \item Bildqualität: Gauß-Unschärfe und JPEG-Kompressionsstufen
+  \item Bildqualität (TF3, entschieden 10.12.2026): nur Gauß- und Bewegungsunschärfe
+    ($\sigma \approx L/\sqrt{12}$), Störungsmodelle hier kurz mit Quelle einführen
+    ([7], [15] fehlt noch als Datei). Keine JPEG-Stufen, kein Rauschen, keine
+    Witterung
+  \item Stufen laut Exposé: 6--28~px Kennzeichenhöhe, \ang{0}--\ang{70},
+    Kombinationen mit geringer Auflösung (die JPEG-Stufen 95--10 aus dem Exposé
+    entfallen)
+  \item Blickwinkel laut Exposé per Homographie (perspektivisch), Test vom 28.10.
+    nutzte noch eine affine Näherung: angleichen oder begründen
   \item Begründung der gewählten Stufen und Grenzen der Simulation
 \end{itemize}}
 
@@ -96,8 +109,11 @@
 \label{sec:versuchsdesign}
 
 \hinweis{\begin{itemize}
-  \item Festlegung eines messbaren Kriteriums, z.\,B. \enquote{Exact-Match-Rate
-    $\geq X$\,\% bzw. CER $\leq Y$\,\%} -- mit Begründung; Konfidenzintervall nach
-    Wilson [19], Vergleich zweier Modelle nach McNemar [20]
+  \item Kriterien laut Exposé: Finden Recall $\geq 95$\,\%, Lesen Exact Match
+    $\geq 90$\,\%, jeweils untere Grenze des 95-\%-Wilson-Intervalls [19] (PDF fehlt
+    noch). Zusätzlich relatives Kriterium: höchstens 10~Prozentpunkte Verlust gegenüber
+    ungestört
+  \item Leithypothese und H1--H3 aus dem Exposé operationalisieren, H2 per McNemar [20]
+    ($\alpha = 0{,}05$)
   \item Getrennte Bewertung jeder Stufe und der Gesamtpipeline
 \end{itemize}}
