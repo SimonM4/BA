@@ -4,8 +4,10 @@
 \chapter{Implementierung}
 \label{ch:implementierung}
 
-\hinweis{Umfang: ca.~4~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Umsetzung der
-  Methodik in Software.}
+\hinweis{Umfang: ca.~6~Seiten à ca.~2.000~Zeichen (Umbau 11.12.2026: Datensätze und
+  Training aus Kap.~\ref{ch:methodik} hierher verschoben, kompakt halten. Lange
+  Tabellen zu Hyperparametern und Datensatzstatistiken in den Anhang). Einleitender
+  Satz: Umsetzung der Methodik in Software.}
 
 \section{Systemumgebung und Werkzeuge}
 \label{sec:umgebung}
@@ -15,8 +17,69 @@
 \section{Aufbau der Pipeline-Software}
 \label{sec:software}
 
-\hinweis{Module der Pipeline, Datenfluss, Tracking und Mehrheitsentscheid,
-  Syntaxprüfung deutscher Kennzeichen.}
+\hinweis{Module der Pipeline, Datenfluss, Syntaxprüfung deutscher Kennzeichen.
+  Tracking und Mehrheitsentscheid nicht beschreiben (entschieden 11.12.2026).}
+
+\section{Trainingsdaten}
+\label{sec:datensaetze}
+
+\hinweis{Aus Kap.~4 hierher verschoben (Umbau 11.12.2026). Überleitung: Für jede Stufe
+  wird ein eigener Datensatz verwendet. Die Testdaten stehen in
+  Abschnitt~\ref{sec:testdaten}.}
+
+\subsection{VisDrone für die Fahrzeugdetektion}
+\label{subsec:visdrone}
+
+\hinweis{Umfang, Klassen, Aufteilung Train/Val/Test-dev, Umwandlung ins YOLO-Format
+  [3].}
+
+\subsection{Kennzeichendatensätze für die Kennzeichendetektion}
+\label{subsec:kennzeichendaten}
+
+\hinweis{Herkunft und Lizenz der Datensätze, Vereinheitlichung der Labels,
+  Aufteilung. Duplikatprüfung gegen die Testdaten siehe
+  Abschnitt~\ref{sec:testdaten}.}
+
+\subsection{Synthetische Zeichendaten}
+\label{subsec:synthdaten}
+
+\hinweis{Erzeugung synthetischer Zeichen und Kennzeichen; Negativbeispiele
+  (\enquote{kein Zeichen}). Deutsche Testkennzeichen jetzt in
+  Abschnitt~\ref{sec:testdaten}.}
+
+\section{Training}
+\label{sec:training}
+
+\hinweis{Aus Kap.~4 hierher verschoben (Umbau 11.12.2026). Überleitung:
+  Unterschiedliche Trainingsstrategien je Stufe.}
+
+\subsection{Stufe 1 und 2: Transfer Learning mit YOLO26n}
+\label{subsec:training-yolo}
+
+\hinweis{\begin{itemize}
+  \item Zuerst 2--3 Sätze Transfer Learning (Definition, Backbone und Head,
+    Begründung bei wenig Daten und Rechenzeit, Risiko Domain Gap). Verschoben aus Kap.~2 (dort entfällt Transfer Learning).
+    Quellen: Szeliski 2022 [32] Abschn.~5.4.7, Safran 2024 [22], Pan \& Yang 2010 und
+    Yosinski 2014 (beide noch beschaffen), COCO [42]
+  \item Hyperparameter (Epochen, Bildgröße, Batch), Augmentierung, Hardware.
+\end{itemize}}
+
+\subsection{Stufe 3: Zeichen-CNN mit Drohnen-Augmentierung}
+\label{subsec:training-cnn}
+
+\hinweis{\begin{itemize}
+  \item Architektur (ca.~0,32~Mio. Parameter, 37~Klassen inkl. \enquote{kein
+    Zeichen})
+  \item Augmentierung: Verkleinerung auf 10--28~px, Unschärfe, Rauschen, JPEG,
+    affine Verzerrung, Strichstärke
+  \item Zwei Trainingsläufe (CPU 15~Epochen, Kaggle-GPU 60~Epochen)
+  \item Begründung für Segmentierung plus Einzelzeichen-CNN jetzt in
+    Abschnitt~\ref{sec:konzept} (Umbau 11.12.2026), hier nur die Umsetzung
+  \item Verschoben aus 2.3.1 (Kürzung 05.12.): Kreuzentropie als Fehlerfunktion,
+    Optimierer und Datenaugmentierung hier einführen
+  \item Verschoben nach Kap.~8: Segmentierungsfehler (erstes \enquote{L} von
+    \enquote{LIP} abgeschnitten) als Eigenschaft dieses Ansatzes einordnen
+\end{itemize}}
 
 \section{Evaluationswerkzeuge}
 \label{sec:evaluationswerkzeuge}

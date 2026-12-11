@@ -2,7 +2,7 @@
 
 ## Regeln
 - Nummer = Dateipräfix in C:\BA\Quellen = `shorthand` in LaTeX/literatur.bib = Zitat [n] im Text. Nummern NIE ändern, auch nicht bei gestrichenen Quellen.
-- Nächste freie Nummer: **55**. Neue Quellen immer hinten anfügen.
+- Nächste freie Nummer: **59**. Neue Quellen immer hinten anfügen.
 - Neue Quelle in literatur.bib → sofort PDF herunterladen (`NN_Autor_Jahr_Kurztitel.pdf`), Eintrag hier ergänzen, Nummer oben hochzählen.
 - Nur Quellen zitieren, deren Datei vorhanden ist (Simon zitiert nur, was er selbst einsehen kann).
 - Preprint im Ordner, aber Verlagsfassung zitiert → abweichende Seitenzählung, deshalb nach Abschnitt/Tabelle zitieren, nicht nach Seite.
@@ -15,14 +15,14 @@
 |---|---|---|---|---|---|
 | 1 | Shashirangana 2021 | ✅ | shashirangana2021 | 2.5 | 3.1, 3.2 |
 | 2 | Laroca 2021 | ✅ | laroca2021 | 2.5 | 3.1, 3.2 |
-| 3 | Zhu 2022 (VisDrone) | ✅ | – | – | 3.3, 4.2 |
+| 3 | Zhu 2022 (VisDrone) | ✅ | zhu2022 | 3.2 | 4.2 |
 | 4 | FZV 2023 | ✅ | fzv2023 | 2.1, 2.2 | – |
 | 5 | DJI Dock 3 / Matrice 4TD | ✅ | dji2026dock3 | – | Kap. 7 |
 | 6 | Dodge & Karam 2016 | ✅ | – | – | 3.4 |
 | 7 | Hendrycks & Dietterich 2019 | ✅ | – | – | 3.4 |
-| 8 | Mokayed 2021 | ✅ | – | – | 3.3 |
-| 9 | Maisuria 2024 | ✅ | – | – | 3.3 |
-| 10 | Kaimkhani 2022 | ✅ | – | – | 3.3 |
+| 8 | Mokayed 2021 | ✅ | mokayed2021 | 3.2 | – |
+| 9 | Maisuria 2024 | ✅ | maisuria2024 | 3.2 | – |
+| 10 | Kaimkhani 2022 | ✅ | kaimkhani2022 | 3.2 | – |
 | 11 | Hartley & Zisserman 2004 | ❌ | – | – | (2.1.1, ersetzt durch 32/33) |
 | 12 | Colomina & Molina 2014 | ✅ | colomina2014 | – | 2.1.1, Kap. 7 |
 | 13 | Johnson 1958 | ❌ | – | – | 4.6, 8.1 |
@@ -37,7 +37,7 @@
 | 22 | Safran 2024 | ✅ | – | – | 3.2 |
 | 23 | Silva & Jung 2018 | ✅ | silva2018 | – | 3.1 |
 | 24 | Xu 2018 (CCPD) | ✅ | xu2018 | – | 3.1, 3.2 |
-| 25 | Arvidsson 2024 | ✅ | – | – | 3.3 |
+| 25 | Arvidsson 2024 | ✅ | arvidsson2024 | 3.2 | – |
 | 26 | Bugeja 2025 (MRTMD) | ✅ | – | – | 3.3, 3.4 |
 | 27 | Laroca 2023 (Near-Duplicates) | ✅ | – | – | 3.4, 4.2 |
 | 28 | Laroca 2022 (Cross-Dataset) | ✅ | – | – | 3.4 |
@@ -67,6 +67,9 @@
 | 52 | Nascimento 2025 | ✅ | – | – | 3.4 |
 | 53 | Wojcik 2025 (LPLC) | ✅ | – | – | 3.4 |
 | 54 | Arth 2007 (Embedded DSP) | ✅ | – | – | 3.1 oder 3.3, 8.1 |
+| 55 | Silva & Jung 2017 (SIBGRAPI) | ✅ | – | – | 3.1, 3.3 |
+| 56 | Xie 2018 (MD-YOLO) | ✅ | – | – | 3.1 |
+| 58 | Fakhrurroja 2023 (Tello-Drohne) | ✅ | fakhrurroja2023 | 3.2 | 3.3 |
 
 ## Offene Punkte
 - [36] wird seit 09.12.2026 für Abb. 2.4 zitiert („nach [36]“), aber Autor:in, Datum und PDF fehlen. Seite war für Claude nicht abrufbar → Simon speichert sie als PDF.
@@ -91,7 +94,7 @@
 
 ### [3] Zhu 2022 – VisDrone
 - Datei: ✅ 03_Zhu_2022_Detection_and_Tracking_Meet_Drones_VisDrone.pdf (arXiv-Preprint, zitiert wird die TPAMI-Fassung)
-- bib: – · zitiert: nein
+- bib: zhu2022 · zitiert: 03_stand_der_forschung.tex (3.2)
 - Literatur: P. Zhu, L. Wen, D. Du, X. Bian, H. Fan, Q. Hu, H. Ling, „Detection and Tracking Meet Drones Challenge“, IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 44, no. 11, pp. 7380–7399, 2022, doi:10.1109/TPAMI.2021.3119563.
 - Nutzung: 3.3 kleine Objekte in Luftbildern. 4.2 Datensatz für Stufe 1.
 
@@ -121,19 +124,19 @@
 
 ### [8] Mokayed 2021 – Kennzeichen in Drohnenbildern
 - Datei: ✅ 08_Mokayed_2021_DCT-PCM_Drone_LP.pdf (Verlagsfassung)
-- bib: – · zitiert: nein
+- bib: mokayed2021 · zitiert: 03_stand_der_forschung.tex (3.2)
 - Literatur: H. Mokayed, P. Shivakumara, H. H. Woon, M. Kankanhalli, T. Lu, U. Pal, „A New DCT-PCM Method for License Plate Number Detection in Drone Images“, Pattern Recognition Letters, vol. 148, pp. 45–53, 2021, doi:10.1016/j.patrec.2021.05.002.
 - Nutzung: 3.3 (Flughöhen und Winkel prüfen).
 
 ### [9] Maisuria 2024 – D-ALPR
 - Datei: ✅ 09_Maisuria_2024_D-ALPR.pdf (nur das Kapitel, S. 139–151)
-- bib: – · zitiert: nein
+- bib: maisuria2024 · zitiert: 03_stand_der_forschung.tex (3.2)
 - Literatur: H. Maisuria, K. Mepani, M. Shah, J. Verma, Z. Narmawala, „D-ALPR: Drone-Based Automatic License Plate Recognition Within Restricted Parking Environment“, in Innovations in Computational Intelligence and Computer Vision, LNNS, Springer, Singapore, 2024, pp. 139–151, doi:10.1007/978-981-97-6995-7_11.
 - Nutzung: 3.3.
 
 ### [10] Kaimkhani 2022 – UAV liest Kennzeichen
 - Datei: ✅ 10_Kaimkhani_2022_UAV_Vision_Vehicle_Number_Plates.pdf (Verlagsfassung, Open Access)
-- bib: – · zitiert: nein
+- bib: kaimkhani2022 · zitiert: 03_stand_der_forschung.tex (3.2)
 - Literatur: N. A. K. Kaimkhani, M. Noman, S. Rahim, H. B. Liaqat, „UAV with Vision to Recognise Vehicle Number Plates“, Mobile Information Systems, vol. 2022, Art. 7655833, 2022, doi:10.1155/2022/7655833.
 - Nutzung: 3.3. Inhalt: Flughöhen 0–8 m, 300 Bilder, MATLAB, beste Genauigkeit 95,5 % bei paralleler Ansicht, keine Statistik. Keine Retraction (Crossref, 10.11.2026).
 
@@ -221,7 +224,7 @@
 
 ### [25] Arvidsson 2024 – Drohne liest Kennzeichen in Innenräumen
 - Datei: ✅ 25_Arvidsson_2024_Drone_Navigation_License_Plate_Indoor.pdf (arXiv-Preprint)
-- bib: – · zitiert: nein
+- bib: arvidsson2024 · zitiert: 03_stand_der_forschung.tex (3.2)
 - Literatur: M. Arvidsson, S. Sawirot, C. Englund, F. Alonso-Fernandez, M. Torstensson, B. Duran, „Drone Navigation and License Place Detection for Vehicle Location in Indoor Spaces“, in Progress in Artificial Intelligence and Pattern Recognition, LNCS, Springer, Cham, 2024, pp. 362–374, doi:10.1007/978-3-031-49552-6_31. („Place“ ist der Originaltitel.)
 - Nutzung: 3.3.
 
@@ -367,8 +370,8 @@
 - Nutzung: 3.1 klassischer Dreischritt (Kennzeichenregion, Segmentierung, Zeichenerkennung). Klassische Systeme nur unter eingeschränkten Bedingungen (feste Beleuchtung, begrenzte Geschwindigkeit, feste Wege, ruhiger Hintergrund).
 
 ### [50] Shi 2017 – CRNN
-- Datei: ✅ 50_Shi_2017_CRNN_Image-Based_Sequence_Recognition.pdf (arXiv:1507.05717, zitiert wird die TPAMI-Fassung → nach Abschnitt zitieren)
-- bib: – · zitiert: nein
+- Datei: ✅ 50_Shi_2017_CRNN_Image-Based_Sequence_Recognition.pdf (arXiv:1507.05717v1). Zitiert wird die arXiv-Fassung (nur diese liegt vor), nach Abschnitt.
+- bib: shi2015 (@online, arXiv, Jahr 2015) · zitiert: 3.1 (Abschn. 1)
 - Literatur: B. Shi, X. Bai, C. Yao, „An End-to-End Trainable Neural Network for Image-Based Sequence Recognition and Its Application to Scene Text Recognition“, IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 11, pp. 2298–2304, 2017, doi:10.1109/TPAMI.2016.2646371.
 - Nutzung: 3.2 segmentierungsfreie Erkennung, Folgen beliebiger Länge ohne Zeichensegmentierung.
 
@@ -397,3 +400,34 @@
 - Gefunden über: Shashirangana [1], Ref. [106], S. 11221 (bewegte Fahrzeuge).
 - Inhalt: Viola-Jones-Detektor (AdaBoost), regionsbasierte Segmentierung, SVM je Zeichen, Kalman-Tracker, Mehrheitsentscheid über Folgebilder. Abschn. 1: Bewegungsunschärfe mit Standard-Videokamera macht Zeichenerkennung bei hoher Geschwindigkeit fast unmöglich (deshalb nur Wohngebietstempo). Abschn. 4.2: Video von einer Fußgängerbrücke (erhöhte Perspektive), Kennzeichen ca. 90 × 30 px, wechselndes Wetter. Abschn. 4.3: Detektor auf 60 × 20 px trainiert, das reicht kaum für robuste Zeichenerkennung. Abschn. 4.4: Zeichen-Patches 6 × 9 px, größere Patches bringen < 1 %, begrenzend ist die Segmentierung bei niedriger Auflösung. Abschn. 5: niedrige Auflösung lässt sich teilweise durch Kombination mehrerer Folgebilder ausgleichen.
 - Nutzung: Pixelgrößen als Vergleichswert zu TF1 (8.1), Bewegungsunschärfe (TF3), Mehrheitsentscheid über Folgebilder (eigene Pipeline/Tracking).
+
+### [55] Silva & Jung 2017 – Echtzeit-ALPR für brasilianische Kennzeichen
+- Datei: ✅ 55_Silva_Jung_2017_Real-Time_Brazilian_LPR_CNN.pdf (Verlagsfassung IEEE Xplore über h_da, 8 S.)
+- bib: – · zitiert: nein
+- Literatur: S. Montazzolli Silva, C. R. Jung, „Real-Time Brazilian License Plate Detection and Recognition Using Deep Convolutional Neural Networks“, Proc. 30th SIBGRAPI Conference on Graphics, Patterns and Images, Niterói, 2017, pp. 55–62, doi:10.1109/SIBGRAPI.2017.14.
+- Gefunden über: Laroca 2021 [2], Ref. [6].
+- Inhalt: S. 57 (Abschn. III-A): Deep-Learning-Detektoren tun sich mit kleinen Objekten schwer. Fast-YOLO nur auf Kennzeichen trainiert → Recall nur 82 %. Ursache: Bilder 1920 × 1080 werden auf 416 × 416 verkleinert, bei entfernten Autos wird das Kennzeichen dadurch undetektierbar. Lösung: größere Region um das Kennzeichen (Fahrzeugfront). S. 58 (Abschn. III-B): ein Fast-YOLO (2 Klassen) kaskadiert, erst Fahrzeugfront im Gesamtbild, dann Kennzeichen im Front-Ausschnitt, je Fahrzeug nur ein Kennzeichen. S. 60: Kaskade 99,51 % Recall. S. 55 (Abstract): alle 7 Zeichen richtig in 63,18 %, mind. 5 Zeichen in 97,39 %.
+- Nutzung: 3.1 (Fahrzeug zuerst, Primärbeleg statt [2]), 3.3/8.1 (Verkleinerung macht entfernte Kennzeichen undetektierbar → Bezug zu TF1).
+
+### [56] Xie 2018 – MD-YOLO, Kennzeichen mit Rotationswinkel
+- Datei: ✅ 56_Xie_2018_CNN_Multi-Directional_LP_Detection.pdf (Verlagsfassung IEEE Xplore über h_da, 11 S.)
+- bib: – · zitiert: nein
+- Literatur: L. Xie, T. Ahmad, L. Jin, Y. Liu, S. Zhang, „A New CNN-Based Method for Multi-Directional Car License Plate Detection“, IEEE Transactions on Intelligent Transportation Systems, vol. 19, no. 2, pp. 507–517, 2018, doi:10.1109/TITS.2017.2784093.
+- Gefunden über: Laroca 2021 [2], Ref. [36].
+- Inhalt: S. 507 (Abstract): viele Verfahren funktionieren nur unter bestimmten Bedingungen oder starken Annahmen, versagen bei gedrehten Kennzeichen (Aufnahme per Hand durch Polizei, verschobene Kamera). S. 508 (Abschn. III-A): YOLO-basiertes MD-YOLO sagt zusätzlich den Rotationswinkel voraus. S. 511 (Abschn. III-C): vorgeschaltetes CNN bestimmt Aufmerksamkeitsbereich (2 × Breite × 3 × Höhe des Kennzeichens). S. 512: Vorwissen, dass zwischen zwei Kennzeichen immer Abstand besteht → Aufmerksamkeitsbereich enthält genau ein Kennzeichen. Abschn. IV: Datensätze AOLP, PKU, UCSD. S. 515 (Abschn. V): Stand der Technik bei der Genauigkeit, echtzeitfähig.
+- Nutzung: 3.1 (gedrehte Kennzeichen / unkontrollierte Aufnahme). Kritik an Xie (nur eine Box pro Bild, Motorräder) ist Larocas eigene Aussage → [2, Abschn. 2.1].
+
+### [57] Ismail 2025 – ALPR in In-the-Wild-Szenarien (Review)
+- Datei: ✅ 57_Ismail_2025_ALPR_In-the-Wild_Review.pdf (Verlagsfassung IEEE Access, Open Access, CC BY)
+- bib: ismail2025 · zitiert: 3.1
+- Literatur: A. Ismail, M. Mehri, A. Sahbani, N. Essoukri Ben Amara, „Automatic License Plate Recognition in In-the-Wild Scenarios: A Comprehensive Review, Open Issues, and Future Directions“, IEEE Access, vol. 13, pp. 145387–145415, 2025, doi:10.1109/ACCESS.2025.3598971.
+- Inhalt: S. 145387 (Abstract) und S. 145388 (Abschn. II): In-the-Wild = nicht spezialisierte Kameras, ausdrücklich auch an Drohnen; schräge Blickwinkel, ungeeignete Distanz, Unschärfe, geringe Auflösung. S. 145388 (Einleitung): CNN/RNN weiterhin Hauptstrom, Transformer zunehmend. S. 145410 (Abschn. VI-A, eigene Beobachtungen): zwei Stufen oder einheitliche Architektur; Erkennung häufig als Sequenztranskription mit CTC- oder Attention-Decoder, teils Rektifizierung (STN); Kennzeichen ohne Semantik, Szenentext-Modelle schneiden schlechter ab; Benchmarks nahe 99 %, datensatzübergreifend 63 % (Zahl übernommen aus Laroca 2022 = [28]); uneinheitliche Train/Test-Aufteilungen erschweren faire Vergleiche, keine standardisierte Evaluation. S. 145409 f. (Abschn. V-B/C): Datensatz-Bias und Near-Duplicates, nur nacherzählt aus Laroca (→ für 3.4 lieber [27]/[28] direkt).
+- Nutzung: 3.1 (Methodenstand, Vergleichbarkeit, Generalisierung). Drohnen-/In-the-Wild-Definition für den Drohnen-Abschnitt.
+
+### [58] Fakhrurroja 2023 – YOLOv8 und OCR mit Tello-Drohne
+- Datei: ✅ 58_Fakhrurroja_2023_YOLOv8_OCR_Tello_Drone.pdf (Verlagsfassung IEEE Xplore über h_da, 6 S.)
+- bib: fakhrurroja2023 · zitiert: 03_stand_der_forschung.tex (3.2)
+- Literatur: H. Fakhrurroja, D. Pramesti, A. R. Hidayatullah, A. A. Fashihullisan, H. Bangkit, N. Ismail, „Automated License Plate Detection and Recognition using YOLOv8 and OCR With Tello Drone Camera“, Proc. International Conference on Computer, Control, Informatics and its Applications (IC3INA), 2023, pp. 206–211, doi:10.1109/IC3INA60834.2023.10285750.
+- Gefunden über: Ismail 2025 [57], Ref. [29].
+- Inhalt: S. 206 (Abstract): YOLOv8m (Roboflow-Daten) + OpenCV + Tesseract, DJI-Tello-Drohne, 50 Testfotos (Autos und Motorräder), Detektion 100 %, Zeichenerkennung 66 %. S. 210: Detektion klappt auch bei entfernten Fahrzeugen, Lesen nur bis 2–4 m Abstand. 17 Fehlschläge bei wenig Licht, Rest unscharf durch Flugbewegung. Keine Statistik, kleine Stichprobe.
+- Nutzung: 3.2 (Drohnenstudie), 3.3 (Finden robuster als Lesen, Unschärfe durch Flugbewegung → TF1/TF3).

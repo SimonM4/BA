@@ -1,40 +1,49 @@
 % ****************************************************************************
-% Kapitel 7  Ableitung der Flughöhe
+% Kapitel 7  Ableitung von Entfernung und Flughöhe
 % ****************************************************************************
-\chapter{Ableitung der Flughöhe für die DJI Matrice 4TD}
+\chapter{Ableitung von Entfernung und Flughöhe}
 \label{ch:flughoehe}
 
 \hinweis{Umfang: ca.~4~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Übertragung
-  der gemessenen Grenzwerte auf die reale Kamera.}
-
-\section{Kamerasystem der DJI Matrice 4TD}
-\label{subsec:matrice}
-
-\hinweis{\begin{itemize}
-  \item Technische Daten der Kameras (Sensorgröße, Auflösung, Brennweiten,
-    Zoomstufen) -- Quelle: offizielles Datenblatt von DJI [5]
-  \item Recht nicht hier: in Kap.~7 nur der Abgleich mit 120~m [29] in
-    Abschnitt~\ref{sec:beispielrechnung}, alles Weitere in
-    Abschnitt~\ref{sec:recht-ethik}
-\end{itemize}}
+  der gemessenen Grenzwerte (Abschnitt~\ref{sec:ergebnis-grenzwerte}) auf eine
+  Kamera. Umbau 11.12.2026: Kapitel nicht an eine bestimmte Drohne gebunden, die
+  Herleitung gilt allgemein für jede Kamera. Die DJI Matrice~4TD dient nur als
+  Beispiel in Abschnitt~\ref{sec:beispielrechnung}.}
 
 \section{Von der Mindestpixelzahl zur Bodenauflösung}
 \label{sec:mindestpixel}
 
 \hinweis{Kennzeichenhöhe 110~mm / Mindest-Pixelhöhe = maximal zulässige GSD
-  (Formeln: Abschnitt~\ref{subsec:abbildungsgeometrie}).}
+  (Formeln: Abschnitt~\ref{subsec:abbildungsgeometrie}). Getrennt für Finden und
+  Lesen.}
 
-\section{Berechnung der maximalen Flughöhe}
+\section{Berechnung der maximalen Entfernung und Flughöhe}
 \label{sec:berechnung-flughoehe}
 
 \hinweis{\begin{itemize}
-  \item Formel: maximale Flughöhe aus GSD, Brennweite und Pixelgröße;
-    Berücksichtigung des Blickwinkels (Schrägentfernung)
-  \item Ergebnis je Kamera bzw. Zoomstufe der Matrice~4TD als Tabelle
+  \item Allgemeine Formel: maximale Entfernung und Flughöhe aus GSD und den
+    Kameraparametern (Brennweite und Pixelgröße bzw.\ Bildwinkel und Bildauflösung).
+    Berücksichtigung des Blickwinkels (Schrägentfernung, maximaler Winkel aus TF2).
+  \item Formeln aus der Gliederung: $k = 2\tan(\alpha_h/2)/N_h$,
+    $D_{\max} = H_{KZ}\cos\theta/(N_{\min}\,k)$,
+    $h_{\max} = H_{KZ}\sin\theta\cos\theta/(N_{\min}\,k)$, Maximum bei \ang{45}.
+  \item Einfluss der Unschärfe (TF3) auf die zulässige Fluggeschwindigkeit bzw.
+    Belichtungszeit ($L = v\,t/\mathrm{GSD}$).
+  \item Ergebnis als Gleichung bzw.\ Diagramm für beliebige Kameras, unabhängig von
+    einer bestimmten Drohne.
 \end{itemize}}
 
 \section{Beispielrechnung und Einsatzszenarien}
 \label{sec:beispielrechnung}
+\label{subsec:matrice}
 
-\hinweis{Durchgerechnetes Beispiel; Abgleich mit rechtlich zulässiger Flughöhe
-  [29].}
+\hinweis{\begin{itemize}
+  \item Umbau 11.12.2026: Beispielkamera hier einführen, nicht als eigener Abschnitt.
+    Beispiel DJI Matrice~4TD (Drohnenmodell noch nicht festgelegt, kann sich ändern),
+    technische Daten der Kameras (Sensorgröße, Auflösung, Brennweiten, Zoomstufen)
+    -- Quelle: offizielles Datenblatt von DJI [5]. Ggf. eine zweite, einfachere Kamera
+    zum Vergleich.
+  \item Ergebnis je Kamera bzw.\ Zoomstufe als Tabelle, durchgerechnetes Beispiel
+  \item Abgleich mit der rechtlich zulässigen Flughöhe von 120~m [29], alles Weitere zum
+    Recht in Abschnitt~\ref{sec:recht-ethik}
+\end{itemize}}

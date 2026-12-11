@@ -4,63 +4,65 @@
 \chapter{Ergebnisse}
 \label{ch:ergebnisse}
 
-\hinweis{Umfang: ca.~9~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Ergebnisse
-  werden zunächst je Stufe, dann für die Gesamtpipeline und die simulierten
-  Bedingungen dargestellt. Nur beschreiben, noch nicht interpretieren.}
+\hinweis{Umfang: ca.~8~Seiten à ca.~2.000~Zeichen (Umbau 11.12.2026: Schwerpunkt auf
+  TF1--TF3, die Leistung der einzelnen Stufen ist nur noch der Referenzzustand).
+  Einleitender Satz: Zuerst wird die Leistung der Pipeline unter ungestörten
+  Bedingungen dargestellt, anschließend der Einfluss von Auflösung, Blickwinkel und
+  Unschärfe. Nur beschreiben, noch nicht interpretieren. Alle Raten mit
+  95-\%-Wilson-Intervall angeben.}
 
-\section{Fahrzeugdetektion}
+\section{Referenzleistung der Pipeline}
+\label{sec:ergebnis-referenz}
 \label{sec:ergebnis-fahrzeug}
-
-\hinweis{mAP50 / mAP50-95 auf VisDrone test-dev, Beispielbilder.}
-
-\section{Kennzeichendetektion}
 \label{sec:ergebnis-kennzeichen}
-
-\hinweis{mAP50 / mAP50-95 auf der Testmenge, Einfluss der Kennzeichengröße.}
-
-\section{Zeichenerkennung}
 \label{sec:ergebnis-zeichen}
-
-\hinweis{\begin{itemize}
-  \item Validierungsgenauigkeit, Exact Match und CER auf echten deutschen
-    Kennzeichen, Vergleich beider Trainingsläufe, typische Fehler
-  \item Hier Tabelle einfügen: \enquote{Vergleich der beiden Trainingsläufe der
-    Zeichenerkennung}. Beschriftung von Tabellen steht über, von Abbildungen unter
-    dem Objekt.
-\end{itemize}}
-
-\section{Gesamtpipeline}
 \label{sec:ergebnis-gesamt}
 
-\hinweis{Ergebnisse auf vollständigen Bildern, Fehlerfortpflanzung zwischen den
-  Stufen.}
+\hinweis{\begin{itemize}
+  \item Umbau 11.12.2026: die früheren Abschnitte 6.1--6.4 (Fahrzeug, Kennzeichen,
+    Zeichen, Gesamtpipeline) hier zusammengefasst, ca.~1,5--2~Seiten. Zweck: Ausgangswert
+    für die Simulation und Nachweis, dass das Messinstrument funktioniert.
+  \item Möglichst eine Tabelle für alle Stufen: Fahrzeugdetektion (mAP50 / mAP50-95 auf
+    VisDrone test-dev), Kennzeichendetektion (mAP50 / mAP50-95, Recall auf der
+    Testmenge), Zeichenerkennung (Exact Match und CER auf echten deutschen Kennzeichen),
+    Gesamtpipeline (Finden und Lesen auf vollständigen Bildern). Beschriftung von
+    Tabellen steht über, von Abbildungen unter dem Objekt.
+  \item Fehlerfortpflanzung zwischen den Stufen kurz zeigen (Bezug
+    Abschnitt~\ref{sec:konzept}).
+  \item Vergleich der beiden Trainingsläufe der Zeichenerkennung und typische Fehler:
+    nur kurz, Einzelheiten in Anhang~\ref{app:ergebnisse}.
+\end{itemize}}
 
-\section{Einfluss der simulierten Drohnenbedingungen}
+\section{Einfluss der Auflösung}
 \label{sec:ergebnis-simulation}
-
-\hinweis{Überleitung: Kernergebnis der Arbeit. Alle Raten mit 95-\%-Wilson-Intervall
-  angeben.}
-
-\subsection{Auflösung}
 \label{subsec:ergebnis-aufloesung}
 
-\hinweis{Erkennungsrate über der Kennzeichenhöhe in Pixeln; Mindest-Pixelhöhe nach
-  dem Zuverlässigkeitskriterium.}
+\hinweis{TF1. Finden und Lesen über der Kennzeichenhöhe in Pixeln (Diagramm mit
+  Wilson-Intervallen). Mindest-Pixelhöhe nach dem Zuverlässigkeitskriterium
+  (Abschnitt~\ref{sec:versuchsdesign}), getrennt für Finden und Lesen.}
 
-\subsection{Blickwinkel}
+\section{Einfluss des Blickwinkels}
 \label{subsec:ergebnis-winkel}
 
-\hinweis{Erkennungsrate über dem Winkel; maximaler zulässiger Winkel.}
+\hinweis{TF2. Finden und Lesen über dem Winkel. Maximaler zulässiger Winkel nach dem
+  Zuverlässigkeitskriterium. Falls untersucht: Kombination mit geringer Auflösung.}
 
-\subsection{Bildqualität}
+\section{Einfluss der Unschärfe}
 \label{subsec:ergebnis-bildqualitaet}
 
-\hinweis{Einfluss von Gauß- und Bewegungsunschärfe, Kombination mit geringer
-  Auflösung (keine JPEG-Kompression, entschieden 10.12.2026).}
+\hinweis{TF3. Finden und Lesen über der Stärke von Gauß- und Bewegungsunschärfe
+  (keine JPEG-Kompression, entschieden 10.12.2026). Maximal tolerierte Unschärfe.
+  Falls untersucht: Kombination mit geringer Auflösung.}
 
-\section{Laufzeit}
-\label{sec:ergebnis-laufzeit}
+\section{Zusammenfassung der Grenzwerte}
+\label{sec:ergebnis-grenzwerte}
 
-\hinweis{Inferenzzeiten je Stufe. Nur Messwerte, die Bewertung der
-  Echtzeitfähigkeit (30~fps, Abschnitt~\ref{sec:metriken}) gehört nach
+\hinweis{Neu (Umbau 11.12.2026): eine Tabelle mit den Grenzwerten aus TF1--TF3
+  (Mindest-Pixelhöhe, maximaler Winkel, maximale Unschärfe), jeweils für Finden und
+  Lesen mit Konfidenzintervall. Diese Tabelle ist die Eingabe für
+  Kap.~\ref{ch:flughoehe}.}
+
+\hinweis{Umbau 11.12.2026: Abschnitt \enquote{Laufzeit} gestrichen, da nicht Teil der
+  Forschungsfrage. Inferenzzeiten je Stufe ggf. in Anhang~\ref{app:ergebnisse}, Bewertung
+  der Echtzeitfähigkeit (30~fps, Abschnitt~\ref{sec:metriken}) nur kurz in
   Abschnitt~\ref{sec:interpretation}.}

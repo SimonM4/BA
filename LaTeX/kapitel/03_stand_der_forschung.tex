@@ -10,44 +10,174 @@
 \section{Automatische Kennzeichenerkennung}
 \label{sec:alpr}
 
-\hinweis{Überblick klassischer und lernbasierter ALPR-Verfahren (im Quellenordner:
-  [1], [2], [23], [24], neu auch [47] Du 2013, [48] Laroca 2018, [49] Anagnostopoulos
-  2008, alle bereits in literatur.bib). Text vom 09.12.2026 wieder gelöscht.}
+Ein System zur automatischen Kennzeichenerkennung (engl.~\textit{\acl{ALPR}}, \acs{ALPR})
+ermittelt aus Bildern oder Videos eines Fahrzeugs den Inhalt des Kennzeichens als
+Text~\cite[S.~11203]{shashirangana2021}. Eingesetzt wird es unter anderem bei der
+Mauterhebung, der Verkehrsüberwachung, der Zugangskontrolle zu Parkflächen und der
+Strafverfolgung~\cite[S.~311]{du2013}. Du et~al.\ gliedern ein \acs{ALPR}-System in vier
+Stufen: Bildaufnahme, Extraktion des Kennzeichens, Segmentierung der Zeichen und
+Zeichenerkennung. Die Leistung des Gesamtsystems hängt dabei von der Robustheit jeder
+einzelnen Stufe ab~\cite[S.~312]{du2013}.
 
-\section{Mehrstufige YOLO-basierte Pipelines}
-\label{sec:pipelines}
+Grundsätzlich lassen sich \acs{ALPR}-Systeme in mehrstufige und einstufige Verfahren
+einteilen~\cite[S.~11204]{shashirangana2021}. Mehrstufige Verfahren lösen Detektion und
+Erkennung nacheinander, wobei sich Fehler einer frühen Stufe in die folgenden
+fortpflanzen~\cite[Abschn.~1]{laroca2021}. Einstufige Verfahren lesen das Kennzeichen
+dagegen mit einem einzigen Netz in einem Vorwärtsdurchlauf~\cite[S.~11206]{shashirangana2021}.
+Mit über 95\,\% der Arbeiten der vergangenen zwei Jahrzehnte ist der mehrstufige Ansatz
+klar vorherrschend~\cite[S.~11221]{shashirangana2021}.
 
-\hinweis{\begin{itemize}
-  \item Detektion + separate Zeichenerkennung [22]; Gemeinsamkeiten und
-    Unterschiede zur eigenen Pipeline.
-  \item Verschoben aus Kap.~2 (Abschnitt Zeichenerkennung entfällt dort): kurz die zwei
-    Grundansätze der Zeichenerkennung erklären, segmentierungsbasiert (Segmentierung,
-    dann Einzelzeichen-CNN) und segmentierungsfrei (ganze Zeichenfolge). Quellen:
-    Shashirangana 2021 [1] S.~11205 und~11212, Xu 2018 [24] Abschn.~2.3, Laroca 2021 [2]
-    Abschn.~1 (Segmentierung fehleranfällig). CRNN: Shi et~al.\ 2017 [50] liegt im
-    Quellenordner, noch in literatur.bib eintragen.
-  \item Abgrenzung zu 3.1 klären (3.1 ist noch offen): erst Fahrzeug, dann Kennzeichen
-    [48], mehrstufig gegen einstufig, Fehlerfortpflanzung nur in einem der beiden
-    Abschnitte. Schwerpunkt hier: Zeichenerkennung und Safran [22] als nächstverwandte
-    Arbeit.
-\end{itemize}}
+Methodisch hat sich das Feld von handgefertigten Merkmalen hin zu Deep Learning
+entwickelt. Klassische Verfahren lokalisieren das Kennzeichen über Kanten, Form, Farbe,
+Symmetrie, Textur oder das Vorhandensein von
+Zeichen~\cites[S.~11204\,f.]{shashirangana2021}[S.~312]{du2013}. Knapp die Hälfte der
+frühen Arbeiten nutzte kantenbasierte Detektion, während in jüngerer Zeit über 80\,\% der
+Studien Deep Learning einsetzen~\cite[S.~11222]{shashirangana2021}. Für die Detektion haben
+sich Echtzeit-Objektdetektoren der \acs{YOLO}-Familie~\cite{redmon2016} etabliert, die etwa
+Laroca et~al.\ für Fahrzeug- und Kennzeichendetektion verwenden~\cite{laroca2018}. Bei der
+Zeichenerkennung sind segmentierungsfreie Verfahren verbreitet, weil die Segmentierung
+selbst anfällig für ungleichmäßige Beleuchtung, Schatten und Rauschen
+ist~\cite[Abschn.~1]{laroca2021}. Ein Beispiel aus der Szenentexterkennung ist das CRNN von
+Shi et~al., das Zeichenfolgen beliebiger Länge ohne Zeichensegmentierung
+erkennt~\cite[Abschn.~1]{shi2015}. Nach Ismail et~al.\ wird die Kennzeichenerkennung häufig
+als Sequenztranskription formuliert und mit CTC- oder aufmerksamkeitsbasierten Decodern
+gelöst~\cite[S.~145410]{ismail2025}. Faltungs- und rekurrente Netze bilden dabei weiterhin
+den Hauptstrom, während transformerbasierte Ansätze zunehmend an Bedeutung
+gewinnen~\cite[S.~145388]{ismail2025}.
 
-\section{Objekt- und Kennzeichenerkennung aus der Drohnenperspektive}
+Die berichteten Ergebnisse sind nur eingeschränkt vergleichbar. In der Übersicht von
+Shashirangana et~al.\ liegen die Detektionsraten zwischen 93,1\,\% und 100\,\%. Sie wurden
+jedoch mit unterschiedlichen Metriken und überwiegend auf eigens erstellten Datensätzen
+ermittelt~\cite[S.~11220, Tab.~6]{shashirangana2021}. Auch Ismail et~al.\ stellen fest, dass
+uneinheitliche Trainings- und Testaufteilungen faire Vergleiche erschweren. Oft bleibt
+offen, ob Leistungsgewinne auf das Modell oder auf den Datensatz
+zurückgehen~\cite[S.~145410]{ismail2025}. Auf öffentlichen Datensätzen erkennt das System
+von Laroca et~al., das in allen Stufen \acs{YOLO}-basierte Netze einsetzt, über acht
+Datensätze gemittelt 96,9\,\% der Kennzeichen korrekt~\cite[Abschn.~1 und~5.4]{laroca2021}.
+Nach Ismail et~al.\ erreichen aktuelle Verfahren auf vielen Datensätzen inzwischen nahezu
+99\,\%. In datensatzübergreifenden Experimenten wurden dagegen nur 63\,\% berichtet. Die
+Autoren folgern daraus, dass die Generalisierungsfähigkeit aktueller Modelle begrenzt und
+\acs{ALPR} keineswegs ein gelöstes Problem ist~\cite[S.~145410]{ismail2025}. Ähnlich stellen
+Shashirangana et~al.\ fest, dass nur wenige bestehende Systeme unter schwierigen
+Bedingungen wie Drehung, Verdeckung oder Beleuchtungswechseln zuverlässig
+arbeiten~\cite[S.~11222]{shashirangana2021}. Hohe Erkennungsraten in der Literatur lassen
+sich daher nicht ohne Weiteres auf andere Aufnahmebedingungen übertragen.
+
+\section{Kennzeichenerkennung mit Drohnen}
 \label{sec:drohnenperspektive}
 
+% ----------------------------------------------------------------------------
+% Abschnitt 3.2  (ca. 3.100 Zeichen, geschrieben 11.12.2026)
+% Quellen: [57] Ismail 2025, [3] Zhu 2022, [8] Mokayed 2021, [9] Maisuria 2024,
+%          [10] Kaimkhani 2022, [58] Fakhrurroja 2023, [25] Arvidsson 2024
+% Einzelne Einflussfaktoren (Auflösung, Blickwinkel, Unschärfe) -> 3.3
+% ----------------------------------------------------------------------------
+
+Ismail et~al.\ ordnen Drohnen den sogenannten \textit{In-the-wild}-Szenarien zu, in
+denen Kennzeichen unter nicht kontrollierten Bedingungen aufgenommen
+werden~\cite[S.~145387]{ismail2025}. 
+
+\paragraph{Objekterkennung in Drohnenbildern.}
+Für die allgemeine Objekterkennung aus der Luft steht mit VisDrone ein umfangreicher
+Benchmark zur Verfügung. Autos gehören dort zu den häufigsten Objektklassen, von seltenen
+Fahrzeugtypen gibt es mehr als 40-mal weniger Instanzen~\cite[Abschn.~4.1]{zhu2022}. Im
+Wettbewerb von 2020 erreichte das beste Verfahren zur Objektdetektion in Einzelbildern über
+alle Klassen eine \acs{AP} von unter 35\,\%. Für kleine Objekte wie Personen oder Fahrräder
+lag die \acs{mAP} sogar unter 25\,\%~\cite[Abschn.~4.5]{zhu2022}. Werte je Klasse nennt die
+Arbeit nur für die Verfolgung mehrerer Objekte in Videos. Dort erreicht das beste Verfahren
+von 2020 für Autos eine \acs{AP} von 79,1\,\% gegenüber 61,9\,\% über alle Klassen, Autos
+sind damit die am besten erkannte Klasse~\cite[Tab.~4]{zhu2022}. Fahrzeuge lassen sich aus
+der Drohnenperspektive also vergleichsweise zuverlässig finden. Dass auch \acs{YOLO}-Detektoren
+bei kleinen Objekten an Grenzen stoßen, wurde bereits in Abschnitt~\ref{subsec:yolo}
+beschrieben.
+
+\paragraph{Arbeiten zur Kennzeichenerkennung.}
+Arbeiten, die Kennzeichen gezielt aus Drohnenaufnahmen erkennen, sind bislang
+selten~\cite[S.~139]{maisuria2024}. Mokayed et~al.\ bezeichnen ihre Arbeit als erste zur
+Kennzeichendetektion in Drohnenbildern~\cite[Abschn.~5]{mokayed2021}. Sie verbinden ein
+kantenbasiertes Verfahren mit einem neuronalen Netz, das Fehldetektionen aussortiert, und
+testen es an 1000 eigenen Aufnahmen aus Höhen zwischen 1 und über
+7\,m~\cite[S.~49\,f.]{mokayed2021}. Die Zeichen werden dabei nicht gelesen, und die
+Ergebnisse sind nicht nach Höhe oder Winkel aufgeschlüsselt.
+
+Maisuria et~al.\ filmen Parkflächen aus 0,7 bis 3\,m Höhe bei Kamerawinkeln zwischen
+\ang{0} und \ang{-25} sowie bei unterschiedlichen
+Fluggeschwindigkeiten~\cite[S.~146\,f.]{maisuria2024}. Ihr System erkennt auf diesen Daten
+50 bis 60\,\% der Kennzeichen, auf öffentlichen Datensätzen dagegen 80 bis
+90\,\%~\cite[S.~139]{maisuria2024}. Kaimkhani et~al.\ nehmen 300 Fahrzeuge aus 0 bis 8\,m
+Höhe auf und lesen die Zeichen per Template Matching~\cite[Abschn.~4 und~5]{kaimkhani2022}.
+Die höchste Erkennungsrate von 95,5\,\% erreichen sie bei paralleler Ausrichtung der Kamera
+zum Kennzeichen. Mit zunehmender Flughöhe und damit steilerem Kamerawinkel sowie mit
+wachsender Relativgeschwindigkeit zum Fahrzeug nimmt sie
+ab~\cite[Abschn.~5, Abb.~9]{kaimkhani2022}. Eine statistische Auswertung enthält die Arbeit
+nicht. Fakhrurroja et~al.\ verbinden einen YOLOv8-Detektor mit der \acs{OCR}-Software
+Tesseract und testen das System an 50 Aufnahmen einer kleinen Consumer-Drohne. Gefunden
+werden alle Kennzeichen, korrekt gelesen jedoch nur 66\,\%~\cite[S.~206]{fakhrurroja2023}.
+Lesbar waren die Zeichen nur bis zu einem Abstand von 2 bis 4\,m. Ein Teil der Fehler geht
+auf Unschärfe durch die Flugbewegung zurück~\cite[S.~210]{fakhrurroja2023}. Arvidsson et~al.\ setzen eine Nano-Drohne in Innenräumen ein, die mit einem kleinen
+Faltungsnetz Bilder mit Kennzeichen erkennt~\cite[Abschn.~3]{arvidsson2024}. Das Lesen der
+Zeichen ist nicht Teil ihrer Arbeit~\cite[Abschn.~5]{arvidsson2024}.
+
+Die bisherigen Arbeiten zur Kennzeichenerkennung mit Drohnen beschränken sich damit auf
+Flughöhen von höchstens 8\,m und kleine, selbst erstellte Datensätze. Keine von ihnen leitet
+Grenzwerte für Auflösung, Blickwinkel oder Unschärfe ab. Was über diese Faktoren
+unabhängig von Drohnen bekannt ist, beschreibt Abschnitt~\ref{sec:einflussfaktoren}.
+
+\section{Einfluss von Auflösung, Blickwinkel und Bildqualität}
+\label{sec:einflussfaktoren}
+
 \hinweis{\begin{itemize}
-  \item Kleine Objekte in Luftbildern, VisDrone [3]
-  \item VOC-2007-Vergleich YOLO gegen Faster R-CNN [16, Tab.~1] gehört nicht zur
-    Drohnenperspektive: nach 4.1 (Begründung einstufiger Detektor) oder streichen.
-    Die Schwäche von YOLO bei kleinen Objekten steht schon in
-    Abschnitt~\ref{subsec:yolo}, hier nur darauf verweisen.
-  \item Kennzeichenerkennung mit Drohnen [8]--[10], [25], [26]: Welche Flughöhen
-    und Winkel wurden untersucht?
+  \item Neu (11.12.2026), wichtigster Abschnitt des Kapitels, ca.~1,5~Seiten. Was ist
+    zu jedem der drei Faktoren bereits bekannt? Gegliedert nach TF1--TF3. Die hier
+    genannten Literaturwerte sind die Vergleichsgrundlage für
+    Abschnitt~\ref{sec:interpretation}.
+  \item Auflösung (TF1): Silva \& Jung [55, S.~57]: Fast-YOLO nur auf Kennzeichen
+    erreicht 82\,\% Recall, weil beim Verkleinern von 1920\,$\times$\,1080 auf
+    416\,$\times$\,416 Pixel entfernte (kleine) Kennzeichen verloren gehen, kaskadiert
+    (erst Fahrzeugfront) 99,51\,\% Recall [55, S.~60]. MRTMD [26]: mehrere
+    Auflösungen (Wert 76\,$\times$\,22~px nur aus README, im Paper prüfen).
+    Nascimento [52]: Erkennungsrate 1,7\,\% bei niedriger Auflösung, 31,1\,\% im besten
+    Fall mit Super-Resolution. Wojcik [53]: unlesbare bzw.\ qualitativ schlechte
+    Kennzeichen bleiben trotz Super-Resolution ungelöst. [55] und ggf. [52], [53]
+    noch in literatur.bib eintragen.
+  \item Blickwinkel (TF2): Silva \& Jung [23, Abschn.~1]: die meisten ALPR-Systeme
+    setzen eine weitgehend frontale Ansicht voraus, schräge Ansichten verzerren das
+    Kennzeichen stark. Xie [56, S.~507]: viele Verfahren versagen bei gedrehten
+    Kennzeichen (handgeführte Kamera, verschobene Kamera). Datensätze meist mit
+    festen, frontalen Blickwinkeln [1, S.~11216].
+  \item Aus 3.2 verschoben (11.12.2026): Bewegte Fahrzeuge verursachen
+    Bewegungsunschärfe und wechselnde Blickwinkel [1, S.~11204].
+  \item Geprüft am 11.12.2026: [26] Wert 76\,$\times$\,22~px steht NICHT im Paper
+    (nur README), stattdessen [26, S.~134460]: Detektion schwankt über 2160p--360p nur
+    um $\pm$0,01--0,03 mAP, [26, S.~134477]: TrOCR liest 61\,\% bei 2160p, über
+    30\,\% bei 1080p, unter 720p versagen alle drei OCR. [52, Tab.~1]: niedrig
+    aufgelöste Kennzeichen im Median 18--21~px hoch (13--28~px), davon 1,7\,\% gelesen
+    [52, Abstract]. [6, Abschn.~IV]: alle Netze sehr empfindlich gegen Unschärfe, schon
+    mäßige Unschärfe senkt die Genauigkeit deutlich (nur Bildklassifikation).
+    [55, S.~57, 58, 60], [23, Abschn.~1 und~3], [56, S.~507\,f.] geprüft.
+    [53] Wojcik für diese Arbeit verzichtbar, [7] eher in Abschnitt~4.4
+    (Störungsmodell).
+  \item Bildqualität (TF3, nur Unschärfe): Dodge \& Karam [6] (Unschärfe senkt die
+    Leistung tiefer Netze deutlich), Hendrycks \& Dietterich [7] (Robustheit gegen
+    Bildstörungen, u.\,a. Gauß- und Bewegungsunschärfe). Kamera-Vibration führt zu
+    unscharfen Bildern [1, S.~11203]. Rauschen und JPEG nur erwähnen, falls Quellen
+    sie mit Unschärfe gemeinsam behandeln (TF3 ist nur Unschärfe).
+  \item Stellen in [6], [7], [26], [52], [53] vor dem Schreiben im PDF prüfen und
+    Seitenzahlen ergänzen.
 \end{itemize}}
 
 \section{Einordnung und Forschungslücke}
 \label{sec:forschungsluecke}
 
-\hinweis{Kaum systematische Untersuchung der Grenzen (Pixelgröße, Winkel,
-  Bildqualität) mit Übertragung auf eine gegebene Drohnenkamera -- genau hier setzt
-  die Arbeit an.}
+\hinweis{\begin{itemize}
+  \item Umfang ca.~0,5~Seiten.
+  \item Kaum systematische Untersuchung der Grenzen (Pixelgröße, Winkel,
+    Unschärfe) mit Übertragung auf Entfernung und Flughöhe einer gegebenen Kamera --
+    genau hier setzt die Arbeit an.
+  \item Bisherige Drohnenarbeiten (Abschnitt~\ref{sec:drohnenperspektive}) testen
+    einzelne Flughöhen, Studien zu den Einflussfaktoren
+    (Abschnitt~\ref{sec:einflussfaktoren}) betrachten diese meist einzeln und ohne
+    Bezug zur Drohne.
+  \item Evaluationsfallen ([27] Duplikate, [28] Generalisierung) nicht in Kap.~3,
+    sondern in Abschnitt~\ref{sec:testdaten} und Abschnitt~\ref{sec:grenzen}.
+\end{itemize}}

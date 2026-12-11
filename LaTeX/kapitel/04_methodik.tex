@@ -4,108 +4,110 @@
 \chapter{Methodik}
 \label{ch:methodik}
 
-\hinweis{Umfang: ca.~10~Seiten à ca.~2.000~Zeichen. Einleitender Satz: Dieses
-  Kapitel beschreibt Konzept, Daten, Training und Versuchsdesign.}
+\hinweis{Umfang: ca.~7~Seiten à ca.~2.000~Zeichen (Umbau 11.12.2026: Schwerpunkt auf
+  der Messung der Grenzen, Datensätze und Training nach Kap.~\ref{ch:implementierung}
+  verschoben, dort entsprechend mehr Umfang). Einleitender Satz: Dieses Kapitel
+  beschreibt, wie die Grenzen der Kennzeichenerkennung gemessen werden.}
 
-\section{Gesamtkonzept der dreistufigen Pipeline}
+\section{Untersuchungskonzept}
+\label{sec:untersuchungskonzept}
+
+\hinweis{\begin{itemize}
+  \item Neu (Umbau 11.12.2026): Leitfrage und TF1--TF3 in Versuchsvariablen übersetzen.
+    Einflussgrößen: Kennzeichenhöhe in Pixeln (TF1), Blickwinkel (TF2), Unschärfe (TF3).
+    Zielgrößen: Finden und Lesen, getrennt gemessen.
+  \item Jeder Einflussfaktor wird isoliert variiert, die übrigen bleiben im
+    Ausgangszustand. Ergänzend Kombinationen mit geringer Auflösung (siehe
+    Abschnitt~\ref{sec:simulation}).
+  \item Ablauf in einem Satz: Testkennzeichen $\rightarrow$ simulierte Störung
+    $\rightarrow$ Pipeline $\rightarrow$ Vergleich mit Ground Truth $\rightarrow$
+    Grenzwert je Teilfrage $\rightarrow$ Übertragung auf Entfernung und Flughöhe
+    (Kap.~\ref{ch:flughoehe}).
+  \item Ggf. Abbildung: \enquote{Ablauf der Untersuchung}.
+\end{itemize}}
+
+\section{Erkennungspipeline als Messinstrument}
 \label{sec:konzept}
 
 \hinweis{\begin{itemize}
+  \item Umbau 11.12.2026: Die Pipeline wird nicht als eigener Beitrag entwickelt, sondern
+    dient als Messinstrument. Hier nur Aufbau und Begründung (ca.~1,5~Seiten).
+    Datensätze und Training stehen jetzt in Abschnitt~\ref{sec:datensaetze}
+    und~\ref{sec:training}.
   \item Stufe~1: Fahrzeugdetektion (YOLO26n), Stufe~2: Kennzeichendetektion
     (YOLO26n), Stufe~3: Segmentierung + Zeichen-CNN + Syntaxprüfung
-  \item Video: Objektverfolgung (IoU-Tracking) und Mehrheitsentscheid über mehrere
-    Bilder. Wird weder in Kap.~2 erklärt noch in Kap.~6 ausgewertet: nur kurz nennen
-    (Details in 5.2) oder in Kap.~6 auswerten
+  \item Aus dem gestrichenen Abschnitt 3.2: mehrstufiger Aufbau als etabliert begründen,
+    Beleg Laroca 2021 [2] und Safran [22]; erst Fahrzeug, dann Kennzeichen [48].
+    Mehrstufigkeit erlaubt getrennte Auswertung von Finden und Lesen (TF1--TF3);
+    Fehlerfortpflanzung (Abschnitt~\ref{sec:alpr}) ist der Grund für die stufenweise
+    Auswertung in Kap.~\ref{ch:ergebnisse}.
   \item Aus 2.3.2 verschoben: Begründung für einstufige Detektoren in Stufe~1
     und~2 -- kurze Verarbeitungszeit für die Auswertung von Videobildern
     (Geschwindigkeit/Genauigkeit: [32, Abb.~6.31], [16, Tab.~1]), trotz bekannter
     Schwäche bei kleinen Objekten (Abschnitt~\ref{sec:drohnenperspektive}).
+  \item Stufe~3 ist segmentierungsbasiert, Abschnitt~\ref{sec:alpr} nennt
+    segmentierungsfreie Verfahren als verbreitet: kurz begründen, warum hier
+    segmentiert wird. Quellen: Safran 2024 [22] (eigenes kleines CNN für Zeichen),
+    LeCun 1998 [18], Laroca 2021 [2]
+  \item Entschieden 11.12.2026: Video-Tracking und Mehrheitsentscheid kommen in der
+    Arbeit nicht vor (für TF1--TF3 irrelevant, Versuche laufen auf Einzelbildern).
   \item Hier Abbildung einfügen: \enquote{Aufbau der dreistufigen
     Erkennungspipeline}
 \end{itemize}}
 
-\section{Datensätze}
-\label{sec:datensaetze}
-
-\hinweis{Überleitung: Für jede Stufe wird ein eigener Datensatz verwendet.}
-
-\subsection{VisDrone für die Fahrzeugdetektion}
-\label{subsec:visdrone}
-
-\hinweis{Umfang, Klassen, Aufteilung Train/Val/Test-dev, Umwandlung ins YOLO-Format
-  [3].}
-
-\subsection{Kennzeichendatensätze für die Kennzeichendetektion}
-\label{subsec:kennzeichendaten}
-
-\hinweis{Herkunft und Lizenz der Datensätze, Vereinheitlichung der Labels,
-  Aufteilung. Duplikatprüfung Train/Test nach Laroca 2023 [27] (Roboflow-Daten
-  enthalten viele LIP-Kennzeichen).}
-
-\subsection{Synthetische Zeichendaten und deutsche Testkennzeichen}
+\section{Testdaten}
+\label{sec:testdaten}
 \label{subsec:testkennzeichen}
 
 \hinweis{\begin{itemize}
-  \item Erzeugung synthetischer Zeichen und Kennzeichen; Negativbeispiele
-    (\enquote{kein Zeichen})
-  \item Testmenge: nur deutsche Kennzeichen mit manuell erfasstem Klartext. Ziel laut
-    Exposé mindestens 100 Kennzeichen (Stand 28.10.: 13), Größe offen nennen
+  \item Aus 4.2.3 hierher verschoben (Umbau 11.12.2026): Testmenge nur deutsche
+    Kennzeichen mit manuell erfasstem Klartext. Ziel laut Exposé mindestens
+    100 Kennzeichen (Stand 28.10.: 13), Größe offen nennen. Bei 13 Kennzeichen liegt
+    das 95-\%-Konfidenzintervall bei 5/13 zwischen 18 und 65\,\%.
+  \item Herkunft der Testbilder, Ausgangsauflösung und Blickwinkel der ungestörten
+    Aufnahmen (= Referenzzustand der Simulation).
+  \item Duplikatprüfung Train/Test nach Laroca 2023 [27] (Roboflow-Daten enthalten
+    viele LIP-Kennzeichen): Testkennzeichen dürfen nicht im Training vorkommen.
+  \item Erzeugung der Trainingsdaten (synthetische Zeichen) steht in
+    Abschnitt~\ref{subsec:synthdaten}.
 \end{itemize}}
 
-\section{Training}
-\label{sec:training}
-
-\hinweis{Überleitung: Unterschiedliche Trainingsstrategien je Stufe.}
-
-\subsection{Stufe 1 und 2: Transfer Learning mit YOLO26n}
-\label{subsec:training-yolo}
-
-\hinweis{\begin{itemize}
-  \item Zuerst 2--3 Sätze Transfer Learning (Definition, Backbone und Head,
-    Begründung bei wenig Daten und Rechenzeit, Risiko Domain Gap). Verschoben aus Kap.~2 (dort entfällt Transfer Learning).
-    Quellen: Szeliski 2022 [32] Abschn.~5.4.7, Safran 2024 [22], Pan \& Yang 2010 und
-    Yosinski 2014 (beide noch beschaffen), COCO [42]
-  \item Hyperparameter (Epochen, Bildgröße, Batch), Augmentierung, Hardware.
-\end{itemize}}
-
-\subsection{Stufe 3: Zeichen-CNN mit Drohnen-Augmentierung}
-\label{subsec:training-cnn}
-
-\hinweis{\begin{itemize}
-  \item Architektur (ca.~0,32~Mio. Parameter, 37~Klassen inkl. \enquote{kein
-    Zeichen})
-  \item Augmentierung: Verkleinerung auf 10--28~px, Unschärfe, Rauschen, JPEG,
-    affine Verzerrung, Strichstärke
-  \item Zwei Trainingsläufe (CPU 15~Epochen, Kaggle-GPU 60~Epochen)
-  \item Verschoben aus Kap.~2: Begründung, warum Segmentierung plus Einzelzeichen-CNN
-    gewählt wurde (statt segmentierungsfrei). Quellen: Safran 2024 [22] (eigenes
-    kleines CNN für Zeichen), LeCun 1998 [18], Laroca 2021 [2]
-  \item Verschoben aus 2.3.1 (Kürzung 05.12.): Kreuzentropie als Fehlerfunktion,
-    Optimierer und Datenaugmentierung hier einführen
-  \item Verschoben nach Kap.~8: Segmentierungsfehler (erstes \enquote{L} von
-    \enquote{LIP} abgeschnitten) als Eigenschaft dieses Ansatzes einordnen
-\end{itemize}}
-
-\section{Simulation von Drohnenbedingungen}
+\section{Simulation der Einflussgrößen}
 \label{sec:simulation}
 
 \hinweis{\begin{itemize}
-  \item Auflösung: Herunterskalieren auf definierte Kennzeichenhöhen in Pixeln
-  \item Blickwinkel: perspektivische Stauchung um $\cos\theta$ in definierten
-    Winkelschritten (Geometrie: Abschnitt~\ref{subsec:abbildungsgeometrie})
-  \item Bildqualität (TF3, entschieden 10.12.2026): nur Gauß- und Bewegungsunschärfe
-    ($\sigma \approx L/\sqrt{12}$), Störungsmodelle hier kurz mit Quelle einführen
-    ([7], [15] fehlt noch als Datei). Keine JPEG-Stufen, kein Rauschen, keine
-    Witterung
+  \item Begründung der gewählten Stufen und Grenzen der Simulation (Simulation statt
+    realer Flugversuche, vgl. Abschnitt~\ref{sec:abgrenzung})
   \item Stufen laut Exposé: 6--28~px Kennzeichenhöhe, \ang{0}--\ang{70},
     Kombinationen mit geringer Auflösung (die JPEG-Stufen 95--10 aus dem Exposé
     entfallen)
-  \item Blickwinkel laut Exposé per Homographie (perspektivisch), Test vom 28.10.
-    nutzte noch eine affine Näherung: angleichen oder begründen
-  \item Begründung der gewählten Stufen und Grenzen der Simulation
 \end{itemize}}
 
-\section{Versuchsdesign und Definition von Zuverlässigkeit}
+\subsection{Auflösung}
+\label{subsec:sim-aufloesung}
+
+\hinweis{Herunterskalieren auf definierte Kennzeichenhöhen in Pixeln (TF1).
+  Interpolationsverfahren nennen.}
+
+\subsection{Blickwinkel}
+\label{subsec:sim-blickwinkel}
+
+\hinweis{\begin{itemize}
+  \item Perspektivische Stauchung um $\cos\theta$ in definierten Winkelschritten
+    (Geometrie: Abschnitt~\ref{subsec:abbildungsgeometrie}) (TF2)
+  \item Blickwinkel laut Exposé per Homographie (perspektivisch), Test vom 28.10.
+    nutzte noch eine affine Näherung: angleichen oder begründen
+\end{itemize}}
+
+\subsection{Unschärfe}
+\label{subsec:sim-unschaerfe}
+
+\hinweis{TF3 (entschieden 10.12.2026): nur Gauß- und Bewegungsunschärfe
+  ($\sigma \approx L/\sqrt{12}$), Störungsmodelle hier kurz mit Quelle einführen
+  ([7], [15] fehlt noch als Datei). Keine JPEG-Stufen, kein Rauschen, keine
+  Witterung.}
+
+\section{Auswertung und Definition von Zuverlässigkeit}
 \label{sec:versuchsdesign}
 
 \hinweis{\begin{itemize}
@@ -113,7 +115,17 @@
     $\geq 90$\,\%, jeweils untere Grenze des 95-\%-Wilson-Intervalls [19] (PDF fehlt
     noch). Zusätzlich relatives Kriterium: höchstens 10~Prozentpunkte Verlust gegenüber
     ungestört
+  \item \enquote{Zuverlässig} vor der endgültigen Auswertung festlegen (Finden und
+    Lesen getrennt)
   \item Leithypothese und H1--H3 aus dem Exposé operationalisieren, H2 per McNemar [20]
     ($\alpha = 0{,}05$)
   \item Getrennte Bewertung jeder Stufe und der Gesamtpipeline
 \end{itemize}}
+
+\section{Übertragung auf Entfernung und Flughöhe}
+\label{sec:uebertragung}
+
+\hinweis{Neu (Umbau 11.12.2026): nur kurz beschreiben, dass die ermittelte
+  Mindest-Kennzeichenhöhe in Pixeln über die Abbildungsgeometrie
+  (Abschnitt~\ref{subsec:abbildungsgeometrie}) in Entfernung und Flughöhe umgerechnet
+  wird. Rechnung und Beispiele in Kap.~\ref{ch:flughoehe}.}
