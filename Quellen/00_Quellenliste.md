@@ -2,7 +2,7 @@
 
 ## Regeln
 - Nummer = Dateipräfix in C:\BA\Quellen = `shorthand` in LaTeX/literatur.bib = Zitat [n] im Text. Nummern NIE ändern, auch nicht bei gestrichenen Quellen.
-- Nächste freie Nummer: **59**. Neue Quellen immer hinten anfügen.
+- Nächste freie Nummer: **61**. (Shen 2026 vorgemerkt, PDF fehlt) Neue Quellen immer hinten anfügen.
 - Neue Quelle in literatur.bib → sofort PDF herunterladen (`NN_Autor_Jahr_Kurztitel.pdf`), Eintrag hier ergänzen, Nummer oben hochzählen.
 - Nur Quellen zitieren, deren Datei vorhanden ist (Simon zitiert nur, was er selbst einsehen kann).
 - Preprint im Ordner, aber Verlagsfassung zitiert → abweichende Seitenzählung, deshalb nach Abschnitt/Tabelle zitieren, nicht nach Seite.
@@ -13,16 +13,16 @@
 ## Übersicht
 | Nr | Kurzbeleg | Datei | bib-Schlüssel | zitiert in | geplant für |
 |---|---|---|---|---|---|
-| 1 | Shashirangana 2021 | ✅ | shashirangana2021 | 2.5 | 3.1, 3.2 |
+| 1 | Shashirangana 2021 | ✅ | shashirangana2021 | 2.5, 3.3 | 3.1, 3.2 |
 | 2 | Laroca 2021 | ✅ | laroca2021 | 2.5 | 3.1, 3.2 |
 | 3 | Zhu 2022 (VisDrone) | ✅ | zhu2022 | 3.2 | 4.2 |
 | 4 | FZV 2023 | ✅ | fzv2023 | 2.1, 2.2 | – |
 | 5 | DJI Dock 3 / Matrice 4TD | ✅ | dji2026dock3 | – | Kap. 7 |
-| 6 | Dodge & Karam 2016 | ✅ | – | – | 3.4 |
+| 6 | Dodge & Karam 2016 | ✅ | dodge2016 | 3.3 | 3.4 |
 | 7 | Hendrycks & Dietterich 2019 | ✅ | – | – | 3.4 |
 | 8 | Mokayed 2021 | ✅ | mokayed2021 | 3.2 | – |
-| 9 | Maisuria 2024 | ✅ | maisuria2024 | 3.2 | – |
-| 10 | Kaimkhani 2022 | ✅ | kaimkhani2022 | 3.2 | – |
+| 9 | Maisuria 2024 | ✅ | maisuria2024 | 3.2, 3.4 | – |
+| 10 | Kaimkhani 2022 | ✅ | kaimkhani2022 | 3.2, 3.3 | – |
 | 11 | Hartley & Zisserman 2004 | ❌ | – | – | (2.1.1, ersetzt durch 32/33) |
 | 12 | Colomina & Molina 2014 | ✅ | colomina2014 | – | 2.1.1, Kap. 7 |
 | 13 | Johnson 1958 | ❌ | – | – | 4.6, 8.1 |
@@ -35,10 +35,10 @@
 | 20 | McNemar 1947 | ✅ | – | – | 4.6, Kap. 6 |
 | 21 | Levenshtein 1966 | ❌ ⏸ | – | – | ersetzt durch 43 |
 | 22 | Safran 2024 | ✅ | – | – | 3.2 |
-| 23 | Silva & Jung 2018 | ✅ | silva2018 | – | 3.1 |
+| 23 | Silva & Jung 2018 | ✅ | silva2018 | 3.3 | 3.1 |
 | 24 | Xu 2018 (CCPD) | ✅ | xu2018 | – | 3.1, 3.2 |
 | 25 | Arvidsson 2024 | ✅ | arvidsson2024 | 3.2 | – |
-| 26 | Bugeja 2025 (MRTMD) | ✅ | – | – | 3.3, 3.4 |
+| 26 | Bugeja 2025 (MRTMD) | ✅ | bugeja2025 | 3.3 | 3.3, 3.4 |
 | 27 | Laroca 2023 (Near-Duplicates) | ✅ | – | – | 3.4, 4.2 |
 | 28 | Laroca 2022 (Cross-Dataset) | ✅ | – | – | 3.4 |
 | 29 | EU 2019/947 | ✅ | – | – | 8.3 |
@@ -64,12 +64,14 @@
 | 49 | Anagnostopoulos 2008 | ✅ | anagnostopoulos2008 | – | 3.1 |
 | 50 | Shi 2017 (CRNN) | ✅ | – | – | 3.2 |
 | 51 | Li 2019 | ✅ | – | – | 3.1, 3.2 |
-| 52 | Nascimento 2025 | ✅ | – | – | 3.4 |
+| 52 | Nascimento 2025 | ✅ | nascimento2025 | 3.3 | 3.4 |
 | 53 | Wojcik 2025 (LPLC) | ✅ | – | – | 3.4 |
 | 54 | Arth 2007 (Embedded DSP) | ✅ | – | – | 3.1 oder 3.3, 8.1 |
-| 55 | Silva & Jung 2017 (SIBGRAPI) | ✅ | – | – | 3.1, 3.3 |
-| 56 | Xie 2018 (MD-YOLO) | ✅ | – | – | 3.1 |
-| 58 | Fakhrurroja 2023 (Tello-Drohne) | ✅ | fakhrurroja2023 | 3.2 | 3.3 |
+| 55 | Silva & Jung 2017 (SIBGRAPI) | ✅ | silva2017 | 3.3 | 3.1, 3.3 |
+| 56 | Xie 2018 (MD-YOLO) | ✅ | xie2018 | 3.3 | 3.1 |
+| 58 | Fakhrurroja 2023 (Tello-Drohne) | ✅ | fakhrurroja2023 | 3.2, 3.3 | 3.3 |
+| 59 | Tan 2026 (Drohne, Radweg) | ✅ | tan2026 | 3.2, 3.3 | 3.3 |
+| 60 | ZainEldin 2026 (Drohne, 10 m) | ✅ | zaineldin2026 | 3.2 | – |
 
 ## Offene Punkte
 - [36] wird seit 09.12.2026 für Abb. 2.4 zitiert („nach [36]“), aber Autor:in, Datum und PDF fehlen. Seite war für Claude nicht abrufbar → Simon speichert sie als PDF.
@@ -112,7 +114,7 @@
 
 ### [6] Dodge & Karam 2016 – Bildqualität und DNNs
 - Datei: ✅ 06_Dodge_Karam_2016_Image_Quality_DNN.pdf (arXiv:1604.04004v2)
-- bib: – · zitiert: nein
+- bib: dodge2016 · zitiert: 3.3
 - Literatur: S. Dodge, L. Karam, „Understanding How Image Quality Affects Deep Neural Networks“, Proc. 8th Int. Conf. on Quality of Multimedia Experience (QoMEX), Lisbon, 2016, pp. 1–6, doi:10.1109/QoMEX.2016.7498955.
 - Nutzung: 3.4 Unschärfe, Rauschen, JPEG.
 
@@ -230,7 +232,7 @@
 
 ### [26] Bugeja 2025 – MRTMD
 - Datei: ✅ 26_Bugeja_2025_MRTMD_Multi-Resolution_Dataset.pdf (Verlagsfassung, Repositorium Uni Malta)
-- bib: – · zitiert: nein
+- bib: bugeja2025 · zitiert: 3.3
 - Literatur: M. Bugeja, M. Bartolo, M. Montebello, D. Seychell, „MRTMD: A Multi-Resolution Dataset for Evaluating Object Detection in Traffic Monitoring Systems“, IEEE Access, vol. 13, pp. 134460–134483, 2025, doi:10.1109/ACCESS.2025.3585986.
 - Nutzung: 3.3, 3.4. Laut Datensatz-README: Tesseract 8,9 % bei 2160p, > 80 % erst ab 76 × 22 px (README ist keine zitierfähige Stelle im Paper, vor Nutzung im PDF suchen).
 
@@ -383,7 +385,7 @@
 
 ### [52] Nascimento 2025 – Super-Resolution, UFPR-SR-Plates
 - Datei: ✅ 52_Nascimento_2025_LP_Super-Resolution_UFPR-SR-Plates.pdf (Verlagsfassung, CC BY 4.0, 14 S.)
-- bib: – · zitiert: nein
+- bib: nascimento2025 · zitiert: 3.3
 - Literatur: V. Nascimento, G. E. Lima, R. O. Ribeiro, W. R. Schwartz, R. Laroca, D. Menotti, „Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark“, Journal of the Brazilian Computer Society, vol. 31, no. 1, 2025, doi:10.5753/jbcs.2025.5159.
 - Nutzung: 3.4 Auflösung. Erkennungsrate 1,7 % bei niedriger Auflösung, 31,1 % im besten Fall mit Super-Resolution (LCDNet + MVCP).
 
@@ -403,7 +405,7 @@
 
 ### [55] Silva & Jung 2017 – Echtzeit-ALPR für brasilianische Kennzeichen
 - Datei: ✅ 55_Silva_Jung_2017_Real-Time_Brazilian_LPR_CNN.pdf (Verlagsfassung IEEE Xplore über h_da, 8 S.)
-- bib: – · zitiert: nein
+- bib: silva2017 · zitiert: 3.3
 - Literatur: S. Montazzolli Silva, C. R. Jung, „Real-Time Brazilian License Plate Detection and Recognition Using Deep Convolutional Neural Networks“, Proc. 30th SIBGRAPI Conference on Graphics, Patterns and Images, Niterói, 2017, pp. 55–62, doi:10.1109/SIBGRAPI.2017.14.
 - Gefunden über: Laroca 2021 [2], Ref. [6].
 - Inhalt: S. 57 (Abschn. III-A): Deep-Learning-Detektoren tun sich mit kleinen Objekten schwer. Fast-YOLO nur auf Kennzeichen trainiert → Recall nur 82 %. Ursache: Bilder 1920 × 1080 werden auf 416 × 416 verkleinert, bei entfernten Autos wird das Kennzeichen dadurch undetektierbar. Lösung: größere Region um das Kennzeichen (Fahrzeugfront). S. 58 (Abschn. III-B): ein Fast-YOLO (2 Klassen) kaskadiert, erst Fahrzeugfront im Gesamtbild, dann Kennzeichen im Front-Ausschnitt, je Fahrzeug nur ein Kennzeichen. S. 60: Kaskade 99,51 % Recall. S. 55 (Abstract): alle 7 Zeichen richtig in 63,18 %, mind. 5 Zeichen in 97,39 %.
@@ -411,7 +413,7 @@
 
 ### [56] Xie 2018 – MD-YOLO, Kennzeichen mit Rotationswinkel
 - Datei: ✅ 56_Xie_2018_CNN_Multi-Directional_LP_Detection.pdf (Verlagsfassung IEEE Xplore über h_da, 11 S.)
-- bib: – · zitiert: nein
+- bib: xie2018 · zitiert: 3.3
 - Literatur: L. Xie, T. Ahmad, L. Jin, Y. Liu, S. Zhang, „A New CNN-Based Method for Multi-Directional Car License Plate Detection“, IEEE Transactions on Intelligent Transportation Systems, vol. 19, no. 2, pp. 507–517, 2018, doi:10.1109/TITS.2017.2784093.
 - Gefunden über: Laroca 2021 [2], Ref. [36].
 - Inhalt: S. 507 (Abstract): viele Verfahren funktionieren nur unter bestimmten Bedingungen oder starken Annahmen, versagen bei gedrehten Kennzeichen (Aufnahme per Hand durch Polizei, verschobene Kamera). S. 508 (Abschn. III-A): YOLO-basiertes MD-YOLO sagt zusätzlich den Rotationswinkel voraus. S. 511 (Abschn. III-C): vorgeschaltetes CNN bestimmt Aufmerksamkeitsbereich (2 × Breite × 3 × Höhe des Kennzeichens). S. 512: Vorwissen, dass zwischen zwei Kennzeichen immer Abstand besteht → Aufmerksamkeitsbereich enthält genau ein Kennzeichen. Abschn. IV: Datensätze AOLP, PKU, UCSD. S. 515 (Abschn. V): Stand der Technik bei der Genauigkeit, echtzeitfähig.
@@ -431,3 +433,23 @@
 - Gefunden über: Ismail 2025 [57], Ref. [29].
 - Inhalt: S. 206 (Abstract): YOLOv8m (Roboflow-Daten) + OpenCV + Tesseract, DJI-Tello-Drohne, 50 Testfotos (Autos und Motorräder), Detektion 100 %, Zeichenerkennung 66 %. S. 210: Detektion klappt auch bei entfernten Fahrzeugen, Lesen nur bis 2–4 m Abstand. 17 Fehlschläge bei wenig Licht, Rest unscharf durch Flugbewegung. Keine Statistik, kleine Stichprobe.
 - Nutzung: 3.2 (Drohnenstudie), 3.3 (Finden robuster als Lesen, Unschärfe durch Flugbewegung → TF1/TF3).
+
+### [59] Tan 2026 – Drohne, Fahrzeuge auf Radwegen, Kennzeichen mit Entzerrung
+- Datei: ✅ 59_Tan_2026_UAV_Non-Motorized_Lane_Encroachment_LPR.pdf (Verlagsfassung MDPI, Open Access, 32 S.)
+- bib: tan2026 · zitiert: 03_stand_der_forschung.tex (3.2)
+- Literatur: Z. Tan, Y. Tan, P. Lin, W. Su, T. He, W. Wu, „An Automated Detection Method for Motor Vehicles Encroaching on Non-Motorized Lanes Based on Unmanned Aerial Vehicle Imagery and Civilized Behavior Monitoring“, Sensors, vol. 26, no. 7, Art. 2027, 2026, doi:10.3390/s26072027.
+- Gefunden über: Gemini-Liste von Simon (11.12.2026), geprüft.
+- Inhalt: S. 1 (Abstract): YOLOv5n-OBB für gedrehte Kennzeichen, perspektivische Entzerrung, PP-OCRv4. S. 4 und 17: ca. 800 Bilder, davon ca. 500 aus Drohnensicht, mehrere Flughöhen und Neigungswinkel (keine Zahlen). S. 18: OCR-Vergleich LPRNet (Kennzeichen komplett richtig nur 40 %), EasyOCR, PaddleOCR. S. 26: Ablation, komplett richtig gelesene Kennzeichen 28,3 % → 43,3 % durch OBB → 69,17 % Gesamtsystem.
+- Nutzung: 3.2. Ggf. 3.3 (Entzerrung bei Schrägansicht, TF2).
+
+### [60] ZainEldin 2026 – Drohne zur Überwachung von Behindertenparkplätzen
+- Datei: ✅ 60_ZainEldin_2026_Drone_LPR_Disability_Parking.pdf (Verlagsfassung MDPI, Open Access, 33 S.)
+- bib: zaineldin2026 · zitiert: 03_stand_der_forschung.tex (3.2)
+- Literatur: H. ZainEldin, T. A. Farrag, S. G. Eladl, M. Almaliki, M. Badawy, M. A. Elhosseini, „Smart Enforcement of Disability Parking: A Drone-Based License Plate Recognition and Staged Optimization Framework“, Urban Science, vol. 10, no. 4, Art. 212, 2026, doi:10.3390/urbansci10040212.
+- Inhalt: Schwerpunkt Energie-/Einsatzoptimierung (Metaheuristiken, Simulation). S. 12 (Abschn. 3): Drohne für gute Kennzeichenbilder in 10 m Höhe positioniert. Eigene Erkennungsraten nicht gefunden (Zahlen im Related-Work-Teil stammen aus anderen Arbeiten!).
+- Nutzung: 3.2 nur als Randnotiz (10 m).
+
+### [vorgemerkt] Shen 2026 – Echtzeit-Kennzeichenerkennung von Drohnen mit Entschärfung und Entzerrung
+- Datei: ❌ fehlt, SPIE Digital Library (h_da-Zugang).
+- Literatur: Z. Shen, Y. Fang, C.-T. Wei, P. Zhou, Z. Hong, W. Lin, „Structure-aware motion deblurring and perspective rectification for real-time lightweight UAV license plate recognition“, Proc. SPIE 14176 (CVCI 2026), doi:10.1117/12.3109333.
+- Laut Abstract (APIT-2026-Programm): DeblurGANv2, keypoint-basierte Perspektivkorrektur, CRNN/CTC, 3000 UAV-Bilder, 85,0 % Genauigkeit, 74,6 % Recall, 21 FPS auf Jetson Xavier NX, keine Flughöhen. Geminis „86,2 % mit RT-DETR + Restormer + SATRN“ nicht belegt.

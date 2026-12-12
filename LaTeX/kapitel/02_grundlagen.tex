@@ -67,12 +67,29 @@ Bild bestimmbar, z.\,B. bei \enquote{B-AB 12} gegenüber \enquote{BA-B 12}.
 \section{Objekterkennung mit neuronalen Netzen}
 \label{sec:objekterkennung}
 
-\hinweis{UNBEDINGT NOCH ANPASSEN (entschieden 11.12.2026): Abschnitt 2.3 auf ca.~2~Seiten kürzen (bisher ca.~6). Nur behalten, was
-  die Grenzen der Erkennung erklärt (Auflösungsverlust, kleine Objekte). Geplanter
-  Aufbau: (1) Faltungsnetze in wenigen Sätzen mit Schwerpunkt Eingabegröße und
-  Pooling, (2) YOLO26 mit Schwerpunkt Bildverkleinerung, Schwäche bei kleinen Objekten
-  und STAL. Abschnitt~\ref{subsec:detektoren} entfällt ganz. Kürzungen vorher im Chat
-  zeigen lassen.}
+\hinweis{\begin{itemize}
+  \item Bewertung 12.12.2026 (Simon entscheidet am Ende, ob 2.3 gekürzt wird oder
+    bleibt, nichts ohne seine Entscheidung löschen): 2.3 hat derzeit ca.~11.500~Zeichen
+    (ca.~5~Seiten), gekürzt ca.~2~Seiten. Nicht ganz streichen, da die Pipeline aus
+    zwei YOLO26n-Detektoren und einem Zeichen-CNN besteht und TF1 nur mit dem
+    Mechanismus des Auflösungsverlusts verständlich ist.
+  \item Behalten (erklärt die Ergebnisse): feste Eingabegröße, Bild wird vor dem Netz
+    verkleinert (passt zu [55, S.~57], 416\,$\times$\,416 in 3.3), Faltung und Pooling
+    senken die Auflösung der Merkmalskarten, YOLO-Schwäche bei kleinen Objekten,
+    STAL in YOLO26, YOLO26n als eingesetzte Variante (ein Satz). Zeichen-CNN: ein
+    Satz zur Normierung auf feste Eingabegröße (kleine Zeichen werden hochskaliert,
+    keine neuen Details).
+  \item Streichen (Lehrbuchwissen, kein Bezug zu TF1--TF3): Neuron, Gewichte, Bias,
+    Aktivierungsfunktion, vollständig verbundene Schicht, Softmax,
+    Abschnitt~\ref{subsec:detektoren} komplett (Begründung einstufig als ein Satz in
+    Abschnitt~\ref{sec:konzept}), YOLO-Geschichte ($S \times S$-Raster,
+    24~Faltungsschichten, Abb.~\ref{fig:yolo-modell}), NMS-Freiheit, DFL, Satz
+    \enquote{in der Industrie am weitesten verbreitet} (nur Herstellerangabe).
+  \item Abbildungen: Faltungsbeispiel kann bleiben. Pooling-Abbildung nur, wenn sie
+    den Auflösungsverlust zeigt.
+  \item Beim Streichen Querverweise auf \texttt{subsec:detektoren},
+    \texttt{fig:yolo-modell} und \texttt{eq:softmax} prüfen.
+\end{itemize}}
 
 \hinweis{Überleitung: Stufe~1 und~2 der Pipeline sind Objektdetektoren, Stufe~3 ein
   Klassifikator.}

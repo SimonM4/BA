@@ -69,7 +69,8 @@ sich daher nicht ohne Weiteres auf andere Aufnahmebedingungen übertragen.
 % ----------------------------------------------------------------------------
 % Abschnitt 3.2  (ca. 3.100 Zeichen, geschrieben 11.12.2026)
 % Quellen: [57] Ismail 2025, [3] Zhu 2022, [8] Mokayed 2021, [9] Maisuria 2024,
-%          [10] Kaimkhani 2022, [58] Fakhrurroja 2023, [25] Arvidsson 2024
+%          [10] Kaimkhani 2022, [58] Fakhrurroja 2023, [59] Tan 2026,
+%          [60] ZainEldin 2026, [25] Arvidsson 2024
 % Einzelne Einflussfaktoren (Auflösung, Blickwinkel, Unschärfe) -> 3.3
 % ----------------------------------------------------------------------------
 
@@ -87,9 +88,7 @@ lag die \acs{mAP} sogar unter 25\,\%~\cite[Abschn.~4.5]{zhu2022}. Werte je Klass
 Arbeit nur für die Verfolgung mehrerer Objekte in Videos. Dort erreicht das beste Verfahren
 von 2020 für Autos eine \acs{AP} von 79,1\,\% gegenüber 61,9\,\% über alle Klassen, Autos
 sind damit die am besten erkannte Klasse~\cite[Tab.~4]{zhu2022}. Fahrzeuge lassen sich aus
-der Drohnenperspektive also vergleichsweise zuverlässig finden. Dass auch \acs{YOLO}-Detektoren
-bei kleinen Objekten an Grenzen stoßen, wurde bereits in Abschnitt~\ref{subsec:yolo}
-beschrieben.
+der Drohnenperspektive also vergleichsweise zuverlässig finden.
 
 \paragraph{Arbeiten zur Kennzeichenerkennung.}
 Arbeiten, die Kennzeichen gezielt aus Drohnenaufnahmen erkennen, sind bislang
@@ -107,26 +106,134 @@ Fluggeschwindigkeiten~\cite[S.~146\,f.]{maisuria2024}. Ihr System erkennt auf di
 90\,\%~\cite[S.~139]{maisuria2024}. Kaimkhani et~al.\ nehmen 300 Fahrzeuge aus 0 bis 8\,m
 Höhe auf und lesen die Zeichen per Template Matching~\cite[Abschn.~4 und~5]{kaimkhani2022}.
 Die höchste Erkennungsrate von 95,5\,\% erreichen sie bei paralleler Ausrichtung der Kamera
-zum Kennzeichen. Mit zunehmender Flughöhe und damit steilerem Kamerawinkel sowie mit
-wachsender Relativgeschwindigkeit zum Fahrzeug nimmt sie
-ab~\cite[Abschn.~5, Abb.~9]{kaimkhani2022}. Eine statistische Auswertung enthält die Arbeit
-nicht. Fakhrurroja et~al.\ verbinden einen YOLOv8-Detektor mit der \acs{OCR}-Software
+zum Kennzeichen~\cite[Abschn.~5]{kaimkhani2022}. Eine statistische Auswertung enthält die
+Arbeit nicht. Fakhrurroja et~al.\ verbinden einen YOLOv8-Detektor mit der \acs{OCR}-Software
 Tesseract und testen das System an 50 Aufnahmen einer kleinen Consumer-Drohne. Gefunden
-werden alle Kennzeichen, korrekt gelesen jedoch nur 66\,\%~\cite[S.~206]{fakhrurroja2023}.
-Lesbar waren die Zeichen nur bis zu einem Abstand von 2 bis 4\,m. Ein Teil der Fehler geht
-auf Unschärfe durch die Flugbewegung zurück~\cite[S.~210]{fakhrurroja2023}. Arvidsson et~al.\ setzen eine Nano-Drohne in Innenräumen ein, die mit einem kleinen
+werden alle Kennzeichen, korrekt gelesen jedoch nur 66\,\%~\cite[S.~206]{fakhrurroja2023}. Tan et~al.\ erkennen Fahrzeuge, die
+Radwege befahren, auf einem Datensatz mit rund 500 Drohnenbildern aus verschiedenen, nicht
+näher bezifferten Flughöhen und Neigungswinkeln~\cite[S.~17]{tan2026}. Die Kennzeichen
+werden mit gedrehten Begrenzungsrahmen lokalisiert und vor dem Lesen perspektivisch
+entzerrt~\cite[S.~1]{tan2026}. Das vollständige System liest 69,2\,\% der Kennzeichen
+vollständig richtig~\cite[S.~26]{tan2026}. ZainEldin et~al.\ legen in einem Konzept zur Überwachung von
+Behindertenparkplätzen eine Flughöhe von 10\,m zugrunde, der Schwerpunkt der Arbeit liegt
+jedoch auf der Energieoptimierung der Drohne~\cite[S.~12]{zaineldin2026}. Arvidsson et~al.\ setzen eine Nano-Drohne in Innenräumen ein, die mit einem kleinen
 Faltungsnetz Bilder mit Kennzeichen erkennt~\cite[Abschn.~3]{arvidsson2024}. Das Lesen der
 Zeichen ist nicht Teil ihrer Arbeit~\cite[Abschn.~5]{arvidsson2024}.
 
-Die bisherigen Arbeiten zur Kennzeichenerkennung mit Drohnen beschränken sich damit auf
-Flughöhen von höchstens 8\,m und kleine, selbst erstellte Datensätze. Keine von ihnen leitet
-Grenzwerte für Auflösung, Blickwinkel oder Unschärfe ab. Was über diese Faktoren
-unabhängig von Drohnen bekannt ist, beschreibt Abschnitt~\ref{sec:einflussfaktoren}.
+Die bisherigen Arbeiten zur Kennzeichenerkennung mit Drohnen arbeiten damit überwiegend in
+geringen Höhen bis etwa 10\,m und mit kleinen, selbst erstellten Datensätzen. Wo
+verschiedene Höhen oder Winkel aufgenommen wurden, sind die Ergebnisse nicht danach
+aufgeschlüsselt. Allein Kaimkhani et~al.\ zeigen den Verlauf über den Winkel, allerdings
+ohne statistische Auswertung (Abschnitt~\ref{sec:einflussfaktoren}).
+
+\hinweis{Noch einzubauen, sobald das PDF vorliegt (SPIE Digital Library, h\_da-Zugang
+  nötig): Shen et~al.\ 2026, \enquote{Structure-aware motion deblurring and perspective
+  rectification for real-time lightweight UAV license plate recognition}, Proc.\ SPIE 14176
+  (CVCI 2026), doi:10.1117/12.3109333. Laut Abstract: DeblurGANv2-Entschärfung,
+  Perspektivkorrektur über Eckpunkte, CRNN mit CTC, 3000 Drohnenbilder, 85,0\,\%
+  Genauigkeit, 74,6\,\% Recall, 21~FPS auf Jetson Xavier NX, keine Flughöhen angegeben.
+  Zahlen vor dem Zitieren im Volltext prüfen.}
 
 \section{Einfluss von Auflösung, Blickwinkel und Bildqualität}
 \label{sec:einflussfaktoren}
 
+% ----------------------------------------------------------------------------
+% Abschnitt 3.3  (geschrieben 12.12.2026)
+% Quellen: [26] Bugeja 2025, [52] Nascimento 2025, [55] Silva & Jung 2017,
+%          [58] Fakhrurroja 2023, [23] Silva & Jung 2018, [1] Shashirangana 2021,
+%          [56] Xie 2018, [59] Tan 2026, [10] Kaimkhani 2022, [6] Dodge & Karam 2016
+% Lesestellen in den PDFs violett markiert.
+% ----------------------------------------------------------------------------
+
+Die in Abschnitt~\ref{sec:drohnenperspektive} vorgestellten Drohnenstudien werten
+ihre Ergebnisse kaum nach einzelnen Einflussfaktoren aus. Zu Auflösung, Blickwinkel
+und Unschärfe gibt es jedoch Befunde aus der allgemeinen Kennzeichenerkennung und
+Bildverarbeitung sowie einzelne Beobachtungen aus Drohnenstudien. Sie werden im
+Folgenden getrennt nach den drei Teilfragen zusammengefasst.
+
+\paragraph{Auflösung.}
+Mehrere Arbeiten zeigen, dass eine geringe Auflösung das Lesen eines Kennzeichens
+deutlich stärker beeinträchtigt als das Finden. Bugeja et~al.\ nehmen dieselben
+Verkehrsszenen in sechs Auflösungen von 2160p bis 360p auf. Die Leistung der
+untersuchten Objektdetektoren schwankt über alle Auflösungen nur um etwa
+0,01 bis 0,03 in \ac{mAP} und Recall~\cite[S.~134460]{bugeja2025}. Beim Lesen der
+Kennzeichen ergibt sich ein anderes Bild. Das beste der drei getesteten
+\ac{OCR}-Verfahren liest bei 2160p rund 61\,\% der Kennzeichen richtig, bei 1080p
+noch über 30\,\%. Unterhalb von 720p versagen alle drei Verfahren
+weitgehend~\cite[S.~134477]{bugeja2025}. Die Auflösung bezieht sich dabei auf das
+gesamte Kamerabild und nicht auf das Kennzeichen selbst~\cite[S.~134477]{bugeja2025}.
+
+Eine Angabe in Pixeln liefern Nascimento et~al. In ihrem Datensatz sind die niedrig
+aufgelösten Kennzeichen im Median nur 18 bis 21~Pixel hoch~\cite[Tab.~1]{nascimento2025}.
+Von diesen Kennzeichen wird nur 1,7\,\% vollständig richtig gelesen. Selbst mit
+Super-Resolution steigt dieser Wert lediglich auf 31,1\,\%~\cite[S.~1]{nascimento2025}.
+
+Auch das Finden scheitert, wenn ein Kennzeichen zu wenige Pixel einnimmt. Silva und
+Jung trainieren einen Detektor, der Kennzeichen direkt im Gesamtbild sucht, und
+erreichen damit nur 82\,\% Recall. Ursache ist das Verkleinern der Bilder von
+$1920 \times 1080$ auf $416 \times 416$~Pixel als Eingabe des Netzes. Bei weiter
+entfernten Fahrzeugen wird das Kennzeichen dadurch so klein, dass es nicht mehr
+gefunden wird~\cite[S.~57]{silva2017}. Wird zuerst die Fahrzeugfront und darin das
+Kennzeichen gesucht, steigt der Recall auf 99,51\,\%~\cite[S.~58, 60]{silva2017}.
+Eine Drohnenstudie bestätigt den Unterschied zwischen Finden und Lesen.
+Fakhrurroja et~al.\ finden Kennzeichen auch bei weiter entfernten Fahrzeugen,
+lesbar sind sie aber nur bis zu einem Abstand von 2 bis 4~m~\cite[S.~210]{fakhrurroja2023}.
+
+\paragraph{Blickwinkel.}
+Die meisten Systeme zur Kennzeichenerkennung setzen eine weitgehend frontale Ansicht
+von Fahrzeug und Kennzeichen voraus~\cite[Abschn.~1]{silva2018}. Auch die verbreiteten
+Datensätze enthalten überwiegend frontale Aufnahmen aus festen
+Blickwinkeln~\cite[S.~11216]{shashirangana2021}. Bei schrägen Ansichten wird das
+Kennzeichen perspektivisch verzerrt, und selbst kommerzielle Systeme haben damit
+Schwierigkeiten~\cite[Abschn.~1]{silva2018}. Xie et~al.\ beschreiben, dass viele
+Verfahren schlechte Ergebnisse liefern, sobald das Kennzeichen im Bild gedreht
+ist~\cite[S.~507]{xie2018}.
+
+Wie stark der Blickwinkel wirkt, zeigen Silva und Jung an einem eigenen Datensatz mit
+überwiegend schrägen Kennzeichen. Mit Entzerrung des Kennzeichens lesen sie dort
+75,00\,\% vollständig richtig, ohne Entzerrung nur 57,69\,\%. Bei überwiegend
+frontalen Datensätzen ändert die Entzerrung dagegen kaum etwas~\cite[Abschn.~4, Tab.~2]{silva2018}.
+Ein ähnlicher Effekt tritt bei Drohnenaufnahmen auf. Tan et~al.\ verwenden gedrehte
+Rahmen, um schräg aufgenommene Kennzeichen zu erfassen. Dadurch steigt der Anteil
+vollständig richtig gelesener Kennzeichen von 28,3\,\% auf 43,3\,\%~\cite[S.~26]{tan2026}.
+Kaimkhani et~al.\ variieren den Winkel zwischen Drohne und Kennzeichen direkt. Bei
+paralleler Ansicht erreichen sie 95,5\,\%, mit steigender Flughöhe und damit
+steilerem Winkel bis \ang{65} sinkt die Erkennungsrate~\cite[Abschn.~5, Abb.~9]{kaimkhani2022}.
+Die Werte stammen allerdings aus einem einfachen Template-Matching-Verfahren und
+werden ohne statistische Auswertung angegeben.
+
+\paragraph{Unschärfe.}
+Unschärfe kann bei Drohnenaufnahmen durch einen Fokusfehler, durch Vibrationen der
+Kamera oder durch die Bewegung von Drohne und Fahrzeug entstehen. Bereits bei
+stationären Kameras können Vibrationen zu unscharfen Bildern führen und die
+Erkennung erschweren~\cite[S.~11203]{shashirangana2021}. Bewegte Fahrzeuge
+verursachen zusätzlich Bewegungsunschärfe~\cite[S.~11204]{shashirangana2021}. Da die
+meisten Datensätze aus Einzelbildern bestehen, lässt sich dieser Einfluss mit ihnen
+kaum bewerten~\cite[S.~11216]{shashirangana2021}.
+
+Für tiefe neuronale Netze allgemein zeigen Dodge und Karam, dass alle untersuchten
+Netze sehr empfindlich auf Unschärfe reagieren. Schon bei mäßiger Unschärfe sinkt die
+Genauigkeit deutlich~\cite[Abschn.~IV]{dodge2016}. Die Untersuchung bezieht sich
+allerdings auf die Klassifikation ganzer Bilder und nicht auf Kennzeichen. In den
+Drohnenstudien taucht Unschärfe nur als Fehlerursache auf. Bei Fakhrurroja et~al.\
+geht ein Teil der nicht gelesenen Kennzeichen auf Aufnahmen zurück, die während des
+Flugs unscharf wurden~\cite[S.~210]{fakhrurroja2023}. Kaimkhani et~al.\ beobachten,
+dass die Erkennungsrate mit steigender Relativgeschwindigkeit zwischen Drohne und
+Fahrzeug sinkt. Bei \qty{20}{km/h} war ein Kennzeichen nicht mehr
+lesbar~\cite[Abschn.~5]{kaimkhani2022}.
+
+\paragraph{Zwischenfazit.}
+Die Befunde zeigen für alle drei Faktoren dieselbe Richtung. Das Finden eines
+Kennzeichens ist vergleichsweise robust, das Lesen dagegen reagiert empfindlich auf
+geringe Auflösung, schräge Blickwinkel und Unschärfe. Die genannten Werte stammen
+jedoch aus sehr unterschiedlichen Aufbauten und lassen sich nicht direkt auf eine
+Drohne übertragen. Konkrete Grenzwerte, ab welcher Auflösung, welchem Winkel oder
+welcher Unschärfe ein Kennzeichen nicht mehr gefunden oder gelesen werden kann,
+leitet keine der Arbeiten für Drohnenaufnahmen ab.
+
 \hinweis{\begin{itemize}
+  \item Text geschrieben am 12.12.2026 (Fassung aus Word übernommen). Die folgenden
+    Punkte sind die Arbeitsnotizen, auf denen der Text beruht.
   \item Neu (11.12.2026), wichtigster Abschnitt des Kapitels, ca.~1,5~Seiten. Was ist
     zu jedem der drei Faktoren bereits bekannt? Gegliedert nach TF1--TF3. Die hier
     genannten Literaturwerte sind die Vergleichsgrundlage für
@@ -144,7 +251,24 @@ unabhängig von Drohnen bekannt ist, beschreibt Abschnitt~\ref{sec:einflussfakto
     setzen eine weitgehend frontale Ansicht voraus, schräge Ansichten verzerren das
     Kennzeichen stark. Xie [56, S.~507]: viele Verfahren versagen bei gedrehten
     Kennzeichen (handgeführte Kamera, verschobene Kamera). Datensätze meist mit
-    festen, frontalen Blickwinkeln [1, S.~11216].
+    festen, frontalen Blickwinkeln [1, S.~11216]. Neu geprüft (12.12.2026): [23, Abschn.~4, Tab.~2]: ohne Entzerrung kaum
+    Unterschied bei frontalen Datensätzen, aber deutlicher Einbruch bei schrägen
+    (CD-HARD 75,00\,\% mit, 57,69\,\% ohne Entzerrung).
+  \item Aus 3.2 verschoben (11.12.2026), Befunde aus Drohnenstudien je Faktor (alle im PDF
+    geprüft, Studien selbst sind in 3.2 vorgestellt, hier nicht erneut beschreiben):
+    \begin{itemize}
+      \item TF1 Auflösung: Fakhrurroja [58, S.~210]: Kennzeichen werden auch bei weiter
+        entfernten Fahrzeugen gefunden, lesbar aber nur bis 2--4~m Abstand (Finden robuster
+        als Lesen, passt zu [26]).
+      \item TF2 Blickwinkel: Kaimkhani [10, Abschn.~5, Abb.~9]: Erkennungsrate sinkt mit
+        zunehmender Flughöhe bzw.\ steilerem Kamerawinkel (0--65\textdegree, 95,5\,\% bei
+        paralleler Ansicht, keine Statistik). Tan [59, S.~26]: gedrehte Rahmen (OBB) plus
+        Entzerrung erhöhen vollständig richtig gelesene Kennzeichen von 28,3 auf 43,3\,\%
+        (passt zu [23], [56]).
+      \item TF3 Unschärfe: Fakhrurroja [58, S.~210]: Fehler beim Lesen teils durch
+        Unschärfe während des Flugs (übrige durch wenig Licht). Kaimkhani [10, Abschn.~5]:
+        Erkennungsrate sinkt mit wachsender Relativgeschwindigkeit Drohne--Fahrzeug.
+    \end{itemize}
   \item Aus 3.2 verschoben (11.12.2026): Bewegte Fahrzeuge verursachen
     Bewegungsunschärfe und wechselnde Blickwinkel [1, S.~11204].
   \item Geprüft am 11.12.2026: [26] Wert 76\,$\times$\,22~px steht NICHT im Paper
@@ -169,15 +293,46 @@ unabhängig von Drohnen bekannt ist, beschreibt Abschnitt~\ref{sec:einflussfakto
 \section{Einordnung und Forschungslücke}
 \label{sec:forschungsluecke}
 
+% ----------------------------------------------------------------------------
+% Abschnitt 3.4  (geschrieben 12.12.2026)
+% Quellen: [9] Maisuria 2024, sonst Zusammenfassung von 3.1 bis 3.3
+% ----------------------------------------------------------------------------
+
+Die automatische Kennzeichenerkennung ist für stationäre Kameras mit weitgehend
+frontaler Ansicht gut erforscht (Abschnitt~\ref{sec:alpr}). Für Drohnen gilt das
+nicht. Die bisherigen Arbeiten zur Kennzeichenerkennung mit Drohnen nehmen
+überwiegend in geringen Höhen bis etwa 10~m und mit kleinen, selbst erstellten
+Datensätzen auf (Abschnitt~\ref{sec:drohnenperspektive}). Wo Höhe, Winkel oder
+Geschwindigkeit verändert werden, wird meist nur ein Gesamtergebnis berichtet.
+Maisuria et~al.\ etwa nehmen in mehreren Höhen, Kamerawinkeln und Geschwindigkeiten
+auf, geben aber nur eine Gesamtgenauigkeit für ihren Datensatz
+an~\cite[S.~147--149]{maisuria2024}. Welchen Anteil die einzelnen Faktoren am
+Ergebnis haben, bleibt damit offen.
+
+Zu den einzelnen Einflussfaktoren gibt es Befunde aus der allgemeinen
+Kennzeichenerkennung (Abschnitt~\ref{sec:einflussfaktoren}). Sie zeigen
+übereinstimmend, dass das Lesen empfindlicher auf geringe Auflösung, schräge
+Blickwinkel und Unschärfe reagiert als das Finden. Diese Befunde haben jedoch drei
+Einschränkungen. Erstens betrachtet jede Arbeit nur einen Faktor, und die Ergebnisse
+stammen aus unterschiedlichen Systemen und Datensätzen. Zweitens werden die Faktoren
+in unterschiedlichen Größen angegeben, etwa als Auflösung des Gesamtbilds statt als
+Pixelgröße des Kennzeichens, was einen Vergleich erschwert. Drittens beziehen sich
+die meisten Werte auf bodennahe Kameras oder, wie bei der Unschärfe, nicht einmal
+auf Kennzeichen. Keine der Arbeiten leitet daraus ab, bis zu welcher Entfernung und
+Flughöhe eine Drohne ein Kennzeichen noch zuverlässig erkennen kann.
+
+Daraus ergibt sich die Forschungslücke dieser Arbeit. Es fehlt eine Untersuchung,
+die Auflösung, Blickwinkel und Unschärfe mit demselben Erkennungssystem getrennt
+voneinander variiert, dabei Finden und Lesen getrennt bewertet und die ermittelten
+Grenzwerte in eine Entfernung und Flughöhe umrechnet, die sich auf beliebige
+Drohnenkameras anwenden lässt. Diese Lücke soll mit der vorliegenden Arbeit
+geschlossen werden.
+
 \hinweis{\begin{itemize}
-  \item Umfang ca.~0,5~Seiten.
-  \item Kaum systematische Untersuchung der Grenzen (Pixelgröße, Winkel,
-    Unschärfe) mit Übertragung auf Entfernung und Flughöhe einer gegebenen Kamera --
-    genau hier setzt die Arbeit an.
-  \item Bisherige Drohnenarbeiten (Abschnitt~\ref{sec:drohnenperspektive}) testen
-    einzelne Flughöhen, Studien zu den Einflussfaktoren
-    (Abschnitt~\ref{sec:einflussfaktoren}) betrachten diese meist einzeln und ohne
-    Bezug zur Drohne.
-  \item Evaluationsfallen ([27] Duplikate, [28] Generalisierung) nicht in Kap.~3,
-    sondern in Abschnitt~\ref{sec:testdaten} und Abschnitt~\ref{sec:grenzen}.
+  \item Text geschrieben am 12.12.2026. Kapitelvorschau bewusst weggelassen (gehört
+    in Abschnitt~\ref{sec:aufbau}). Methode laut Simon (12.12.2026): Faktoren einzeln
+    variiert, eine Pipeline, Finden und Lesen getrennt, Simulation, Kap.~7
+    kameraunabhängig.
+  \item Evaluationsfallen ([27] Duplikate, [28] Generalisierung) nicht hier, sondern
+    in Abschnitt~\ref{sec:testdaten} und Abschnitt~\ref{sec:grenzen}.
 \end{itemize}}
