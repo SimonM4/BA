@@ -12,19 +12,71 @@
 \section{Untersuchungskonzept}
 \label{sec:untersuchungskonzept}
 
-\hinweis{\begin{itemize}
-  \item Neu (Umbau 11.12.2026): Leitfrage und TF1--TF3 in Versuchsvariablen übersetzen.
-    Einflussgrößen: Kennzeichenhöhe in Pixeln (TF1), Blickwinkel (TF2), Unschärfe (TF3).
-    Zielgrößen: Finden und Lesen, getrennt gemessen.
-  \item Jeder Einflussfaktor wird isoliert variiert, die übrigen bleiben im
-    Ausgangszustand. Ergänzend Kombinationen mit geringer Auflösung (siehe
-    Abschnitt~\ref{sec:simulation}).
-  \item Ablauf in einem Satz: Testkennzeichen $\rightarrow$ simulierte Störung
-    $\rightarrow$ Pipeline $\rightarrow$ Vergleich mit Ground Truth $\rightarrow$
-    Grenzwert je Teilfrage $\rightarrow$ Übertragung auf Entfernung und Flughöhe
-    (Kap.~\ref{ch:flughoehe}).
-  \item Ggf. Abbildung: \enquote{Ablauf der Untersuchung}.
-\end{itemize}}
+% ----------------------------------------------------------------------------
+% Abschnitt 4.1  (geschrieben 14.12.2026 mit Simon, keine Zitate)
+% Entscheidungen 14.12.2026: Finden je Stufe (Fahrzeug, Kennzeichen) UND
+% Gesamtkette; Teil 1 jeder Faktor einzeln (Grenzwerte TF1-TF3), Teil 2 alle
+% drei Faktoren gemeinsam in groeberem Raster um die Grenzwerte (z. B. 4 Hoehen x
+% 3 Winkel x 3 Unschaerfen, Darstellung als Heatmaps, prueft H3/Leithypothese);
+% Lesen auf Ausschnitt aus bekannter Position vs. Detektor-Ausschnitt (H1).
+% Bekannte Position: Box einmal je Originalbild (Stufe 2 auf ungestoertem Bild,
+% manuell geprueft), bei jeder Stoerung mit derselben Transformation umgerechnet.
+% ----------------------------------------------------------------------------
+
+Ziel der Untersuchung ist es, für jeden der drei Einflussfaktoren den Punkt zu
+bestimmen, ab dem ein Kennzeichen nicht mehr zuverlässig gefunden oder gelesen wird.
+Dazu wird ein kontrolliertes Experiment am Bild durchgeführt statt eines Flugversuchs.
+Ausgangspunkt sind Bodenaufnahmen deutscher Kennzeichen, deren tatsächliche
+Kennzeichennummer bekannt ist
+(Abschnitt~\ref{sec:testdaten}). Diese Aufnahmen werden gezielt so verändert, wie es
+die Drohnenperspektive bewirken würde (Abschnitt~\ref{sec:simulation}). Der Vorteil
+dieses Vorgehens ist, dass jeder Faktor unabhängig von den anderen eingestellt werden
+kann und alle Versuchsstufen dieselben Kennzeichen enthalten. Unterschiede in den
+Ergebnissen lassen sich so eindeutig auf den veränderten Faktor zurückführen. Bei
+realen Flügen ändern sich Entfernung, Blickwinkel und Unschärfe dagegen immer
+gleichzeitig.
+
+\paragraph{Einflussgrößen.}
+Aus den Teilfragen ergeben sich drei Einflussgrößen. Für TF1 ist das die Höhe des
+Kennzeichens in Pixeln, für TF2 der Blickwinkel zwischen Kamera und Kennzeichen und
+für TF3 die Stärke der Unschärfe. Die Kennzeichenhöhe in Pixeln wird statt einer
+Bildauflösung verwendet, weil sie unabhängig von Kamera und Bildausschnitt ist und
+sich später direkt in eine Entfernung umrechnen lässt
+(Abschnitt~\ref{subsec:abbildungsgeometrie}).
+
+\paragraph{Zielgrößen.}
+Gemessen wird, ob die Pipeline das Fahrzeug findet, ob sie das Kennzeichen findet und
+ob sie es vollständig richtig liest. Jede Stufe wird zunächst für sich ausgewertet,
+anschließend die gesamte Kette vom Bild bis zum gelesenen Kennzeichen. So lässt sich
+erkennen, an welcher Stufe die Erkennung zuerst versagt. Da die Position jedes
+Kennzeichens in den Testbildern bekannt ist, wird das Lesen zusätzlich zweimal
+bewertet: einmal auf dem Ausschnitt aus dieser bekannten Position und einmal auf dem
+Ausschnitt, den die Kennzeichendetektion selbst liefert. Der Unterschied zeigt, wie
+stark ungenaues Finden das Lesen beeinträchtigt. Die verwendeten Metriken sind in
+Abschnitt~\ref{sec:metriken} beschrieben.
+
+\paragraph{Versuchsplan.}
+Die Untersuchung besteht aus zwei Teilen. Zunächst wird jeder Einflussfaktor in
+mehreren Stufen verändert, während die beiden anderen im Ausgangszustand bleiben. Aus
+diesen drei Versuchsreihen werden die Grenzwerte für TF1 bis TF3 bestimmt.
+Anschließend werden alle drei Faktoren gemeinsam in einem gröberen Raster variiert, da
+sie bei einer Drohne gleichzeitig auftreten und sich gegenseitig verstärken können.
+Die genauen Stufen nennt Abschnitt~\ref{sec:simulation}.
+
+\paragraph{Ablauf.}
+Abbildung~\ref{fig:ablauf} zeigt den Ablauf der Untersuchung. Jedes Testbild wird
+gestört, von der Pipeline verarbeitet und das Ergebnis mit der tatsächlichen
+Kennzeichennummer verglichen. Aus den Ergebnissen aller Stufen wird je Teilfrage ein Grenzwert bestimmt
+(Abschnitt~\ref{sec:versuchsdesign}). Diese Grenzwerte werden abschließend über die
+Abbildungsgeometrie in eine maximale Entfernung und Flughöhe umgerechnet
+(Abschnitt~\ref{sec:uebertragung}, Kapitel~\ref{ch:flughoehe}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{abbildungen/abb_4_1_ablauf.png}
+  \caption{Ablauf der Untersuchung}
+  \label{fig:ablauf}
+\end{figure}
 
 \section{Erkennungspipeline als Messinstrument}
 \label{sec:konzept}
@@ -61,7 +113,8 @@
 
 \hinweis{\begin{itemize}
   \item Aus 4.2.3 hierher verschoben (Umbau 11.12.2026): Testmenge nur deutsche
-    Kennzeichen mit manuell erfasstem Klartext. Ziel laut Exposé mindestens
+    Kennzeichen mit manuell erfasster tatsächlicher Kennzeichennummer (Begriff
+    \enquote{Klartext} am 14.12.2026 ersetzt). Ziel laut Exposé mindestens
     100 Kennzeichen (Stand 28.10.: 13), Größe offen nennen. Bei 13 Kennzeichen liegt
     das 95-\%-Konfidenzintervall bei 5/13 zwischen 18 und 65\,\%.
   \item Herkunft der Testbilder, Ausgangsauflösung und Blickwinkel der ungestörten
