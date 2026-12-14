@@ -1,0 +1,196 @@
+% ****************************************************************************
+% Kapitel 4  Methodik
+% ****************************************************************************
+\chapter{Methodik}
+\label{ch:methodik}
+
+\hinweis{Umfang: ca.~7~Seiten à ca.~2.000~Zeichen (Umbau 11.12.2026: Schwerpunkt auf
+  der Messung der Grenzen, Datensätze und Training nach Kap.~\ref{ch:implementierung}
+  verschoben, dort entsprechend mehr Umfang). Einleitender Satz: Dieses Kapitel
+  beschreibt, wie die Grenzen der Kennzeichenerkennung gemessen werden.}
+
+\section{Untersuchungskonzept}
+\label{sec:untersuchungskonzept}
+
+% ----------------------------------------------------------------------------
+% Abschnitt 4.1  (geschrieben 14.12.2026 mit Simon, keine Zitate)
+% Entscheidungen 14.12.2026: Finden je Stufe (Fahrzeug, Kennzeichen) UND
+% Gesamtkette; (4.1 NICHT eigenmaechtig aendern, Simon 14.12.) Teil 1 jeder Faktor einzeln (Grenzwerte TF1-TF3), Teil 2 alle
+% drei Faktoren gemeinsam in groeberem Raster um die Grenzwerte (z. B. 4 Hoehen x
+% 3 Winkel x 3 Unschaerfen, Darstellung als Heatmaps, prueft H3/Leithypothese);
+% Lesen auf Ausschnitt aus bekannter Position vs. Detektor-Ausschnitt (H1).
+% Bekannte Position: Box einmal je Originalbild (Stufe 2 auf ungestoertem Bild,
+% manuell geprueft), bei jeder Stoerung mit derselben Transformation umgerechnet.
+% ----------------------------------------------------------------------------
+
+Ziel der Untersuchung ist es, für jeden der drei Einflussfaktoren den Punkt zu
+bestimmen, ab dem ein Kennzeichen nicht mehr zuverlässig gefunden oder gelesen wird.
+Dazu dient ein kontrolliertes Bildexperiment. Ausgangspunkt sind Bodenaufnahmen
+deutscher Pkw-Kennzeichen mit bekannter Zeichenfolge
+(Abschnitt~\ref{sec:testdaten}). Diese Aufnahmen werden gezielt so verändert, wie es
+die Drohnenperspektive bewirken würde (Abschnitt~\ref{sec:simulation}). Der Vorteil
+dieses Vorgehens ist, dass jeder Faktor unabhängig von den anderen eingestellt werden
+kann und alle Versuchsstufen dieselben Kennzeichen enthalten. Unterschiede in den
+Ergebnissen lassen sich so gezielt dem jeweils veränderten Faktor zuordnen. Bei
+realen Flügen können sich Entfernung, Blickwinkel und Unschärfe dagegen gleichzeitig
+verändern, wodurch sich ihre einzelnen Einflüsse nur schwer voneinander trennen lassen.
+
+\paragraph{Einflussgrößen.}
+Aus den Teilfragen ergeben sich drei Einflussgrößen. Für TF1 ist das die Höhe des
+Kennzeichens in Pixeln, für TF2 der Blickwinkel zwischen Kamera und Kennzeichen und
+für TF3 die Stärke der Unschärfe. Die Kennzeichenhöhe in Pixeln wird anstelle der
+Auflösung des Gesamtbilds verwendet, weil sie unmittelbar beschreibt, wie groß das
+Kennzeichen im Bild abgebildet wird. Über die Abbildungsgeometrie lässt sie sich bei
+bekannten Kameraparametern, bekannter Schildhöhe und bekanntem Blickwinkel in eine
+Entfernung umrechnen
+(Abschnitt~\ref{subsec:abbildungsgeometrie}).
+
+\paragraph{Zielgrößen.}
+Gemessen wird, ob die Pipeline das Fahrzeug findet, ob sie das Kennzeichen findet und
+ob sie es vollständig richtig liest. Jede Stufe wird zunächst für sich ausgewertet,
+anschließend die gesamte Kette vom Bild bis zum gelesenen Kennzeichen. So lässt sich
+erkennen, an welcher Stufe die Erkennung zuerst versagt. Da die Position jedes
+Kennzeichens in den Testbildern bekannt ist, wird das Lesen zusätzlich zweimal
+bewertet: einmal auf dem Ausschnitt aus dieser bekannten Position und einmal auf dem
+Ausschnitt, den die Kennzeichendetektion selbst liefert. Der Vergleich zeigt, in
+welchem Umfang die Genauigkeit der Kennzeichenlokalisierung das anschließende Lesen
+beeinflusst. Die verwendeten Metriken sind in
+Abschnitt~\ref{sec:metriken} beschrieben.
+
+\paragraph{Versuchsplan.}
+Die Untersuchung besteht aus zwei Teilen. Zunächst wird jeder Einflussfaktor in
+mehreren Stufen verändert, während die beiden anderen im Ausgangszustand bleiben. Aus
+diesen drei Versuchsreihen werden die Grenzwerte für TF1 bis TF3 bestimmt.
+Anschließend werden alle drei Faktoren gemeinsam in einem gröberen Raster variiert.
+Dadurch wird untersucht, ob und in welchem Umfang sich die Einflussfaktoren gegenseitig
+verstärken und wie sich die zuvor bestimmten Grenzwerte unter kombinierten Bedingungen
+verschieben.
+Die genauen Stufen nennt Abschnitt~\ref{sec:simulation}.
+
+\paragraph{Ablauf.}
+Abbildung~\ref{fig:ablauf} zeigt den Ablauf der Untersuchung. Jedes Testbild wird
+gestört, von der Pipeline verarbeitet und das Ergebnis mit der tatsächlichen
+Kennzeichennummer verglichen. Aus den Ergebnissen der einzelnen Versuchsreihen werden
+die Grenzwerte für das Finden und das vollständige Lesen bestimmt
+(Abschnitt~\ref{sec:versuchsdesign}). Abschließend wird anhand der ermittelten
+Grenzwerte und der Abbildungsgeometrie bestimmt, bis zu welcher Entfernung und
+Flughöhe eine gegebene Drohnenkamera unter den untersuchten Bedingungen eine
+zuverlässige Kennzeichenerkennung ermöglicht
+(Abschnitt~\ref{sec:uebertragung}, Kapitel~\ref{ch:flughoehe}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{abbildungen/abb_4_1_ablauf.png}
+  \caption{Ablauf der Untersuchung}
+  \label{fig:ablauf}
+\end{figure}
+
+\section{Erkennungspipeline als Messinstrument}
+\label{sec:konzept}
+
+\hinweis{\begin{itemize}
+  \item ENTSCHIEDEN 14.12.2026 (ersetzt alle Punkte zur Segmentierung unten): Stufe~3 ist
+    segmentierungsfrei (Zeichenfolge ohne Zeichensegmentierung, z.\,B. CRNN [50]), Training
+    komplett neu und nur mit echten Aufnahmen (Stufe~3 mit echten deutschen Kennzeichen).
+    Testbilder echte Bodenaufnahmen (nicht generiert), alle drei Stufen gemessen, danach
+    Praxistest (echter Flug).
+  \item Umbau 11.12.2026: Die Pipeline wird nicht als eigener Beitrag entwickelt, sondern
+    dient als Messinstrument. Hier nur Aufbau und Begründung (ca.~1,5~Seiten).
+    Datensätze und Training stehen jetzt in Abschnitt~\ref{sec:datensaetze}
+    und~\ref{sec:training}.
+  \item Stufe~1: Fahrzeugdetektion (YOLO26n), Stufe~2: Kennzeichendetektion
+    (YOLO26n), Stufe~3: Segmentierung + Zeichen-CNN + Syntaxprüfung
+  \item Aus dem gestrichenen Abschnitt 3.2: mehrstufiger Aufbau als etabliert begründen,
+    Beleg Laroca 2021 [2] und Safran [22]; erst Fahrzeug, dann Kennzeichen [48].
+    Mehrstufigkeit erlaubt getrennte Auswertung von Finden und Lesen (TF1--TF3);
+    Fehlerfortpflanzung (Abschnitt~\ref{sec:alpr}) ist der Grund für die stufenweise
+    Auswertung in Kap.~\ref{ch:ergebnisse}.
+  \item Aus 2.3.2 verschoben: Begründung für einstufige Detektoren in Stufe~1
+    und~2 -- kurze Verarbeitungszeit für die Auswertung von Videobildern
+    (Geschwindigkeit/Genauigkeit: [32, Abb.~6.31], [16, Tab.~1]), trotz bekannter
+    Schwäche bei kleinen Objekten (Abschnitt~\ref{sec:drohnenperspektive}).
+  \item Stufe~3 ist segmentierungsbasiert, Abschnitt~\ref{sec:alpr} nennt
+    segmentierungsfreie Verfahren als verbreitet: kurz begründen, warum hier
+    segmentiert wird. Quellen: Safran 2024 [22] (eigenes kleines CNN für Zeichen),
+    LeCun 1998 [18], Laroca 2021 [2]
+  \item Entschieden 11.12.2026: Video-Tracking und Mehrheitsentscheid kommen in der
+    Arbeit nicht vor (für TF1--TF3 irrelevant, Versuche laufen auf Einzelbildern).
+  \item Hier Abbildung einfügen: \enquote{Aufbau der dreistufigen
+    Erkennungspipeline}
+\end{itemize}}
+
+\section{Testdaten}
+\label{sec:testdaten}
+\label{subsec:testkennzeichen}
+
+\hinweis{\begin{itemize}
+  \item Aus 4.2.3 hierher verschoben (Umbau 11.12.2026): Testmenge nur deutsche
+    Kennzeichen mit manuell erfasster tatsächlicher Kennzeichennummer (Begriff
+    \enquote{Klartext} am 14.12.2026 ersetzt). Ziel laut Exposé mindestens
+    100 Kennzeichen (Stand 28.10.: 13), Größe offen nennen. Bei 13 Kennzeichen liegt
+    das 95-\%-Konfidenzintervall bei 5/13 zwischen 18 und 65\,\%.
+  \item Herkunft der Testbilder, Ausgangsauflösung und Blickwinkel der ungestörten
+    Aufnahmen (= Referenzzustand der Simulation).
+  \item Duplikatprüfung Train/Test nach Laroca 2023 [27] (Roboflow-Daten enthalten
+    viele LIP-Kennzeichen): Testkennzeichen dürfen nicht im Training vorkommen.
+  \item Erzeugung der Trainingsdaten (synthetische Zeichen) steht in
+    Abschnitt~\ref{subsec:synthdaten}.
+\end{itemize}}
+
+\section{Simulation der Einflussgrößen}
+\label{sec:simulation}
+
+\hinweis{\begin{itemize}
+  \item Begründung der gewählten Stufen und Grenzen der Simulation (Simulation statt
+    realer Flugversuche, vgl. Abschnitt~\ref{sec:abgrenzung})
+  \item Stufen laut Exposé: 6--28~px Kennzeichenhöhe, \ang{0}--\ang{70},
+    Kombinationen mit geringer Auflösung (die JPEG-Stufen 95--10 aus dem Exposé
+    entfallen)
+\end{itemize}}
+
+\subsection{Auflösung}
+\label{subsec:sim-aufloesung}
+
+\hinweis{Herunterskalieren auf definierte Kennzeichenhöhen in Pixeln (TF1).
+  Interpolationsverfahren nennen.}
+
+\subsection{Blickwinkel}
+\label{subsec:sim-blickwinkel}
+
+\hinweis{\begin{itemize}
+  \item Perspektivische Stauchung um $\cos\theta$ in definierten Winkelschritten
+    (Geometrie: Abschnitt~\ref{subsec:abbildungsgeometrie}) (TF2)
+  \item Blickwinkel laut Exposé per Homographie (perspektivisch), Test vom 28.10.
+    nutzte noch eine affine Näherung: angleichen oder begründen
+\end{itemize}}
+
+\subsection{Unschärfe}
+\label{subsec:sim-unschaerfe}
+
+\hinweis{TF3 (entschieden 10.12.2026): nur Gauß- und Bewegungsunschärfe
+  ($\sigma \approx L/\sqrt{12}$), Störungsmodelle hier kurz mit Quelle einführen
+  ([7], [15] fehlt noch als Datei). Keine JPEG-Stufen, kein Rauschen, keine
+  Witterung.}
+
+\section{Auswertung und Definition von Zuverlässigkeit}
+\label{sec:versuchsdesign}
+
+\hinweis{\begin{itemize}
+  \item Kriterien laut Exposé: Finden Recall $\geq 95$\,\%, Lesen Exact Match
+    $\geq 90$\,\%, jeweils untere Grenze des 95-\%-Wilson-Intervalls [19] (PDF fehlt
+    noch). Zusätzlich relatives Kriterium: höchstens 10~Prozentpunkte Verlust gegenüber
+    ungestört
+  \item \enquote{Zuverlässig} vor der endgültigen Auswertung festlegen (Finden und
+    Lesen getrennt)
+  \item Leithypothese und H1--H3 aus dem Exposé operationalisieren, H2 per McNemar [20]
+    ($\alpha = 0{,}05$)
+  \item Getrennte Bewertung jeder Stufe und der Gesamtpipeline
+\end{itemize}}
+
+\section{Übertragung auf Entfernung und Flughöhe}
+\label{sec:uebertragung}
+
+\hinweis{Neu (Umbau 11.12.2026): nur kurz beschreiben, dass die ermittelte
+  Mindest-Kennzeichenhöhe in Pixeln über die Abbildungsgeometrie
+  (Abschnitt~\ref{subsec:abbildungsgeometrie}) in Entfernung und Flughöhe umgerechnet
+  wird. Rechnung und Beispiele in Kap.~\ref{ch:flughoehe}.}

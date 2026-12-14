@@ -1,0 +1,89 @@
+% Einzelne Formulierungsvorschläge, nicht als ganzes Kapitel einbinden.
+% Vor Übernahme Quellenschlüssel aus literatur_vorschlaege.bib ergänzen
+% und die beschriebenen Messungen mit dem tatsächlich umgesetzten Verfahren abgleichen.
+
+% 1.2 Leitfrage
+\begin{quote}
+  \emph{Unter welchen Kombinationen von Kennzeichenhöhe im Bild,
+  Blickwinkel und Unschärfe kann die untersuchte Pipeline einzeilige
+  deutsche Pkw-Kennzeichen zuverlässig finden und vollständig lesen?
+  Welche Grenzen für Schrägentfernung und Flughöhe lassen sich daraus
+  für eine gegebene Kamerakonfiguration ableiten?}
+\end{quote}
+
+% 3.2 Mokayed, ersetzt insbesondere die Aussage zur fehlenden Aufschlüsselung.
+Mokayed et~al.\ untersuchen die Detektion von Kennzeichen in Drohnenbildern.
+Für einen Teilversuch mit 500 Bildern variieren sie die Aufnahmedistanz
+bei festem Winkel und den Winkel bei fester Distanz. In der Distanzreihe
+sinkt der Recall von \qty{95,2}{\percent} im Bereich von 1 bis 3\,m auf
+\qty{79,8}{\percent} im Bereich von 5 bis 7\,m. Für die Winkelreihe
+berichten sie ebenfalls abnehmende Werte. Ob die Zeichenfolge vollständig
+gelesen wird, untersuchen sie nicht~\cite[S.~52, Tab.~5]{mokayed2021}.
+
+% 3.3 Auflösung. Der Abstract von [52] weicht von den Tabellen ab.
+Bugeja et~al.\ berichten für die Detektion von Verkehrsobjekten über
+mehrere Bildauflösungen hinweg vergleichsweise geringe Änderungen von
+\acs{mAP} und Recall. Bei der Texterkennung auf Kennzeichenausschnitten
+nimmt die Leistung dagegen deutlich ab~\cite[S.~134460 und~134477, Tab.~13]{bugeja2025}.
+Die Detektionswerte beschreiben andere Objektklassen als das Kennzeichen.
+Ein direkter Vergleich von Kennzeichendetektion und Texterkennung am
+selben Objekt ist damit nur eingeschränkt möglich.
+
+In der Einzelbildauswertung von Nascimento et~al.\ liest das Modell
+GP\_LPR \qty{2,2}{\percent} der niedrig aufgelösten Kennzeichen
+vollständig richtig. Mit vorgeschalteter Super-Resolution durch PLNET
+oder LCDNet steigt der Anteil auf jeweils \qty{29,9}{\percent}%
+~\cite[Tab.~2, Spalte \enquote{All}]{nascimento2025}.
+Die Auswertung mehrerer Bilder desselben Fahrzeugs stellt einen eigenen
+Versuchsaufbau dar~\cite[Tab.~3]{nascimento2025}.
+
+% 3.4 Forschungslücke, nach Aufnahme der beiden ergänzenden Arbeiten
+Barer et~al.\ untersuchen bei der Parkraumüberwachung, wie sich Flughöhe
+und Abstand zur Parkfläche auf die Erkennung auswirken~\cite{barer2021parking}.
+Ai et~al.\ berücksichtigen bei der Flugwegplanung unter anderem
+Detektionskonfidenz, Pixelfläche und Aufnahmewinkel%
+~\cite[Abschn.~2.3.5]{ai2026uav}.
+Für die vorliegende Arbeit bleibt die Frage offen, wie sich das Auffinden
+und das vollständige Lesen desselben Kennzeichens bei kontrollierter
+Variation von Pixelhöhe, Blickwinkel und Unschärfe unterscheiden.
+Dazu werden beide Aufgaben mit derselben Pipeline ausgewertet und die
+Ergebnisse über ein Kameramodell auf konkrete Aufnahmesituationen übertragen.
+
+% 4.1 Versuchsaufbau, wenn sowohl Simulation als auch Flug stattfinden
+Die Untersuchung verbindet ein kontrolliertes Bildexperiment mit einem
+Praxistest. Im Bildexperiment werden Kennzeichen mit bekannter Zeichenfolge
+und bekannten Eckpunkten erzeugt. Variiert werden die Höhe des abgebildeten
+Kennzeichens in Pixeln, der vertikale Blickwinkel und die Unschärfe.
+Die Simulation erfasst die Kennzeichendetektion und das Lesen.
+Im Praxistest wird zusätzlich die vorgelagerte Fahrzeugdetektion
+einbezogen. Um Abweichungen zwischen Simulation und Flug einordnen zu
+können, werden die realen Bilder auch ab der Kennzeichendetektion
+ausgewertet.
+
+% 4.5 Definitionen, falls genau diese Auswertung implementiert wird
+Jedes Referenzkennzeichen wird höchstens einer Detektion zugeordnet.
+Ein Treffer setzt eine \acs{IoU} von mindestens \num{0.5} voraus.
+Für die gemeinsame Auswertung von Detektion und Lesen gilt ein
+Kennzeichen als korrekt erkannt, wenn es gefunden wurde und die
+normalisierte Zeichenfolge vollständig mit der Referenz übereinstimmt.
+Fehlende Detektionen und ausbleibende Lesungen zählen als Misserfolg.
+Um den Einfluss der Ausschnittwahl zu untersuchen, wird zusätzlich auf
+der Teilmenge der gefundenen Kennzeichen die Lesung des Referenzausschnitts
+mit der Lesung des Detektorausschnitts verglichen.
+
+% 7. Modell, nur für vertikale Schilder bei frontalem Azimut und zentraler Projektion
+Für einen festen Depressionswinkel $\theta$ und eine vorgegebene
+Unschärfe $u$ bezeichnet $N_{\min}(\theta,u)$ die kleinste nach dem
+Auswertungskriterium akzeptierte \emph{projizierte} Kennzeichenhöhe
+in Pixeln. Sie wird für das Finden und das vollständige Lesen getrennt
+bestimmt. Mit der Höhe der Kennzeichenmitte $h_{\mathrm{KZ}}$ über der
+Fahrbahn folgt aus Gleichung~\eqref{eq:schraeg} näherungsweise
+\begin{align}
+  D_{\max}(\theta,u) &=
+  \frac{f_{\mathrm{px}} H_{\mathrm{KZ}}\cos\theta}{N_{\min}(\theta,u)},\\
+  h_{\mathrm{Kamera,max}}(\theta,u) &=
+  h_{\mathrm{KZ}} + D_{\max}(\theta,u)\sin\theta .
+\end{align}
+Erfüllt keine untersuchte Pixelhöhe das Kriterium, lässt sich für diese
+Bedingung keine belastbare Grenze angeben. Das Maximum der Kamerahöhe
+wird nur über zulässige und untersuchte Winkel gebildet.

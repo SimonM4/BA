@@ -2,7 +2,7 @@
 
 ## Regeln
 - Nummer = Dateipräfix in C:\BA\Quellen = `shorthand` in LaTeX/literatur.bib = Zitat [n] im Text. Nummern NIE ändern, auch nicht bei gestrichenen Quellen.
-- Nächste freie Nummer: **61**. (Shen 2026 vorgemerkt, PDF fehlt) Neue Quellen immer hinten anfügen.
+- Nächste freie Nummer: **66**. (Shen 2026 vorgemerkt, PDF fehlt) Neue Quellen immer hinten anfügen.
 - Neue Quelle in literatur.bib → sofort PDF herunterladen (`NN_Autor_Jahr_Kurztitel.pdf`), Eintrag hier ergänzen, Nummer oben hochzählen.
 - Nur Quellen zitieren, deren Datei vorhanden ist (Simon zitiert nur, was er selbst einsehen kann).
 - Preprint im Ordner, aber Verlagsfassung zitiert → abweichende Seitenzählung, deshalb nach Abschnitt/Tabelle zitieren, nicht nach Seite.
@@ -27,11 +27,11 @@
 | 12 | Colomina & Molina 2014 | ✅ | colomina2014 | – | 2.1.1, Kap. 7 |
 | 13 | Johnson 1958 | ❌ | – | – | 4.6, 8.1 |
 | 14 | IEC 62676-4:2014 | ❌ | – | – | 4.6, 8.1 |
-| 15 | Gonzalez & Woods 2018 | ❌ | – | – | 4.5 |
+| 15 | Gonzalez & Woods 2018 | ❌ | gonzalez2018 | – | 4.5 |
 | 16 | Redmon 2016 (YOLO) | ✅ | redmon2016 | 2.3.2, 2.3.3, 2.5 | 3.3 |
 | 17 | Jocher 2026 (YOLO26) | ✅ | jocher2026 | 2.3.3 | – |
 | 18 | LeCun 1998 | ✅ | lecun1998 | 2.3.1 | – |
-| 19 | Wilson 1927 | ❌ | – | – | 4.6, Kap. 6 |
+| 19 | Wilson 1927 | ❌ | wilson1927 | – | 4.6, Kap. 6 |
 | 20 | McNemar 1947 | ✅ | – | – | 4.6, Kap. 6 |
 | 21 | Levenshtein 1966 | ❌ ⏸ | – | – | ersetzt durch 43 |
 | 22 | Safran 2024 | ✅ | – | – | 3.2 |
@@ -62,16 +62,22 @@
 | 47 | Du 2013 | ✅ | du2013 | – | 3.1 |
 | 48 | Laroca 2018 | ✅ | laroca2018 | – | 3.1, 3.2 |
 | 49 | Anagnostopoulos 2008 | ✅ | anagnostopoulos2008 | – | 3.1 |
-| 50 | Shi 2017 (CRNN) | ✅ | – | – | 3.2 |
+| 50 | Shi 2017 (CRNN) | ✅ | shi2015 | – | 3.2 |
 | 51 | Li 2019 | ✅ | – | – | 3.1, 3.2 |
 | 52 | Nascimento 2025 | ✅ | nascimento2025 | 3.3 | 3.4 |
 | 53 | Wojcik 2025 (LPLC) | ✅ | – | – | 3.4 |
 | 54 | Arth 2007 (Embedded DSP) | ✅ | – | – | 3.1 oder 3.3, 8.1 |
 | 55 | Silva & Jung 2017 (SIBGRAPI) | ✅ | silva2017 | 3.3 | 3.1, 3.3 |
 | 56 | Xie 2018 (MD-YOLO) | ✅ | xie2018 | 3.3 | 3.1 |
+| 57 | Ismail 2025 (ALPR In-the-Wild) | ✅ | ismail2025 | 3.1 | 3.1 |
 | 58 | Fakhrurroja 2023 (Tello-Drohne) | ✅ | fakhrurroja2023 | 3.2, 3.3 | 3.3 |
 | 59 | Tan 2026 (Drohne, Radweg) | ✅ | tan2026 | 3.2, 3.3 | 3.3 |
 | 60 | ZainEldin 2026 (Drohne, 10 m) | ✅ | zaineldin2026 | 3.2 | – |
+| 61 | Ai 2026 (Erkennbarkeitsraum, Drohnenplanung) | ✅ | ai2026uav | – | 3.2, 8.1 |
+| 62 | Barer 2021 (Drohne, Parkraum) | ✅ | barer2021parking | – | 3.2, 8.1 |
+| 63 | Gong 2024 (LPBlur) | ✅ | gong2024 | – | 3.4, 4.5 |
+| 64 | Chabok 2013 (UAV-Bewegung) | ✅ | chabok2013 | – | 3.4, 4.5 |
+| 65 | Zhao 2018 (Bewertungsmethodik LPR) | ✅ | zhao2018 | 3.3 | 3.3 |
 
 ## Offene Punkte
 - [36] wird seit 09.12.2026 für Abb. 2.4 zitiert („nach [36]“), aber Autor:in, Datum und PDF fehlen. Seite war für Claude nicht abrufbar → Simon speichert sie als PDF.
@@ -453,3 +459,39 @@
 - Datei: ❌ fehlt, SPIE Digital Library (h_da-Zugang).
 - Literatur: Z. Shen, Y. Fang, C.-T. Wei, P. Zhou, Z. Hong, W. Lin, „Structure-aware motion deblurring and perspective rectification for real-time lightweight UAV license plate recognition“, Proc. SPIE 14176 (CVCI 2026), doi:10.1117/12.3109333.
 - Laut Abstract (APIT-2026-Programm): DeblurGANv2, keypoint-basierte Perspektivkorrektur, CRNN/CTC, 3000 UAV-Bilder, 85,0 % Genauigkeit, 74,6 % Recall, 21 FPS auf Jetson Xavier NX, keine Flughöhen. Geminis „86,2 % mit RT-DETR + Restormer + SATRN“ nicht belegt.
+
+### [61] Ai 2026 – Erkennbarkeitsraum und Flugbahnplanung für Drohnen
+- Datei: ✅ 61_Ai_2026_Recognition-Feasible-Space_UAV_Planning.pdf (Verlagsfassung Frontiers, Open Access, 24 S.)
+- bib: ai2026uav · zitiert: nein
+- Literatur: Y. Ai, L. Zhang, X. Liao, S. Cheng, H. Ding, Y. Li, X. Shi, L. Shen, „Recognition-feasible-space-driven adaptive potential-field planning for UAVs under imaging and visibility constraints“, Frontiers in Physics, vol. 14, Art. 1960371, 2026, doi:10.3389/fphy.2026.1960371.
+- Gefunden über: Prüfbericht 14.12.2026 (Abgrenzung der Neuheit, Abschn. 2.3.5).
+- Inhalt: NOCH NICHT GEPRÜFT. Laut Prüfbericht: reale Aufnahmen, Geometrie, Detektionskonfidenz, Pixelfläche und Winkel für die Flugwegplanung (Abschn. 2.3.5). Vor dem Zitieren Seiten/Abschnitte gegen das PDF prüfen.
+- Nutzung: 3.2/8.1 (Abgrenzung: Flugbahnplanung statt Grenzwertermittlung).
+
+### [62] Barer 2021 – Drohnenbasierte Parkraumüberwachung
+- Datei: ✅ 62_Barer_2021_Drone-Based_Parking_Enforcement.pdf (Konferenzpapier, 6 S., Studierendenprojekt SUNY Binghamton)
+- bib: barer2021parking · zitiert: nein
+- Literatur: S. Barer, L. Benack, J. Congdon, A. Rizopoulos, I. Yuan, Y. Wang, „Drone-Based Parking Enforcement“, Proc. Annual General Donald R. Keith Memorial Conference, West Point, NY, 29.04.2021.
+- Inhalt: Abstract: LPR auf dem Kamerabild einer Quadrokopter-Drohne (DJI Mavic 2 Pro), Datenbank registrierter Fahrzeuge. Testmatrix Flughöhe 5–9 ft und Abstand zur Stellplatzkante 3–10 ft. Beste Kombination 7 ft Höhe und 4 ft Abstand: 85,71 % korrekt erkannte Zeichen, 100 % richtige Zeichenanzahl. Höhere Flughöhen führen zu mehr Nicht-Erkennungen, Erklärung: Verzerrung des Kennzeichens durch den Blickwinkel. Kleine Studierendenarbeit, keine Statistik, nur sehr geringe Höhen.
+- Nutzung: 3.2 (Drohnenstudie mit variierter Flughöhe), 8.1 (nur als Hinweis, kein belastbarer Grenzwert). Seitenzahlen genau gegen PDF prüfen.
+
+### [63] Gong 2024 – LPBlur, Deblurring echter Kennzeichen
+- Datei: ✅ 63_Gong_2024_LPBlur_Realistic_LP_Deblurring_IJCAI.pdf (IJCAI-Verlagsfassung, 9 S., zitiert, Seiten 776–784). Zusätzlich 63_Gong_2024_LPBlur_Realistic_LP_Deblurring.pdf (arXiv v2, Seitenzählung kann abweichen → nach Abschnitt zitieren)
+- bib: gong2024 · zitiert: nein
+- Literatur: H. Gong, Y. Feng, Z. Zhang, X. Hou, J. Liu, S. Huang, H. Liu, „A Dataset and Model for Realistic License Plate Deblurring“, Proc. 33rd IJCAI, 2024, pp. 776–784, doi:10.24963/ijcai.2024/86.
+- Inhalt: Abstract: Bewegungsunschärfe schneller Fahrzeuge macht Kennzeichen unlesbar. Synthetische Unschärfe in bisherigen Datensätzen, deren Wirksamkeit in der Realität unbewiesen ist. LPBlur: 10.288 gepaarte scharfe/unscharfe Bilder (Zwei-Kamera-System, reale Straßenszenen). Modell LPDGAN. Feste Kamera, keine Drohnen.
+- Nutzung: 3.4 (Grenze synthetischer Unschärfe, Bezug zu TF3), 4.5 (Störungsmodelle), 8.2 (Grenzen der Simulation).
+
+### [64] Chabok 2013 – Bewegungsbedingte Verzerrung bei UAV-Aufnahmen
+- Datei: ✅ 64_Chabok_2013_UAV_Motion_Distortions.pdf (Verlagsfassung ISPRS Archives, Open Access, 7 S.)
+- bib: chabok2013 · zitiert: nein
+- Literatur: M. Chabok, „Eliminating and Modelling Non-metric Camera Sensor Distortions Caused by Sidewise and Forward Motion of the UAV“, Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci., vol. XL-1/W2, pp. 73–79, 2013, doi:10.5194/isprsarchives-XL-1-W2-73-2013.
+- Inhalt: Abstract: Bewegung der UAV durch Turbulenz wirkt auf Sensor und Bildgeometrie, Rolling-Shutter-Verzerrung bei SLR-Kameras. Schwerpunkt Photogrammetrie/Kalibrierung, nicht Unschärfe als Erkennungsproblem. Für Bewegungsunschärfe in Pixeln besser ergänzen: Sieberth, Wackrow, Chandler, ISPRS Archives XL-1/W2:361–366, 2013, doi:10.5194/isprsarchives-XL-1-W2-361-2013.
+- Nutzung: 3.4 (Flugbewegung verursacht Bildfehler, TF3), nur als Randbeleg.
+
+### [65] Zhao 2018 – Bewertungsmethodik für Kennzeichenerkennungssysteme
+- Datei: ✅ 65_Zhao_2018_Evaluation_Methodology_LPR_Systems.pdf (Verlagsfassung IET/Wiley über h_da, 11 S.). Die Link-Datei 65_…url ist überflüssig und kann gelöscht werden.
+- bib: zhao2018 · zitiert: 03_stand_der_forschung.tex (3.x)
+- Literatur: Y. Zhao, Z. Yu, X. Li, „Evaluation methodology for license plate recognition systems and experimental results“, IET Intelligent Transport Systems, vol. 12, no. 5, pp. 375–385, 2018, doi:10.1049/iet-its.2017.0138.
+- Inhalt (geprüft 14.12.2026): Abstract: Bilddatenbank für chinesische Kennzeichen und Testprotokoll (LPRST), erste offene Bewertung kommerzieller Systeme. Tab. 1 (Abschn. 2): Datensätze mit je einem veränderten Attribut, u. a. Zeichenhöhe 9–36 px (2.800 Bilder), Perspektivwinkel, Out-of-Focus-Radius 1–10 px (1.000), lineare Bewegungsunschärfe 1–20 px (2.000). Abschn. 3: Testdesign (Ort/Finden und Erkennung getrennt ausgewertet, Abschn. 3.1 Testprinzipien). Abschn. 4: fünf kommerzielle Systeme, Ergebnisse. Nur chinesische Kennzeichen, Bilder synthetisch aus Datenbank erzeugt.
+- Nutzung: 3.3 (TF1 bis TF3, Auswertung nach einzelnen Faktoren), Abgrenzung: andere Kennzeichenformate. Die Zitatstelle „Tab. 1 und Abschn. 3“ in Kapitel 3 passt zu den Inhalten.

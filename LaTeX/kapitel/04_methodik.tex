@@ -15,7 +15,7 @@
 % ----------------------------------------------------------------------------
 % Abschnitt 4.1  (geschrieben 14.12.2026 mit Simon, keine Zitate)
 % Entscheidungen 14.12.2026: Finden je Stufe (Fahrzeug, Kennzeichen) UND
-% Gesamtkette; Teil 1 jeder Faktor einzeln (Grenzwerte TF1-TF3), Teil 2 alle
+% Gesamtkette; (4.1 NICHT eigenmaechtig aendern, Simon 14.12.) Teil 1 jeder Faktor einzeln (Grenzwerte TF1-TF3), Teil 2 alle
 % drei Faktoren gemeinsam in groeberem Raster um die Grenzwerte (z. B. 4 Hoehen x
 % 3 Winkel x 3 Unschaerfen, Darstellung als Heatmaps, prueft H3/Leithypothese);
 % Lesen auf Ausschnitt aus bekannter Position vs. Detektor-Ausschnitt (H1).
@@ -25,23 +25,24 @@
 
 Ziel der Untersuchung ist es, für jeden der drei Einflussfaktoren den Punkt zu
 bestimmen, ab dem ein Kennzeichen nicht mehr zuverlässig gefunden oder gelesen wird.
-Dazu wird ein kontrolliertes Experiment am Bild durchgeführt statt eines Flugversuchs.
-Ausgangspunkt sind Bodenaufnahmen deutscher Kennzeichen, deren tatsächliche
-Kennzeichennummer bekannt ist
+Dazu dient ein kontrolliertes Bildexperiment. Ausgangspunkt sind Bodenaufnahmen
+deutscher Pkw-Kennzeichen mit bekannter Zeichenfolge
 (Abschnitt~\ref{sec:testdaten}). Diese Aufnahmen werden gezielt so verändert, wie es
 die Drohnenperspektive bewirken würde (Abschnitt~\ref{sec:simulation}). Der Vorteil
 dieses Vorgehens ist, dass jeder Faktor unabhängig von den anderen eingestellt werden
 kann und alle Versuchsstufen dieselben Kennzeichen enthalten. Unterschiede in den
-Ergebnissen lassen sich so eindeutig auf den veränderten Faktor zurückführen. Bei
-realen Flügen ändern sich Entfernung, Blickwinkel und Unschärfe dagegen immer
-gleichzeitig.
+Ergebnissen lassen sich so gezielt dem jeweils veränderten Faktor zuordnen. Bei
+realen Flügen können sich Entfernung, Blickwinkel und Unschärfe dagegen gleichzeitig
+verändern, wodurch sich ihre einzelnen Einflüsse nur schwer voneinander trennen lassen.
 
 \paragraph{Einflussgrößen.}
 Aus den Teilfragen ergeben sich drei Einflussgrößen. Für TF1 ist das die Höhe des
 Kennzeichens in Pixeln, für TF2 der Blickwinkel zwischen Kamera und Kennzeichen und
-für TF3 die Stärke der Unschärfe. Die Kennzeichenhöhe in Pixeln wird statt einer
-Bildauflösung verwendet, weil sie unabhängig von Kamera und Bildausschnitt ist und
-sich später direkt in eine Entfernung umrechnen lässt
+für TF3 die Stärke der Unschärfe. Die Kennzeichenhöhe in Pixeln wird anstelle der
+Auflösung des Gesamtbilds verwendet, weil sie unmittelbar beschreibt, wie groß das
+Kennzeichen im Bild abgebildet wird. Über die Abbildungsgeometrie lässt sie sich bei
+bekannten Kameraparametern, bekannter Schildhöhe und bekanntem Blickwinkel in eine
+Entfernung umrechnen
 (Abschnitt~\ref{subsec:abbildungsgeometrie}).
 
 \paragraph{Zielgrößen.}
@@ -51,24 +52,30 @@ anschließend die gesamte Kette vom Bild bis zum gelesenen Kennzeichen. So läss
 erkennen, an welcher Stufe die Erkennung zuerst versagt. Da die Position jedes
 Kennzeichens in den Testbildern bekannt ist, wird das Lesen zusätzlich zweimal
 bewertet: einmal auf dem Ausschnitt aus dieser bekannten Position und einmal auf dem
-Ausschnitt, den die Kennzeichendetektion selbst liefert. Der Unterschied zeigt, wie
-stark ungenaues Finden das Lesen beeinträchtigt. Die verwendeten Metriken sind in
+Ausschnitt, den die Kennzeichendetektion selbst liefert. Der Vergleich zeigt, in
+welchem Umfang die Genauigkeit der Kennzeichenlokalisierung das anschließende Lesen
+beeinflusst. Die verwendeten Metriken sind in
 Abschnitt~\ref{sec:metriken} beschrieben.
 
 \paragraph{Versuchsplan.}
 Die Untersuchung besteht aus zwei Teilen. Zunächst wird jeder Einflussfaktor in
 mehreren Stufen verändert, während die beiden anderen im Ausgangszustand bleiben. Aus
 diesen drei Versuchsreihen werden die Grenzwerte für TF1 bis TF3 bestimmt.
-Anschließend werden alle drei Faktoren gemeinsam in einem gröberen Raster variiert, da
-sie bei einer Drohne gleichzeitig auftreten und sich gegenseitig verstärken können.
+Anschließend werden alle drei Faktoren gemeinsam in einem gröberen Raster variiert.
+Dadurch wird untersucht, ob und in welchem Umfang sich die Einflussfaktoren gegenseitig
+verstärken und wie sich die zuvor bestimmten Grenzwerte unter kombinierten Bedingungen
+verschieben.
 Die genauen Stufen nennt Abschnitt~\ref{sec:simulation}.
 
 \paragraph{Ablauf.}
 Abbildung~\ref{fig:ablauf} zeigt den Ablauf der Untersuchung. Jedes Testbild wird
 gestört, von der Pipeline verarbeitet und das Ergebnis mit der tatsächlichen
-Kennzeichennummer verglichen. Aus den Ergebnissen aller Stufen wird je Teilfrage ein Grenzwert bestimmt
-(Abschnitt~\ref{sec:versuchsdesign}). Diese Grenzwerte werden abschließend über die
-Abbildungsgeometrie in eine maximale Entfernung und Flughöhe umgerechnet
+Kennzeichennummer verglichen. Aus den Ergebnissen der einzelnen Versuchsreihen werden
+die Grenzwerte für das Finden und das vollständige Lesen bestimmt
+(Abschnitt~\ref{sec:versuchsdesign}). Abschließend wird anhand der ermittelten
+Grenzwerte und der Abbildungsgeometrie bestimmt, bis zu welcher Entfernung und
+Flughöhe eine gegebene Drohnenkamera unter den untersuchten Bedingungen eine
+zuverlässige Kennzeichenerkennung ermöglicht
 (Abschnitt~\ref{sec:uebertragung}, Kapitel~\ref{ch:flughoehe}).
 
 \begin{figure}[htbp]
@@ -81,31 +88,62 @@ Abbildungsgeometrie in eine maximale Entfernung und Flughöhe umgerechnet
 \section{Erkennungspipeline als Messinstrument}
 \label{sec:konzept}
 
-\hinweis{\begin{itemize}
-  \item Umbau 11.12.2026: Die Pipeline wird nicht als eigener Beitrag entwickelt, sondern
-    dient als Messinstrument. Hier nur Aufbau und Begründung (ca.~1,5~Seiten).
-    Datensätze und Training stehen jetzt in Abschnitt~\ref{sec:datensaetze}
-    und~\ref{sec:training}.
-  \item Stufe~1: Fahrzeugdetektion (YOLO26n), Stufe~2: Kennzeichendetektion
-    (YOLO26n), Stufe~3: Segmentierung + Zeichen-CNN + Syntaxprüfung
-  \item Aus dem gestrichenen Abschnitt 3.2: mehrstufiger Aufbau als etabliert begründen,
-    Beleg Laroca 2021 [2] und Safran [22]; erst Fahrzeug, dann Kennzeichen [48].
-    Mehrstufigkeit erlaubt getrennte Auswertung von Finden und Lesen (TF1--TF3);
-    Fehlerfortpflanzung (Abschnitt~\ref{sec:alpr}) ist der Grund für die stufenweise
-    Auswertung in Kap.~\ref{ch:ergebnisse}.
-  \item Aus 2.3.2 verschoben: Begründung für einstufige Detektoren in Stufe~1
-    und~2 -- kurze Verarbeitungszeit für die Auswertung von Videobildern
-    (Geschwindigkeit/Genauigkeit: [32, Abb.~6.31], [16, Tab.~1]), trotz bekannter
-    Schwäche bei kleinen Objekten (Abschnitt~\ref{sec:drohnenperspektive}).
-  \item Stufe~3 ist segmentierungsbasiert, Abschnitt~\ref{sec:alpr} nennt
-    segmentierungsfreie Verfahren als verbreitet: kurz begründen, warum hier
-    segmentiert wird. Quellen: Safran 2024 [22] (eigenes kleines CNN für Zeichen),
-    LeCun 1998 [18], Laroca 2021 [2]
-  \item Entschieden 11.12.2026: Video-Tracking und Mehrheitsentscheid kommen in der
-    Arbeit nicht vor (für TF1--TF3 irrelevant, Versuche laufen auf Einzelbildern).
-  \item Hier Abbildung einfügen: \enquote{Aufbau der dreistufigen
-    Erkennungspipeline}
-\end{itemize}}
+\hinweis{Text geschrieben am 14.12.2026 (ca.~1~Seite inkl.\ Abbildung). Entscheidungen:
+  Stufe~3 segmentierungsfrei (nach CRNN), nur echte deutsche Kennzeichen, Syntaxregeln
+  nach FZV als Teil der Pipeline, nur Einzelbilder. Offen: Syntaxregeln im Code umsetzen, Kap.~\ref{ch:implementierung}
+  (Zeichen-CNN, synthetische Zeichendaten) an die Entscheidungen anpassen.}
+
+Die Grenzwerte dieser Arbeit werden mit einer dreistufigen Erkennungspipeline gemessen.
+Die Pipeline ist nicht Gegenstand der Untersuchung, sondern dient als Messinstrument. Die
+ermittelten Grenzwerte gelten daher zunächst für diese Pipeline.
+Abbildung~\ref{fig:pipeline} zeigt ihren Aufbau.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{abbildungen/abb_4_2_pipeline.png}
+  \caption{Aufbau der dreistufigen Erkennungspipeline}
+  \label{fig:pipeline}
+\end{figure}
+
+In Stufe~1 wird das Fahrzeug im Gesamtbild gefunden, in Stufe~2 das Kennzeichen im
+Fahrzeugausschnitt. Beide Stufen nutzen das Modell YOLO26n
+(Abschnitt~\ref{subsec:yolo}). Stufe~3 liest aus dem Kennzeichenausschnitt die
+vollständige Zeichenfolge.
+
+Der mehrstufige Aufbau ist in der Kennzeichenerkennung
+vorherrschend~\cite[S.~11221]{shashirangana2021}. Auch die Suche zuerst nach dem Fahrzeug
+und dann nach dem Kennzeichen ist etabliert~\cite{laroca2018}. Für diese Arbeit ist
+entscheidend, dass sich so das Finden (Stufen~1 und~2) und das Lesen (Stufe~3) getrennt
+messen lassen. Da sich Fehler einer frühen Stufe in die folgenden
+fortpflanzen~\cite[Abschn.~1]{laroca2021}, wird in Kapitel~\ref{ch:ergebnisse} jede Stufe
+einzeln ausgewertet.
+
+In Stufe~1 und~2 werden einstufige Detektoren eingesetzt, weil sie deutlich schneller
+arbeiten als zweistufige~\cites[Tab.~1]{redmon2016}[Abb.~6.31a]{szeliski2022}. Ihre
+Schwäche bei kleinen Objekten~\cite[Abschn.~2.4]{redmon2016} wird in Kauf genommen und bei
+der Bewertung der Ergebnisse berücksichtigt (Abschnitt~\ref{sec:drohnenperspektive}).
+
+Stufe~3 arbeitet segmentierungsfrei, trennt die Zeichen also nicht vorher einzeln, und
+folgt dem Vorbild des CRNN~\cite{shi2015}. Die Segmentierung ist selbst anfällig für
+ungleichmäßige Beleuchtung, Schatten und Rauschen~\cite[Abschn.~1]{laroca2021} und erwies
+sich auch in eigenen Vortests als Hauptfehlerquelle.
+
+Das Ergebnis von Stufe~3 wird anschließend mit dem festen Aufbau deutscher Kennzeichen
+abgeglichen. Das Unterscheidungszeichen besteht aus ein bis drei Buchstaben, die
+Erkennungsnummer aus ein oder zwei Buchstaben und einer Zahl von 1 bis
+9999~\cites[§~9 Abs.~1]{fzv2023}[Anl.~1]{fzv2023}. Widerspricht ein Ergebnis diesem
+Aufbau, werden leicht verwechselbare Zeichen wie 8 und B oder 0 und O getauscht, sofern
+das Ergebnis dadurch gültig wird. Vergleichbare Regeln setzen Silva und Jung sowie Laroca
+et~al.\ ein~\cites[Abschn.~III-D]{silva2017}[Abschn.~3.3]{laroca2021}. Bei Laroca et~al.\
+stieg die mittlere Erkennungsrate durch die Bestimmung des Kennzeichentyps mit solchen
+Regeln von 94,8\,\% auf 96,9\,\%~\cite[Tab.~9]{laroca2021}. Da sich diese Arbeit auf
+deutsche Kennzeichen beschränkt, ist dieses Vorwissen Teil des Messinstruments. Die
+ermittelten Lesegrenzen gelten deshalb für die Pipeline einschließlich dieser Regeln.
+
+Alle Versuche laufen auf Einzelbildern. Verfahren, die mehrere Videobilder kombinieren,
+etwa die Verfolgung eines Fahrzeugs über mehrere Bilder, werden nicht eingesetzt. Die
+Pipeline wird vor Beginn der Versuche nicht mehr verändert. Datensätze und Training
+beschreibt Kapitel~\ref{ch:implementierung}.
 
 \section{Testdaten}
 \label{sec:testdaten}
