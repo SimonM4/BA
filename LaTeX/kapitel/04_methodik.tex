@@ -90,7 +90,12 @@ zuverlässige Kennzeichenerkennung ermöglicht
 
 \hinweis{Text geschrieben am 14.12.2026 (ca.~1~Seite inkl.\ Abbildung). Entscheidungen:
   Stufe~3 segmentierungsfrei (nach CRNN), nur echte deutsche Kennzeichen, Syntaxregeln
-  nach FZV als Teil der Pipeline, nur Einzelbilder. Offen: Syntaxregeln im Code umsetzen, Kap.~\ref{ch:implementierung}
+  nach FZV als Teil der Pipeline, nur Einzelbilder. NEU 16.12.2026: Stufe~3 ist jetzt das vortrainierte
+  fast-plate-ocr (cct-s-v2-global, MIT-Lizenz, Compact Convolutional Transformer nach Hassani
+  et~al.\ 2021, arXiv 2104.05704 -- PDF noch in Quellen ablegen), nachtrainiert mit synthetischen
+  und echten deutschen Kennzeichen. Eigenes CRNN nach Shi erreichte nur 33\,\% exakt (echt) und
+  wird nur in Kap.~5 als Begruendung erwaehnt. Absatz zu Stufe~3 und Kap.~5 entsprechend neu
+  schreiben. Syntaxregeln brachten in beiden Faellen keinen messbaren Gewinn. Offen: Syntaxregeln im Code umsetzen, Kap.~\ref{ch:implementierung}
   (Zeichen-CNN, synthetische Zeichendaten) an die Entscheidungen anpassen.}
 
 Die Grenzwerte dieser Arbeit werden mit einer dreistufigen Erkennungspipeline gemessen.

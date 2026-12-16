@@ -1,0 +1,13 @@
+{
+  "id": "simon1543/ba-stufe3-crnn",
+  "title": "BA Stufe3 CRNN",
+  "code_file": "ba_stufe3_crnn.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": ["simon1543/ba-stufe3-daten"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

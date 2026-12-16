@@ -1,0 +1,55 @@
+Abfrage 16.12.2026 19:37:32,81 
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+simon1543/ba-stufe2-yolo has status "KernelWorkerStatus.COMPLETE"
+Hole Ergebnisse ... 
+'charmap' codec can't encode character '\u2705' in position 5037: character maps to <undefined>
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/BoxF1_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/BoxPR_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/BoxP_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/BoxR_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/args.yaml
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/confusion_matrix.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/confusion_matrix_normalized.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/results.csv
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/results.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/train_batch0.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/train_batch1.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/train_batch2.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/val_batch0_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/val_batch0_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/val_batch1_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/val_batch1_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/val_batch2_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/val_batch2_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/weights/best.pt
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus/weights/last.pt
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/BoxF1_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/BoxPR_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/BoxP_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/BoxR_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/confusion_matrix.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/confusion_matrix_normalized.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/val_batch0_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/val_batch0_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/val_batch1_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/val_batch1_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/val_batch2_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_test/val_batch2_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/BoxF1_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/BoxPR_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/BoxP_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/BoxR_curve.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/confusion_matrix.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/confusion_matrix_normalized.svg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/val_batch0_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/val_batch0_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/val_batch1_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/val_batch1_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/val_batch2_labels.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\runs_stage2/a_plus_val/val_batch2_pred.jpg
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\stage2_meta/data.yaml
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\stage2_meta/meta.csv
+Output file downloaded to kaggle_output\stufe2_yolo_aplus\stage2_meta/zusammenfassung.json
+Ende 

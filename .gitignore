@@ -1,6 +1,8 @@
 # Rohdaten und generierte Datensaetze - zu gross fuer Git,
 # werden ueber die Scripts in Code/ aus den Quellen neu erzeugt
-Daten/
+Daten/*
+!Daten/beschriftung/
+Daten/beschriftung/*.tmp
 
 # Trainings-Outputs (Checkpoints, Logs) - ebenfalls gross
 runs_stage1/
@@ -22,3 +24,12 @@ Tests/
 Quellen/32_Szeliski_2022_Computer_Vision_Buch.pdf
 
 ~$*
+
+# Kaggle-Upload Stufe 3 (Kopien aus Code/ und Daten/, wird neu erzeugt)
+kaggle_upload/stufe3_daten/
+kaggle_upload/stufe2_daten/
+
+# Stufe 3 (fast-plate-ocr): Modelldateien zu gross fuer Git, Berichte/CSVs werden versioniert
+runs_stage3_fpo/**/*.keras
+runs_stage3_fpo/**/*.onnx
+kaggle_output/

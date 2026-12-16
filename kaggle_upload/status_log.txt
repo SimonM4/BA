@@ -1,0 +1,13 @@
+Abfrage 16.12.2026 19:33:42,66 
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+simon1543/ba-stufe3-crnn has status "KernelWorkerStatus.COMPLETE"
+Hole Ergebnisse ... 
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+Output file downloaded to kaggle_output\stufe3_crnn_v1\runs_stage3_crnn/crnn_kaggle_v1/args.json
+Output file downloaded to kaggle_output\stufe3_crnn_v1\runs_stage3_crnn/crnn_kaggle_v1/bericht_echt.json
+Output file downloaded to kaggle_output\stufe3_crnn_v1\runs_stage3_crnn/crnn_kaggle_v1/best.pt
+Output file downloaded to kaggle_output\stufe3_crnn_v1\runs_stage3_crnn/crnn_kaggle_v1/last.pt
+Output file downloaded to kaggle_output\stufe3_crnn_v1\runs_stage3_crnn/crnn_kaggle_v1/results.csv
+Output file downloaded to kaggle_output\stufe3_crnn_v1\runs_stage3_crnn/crnn_kaggle_v1/vorhersagen_echt.csv
+Kernel log downloaded to kaggle_output\stufe3_crnn_v1\ba-stufe3-crnn.log 
+Ende 

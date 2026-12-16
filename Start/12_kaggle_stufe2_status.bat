@@ -1,0 +1,11 @@
+@echo off
+REM Status des Kaggle-Notebooks Stufe 2 abfragen, bei Fertigstellung Ergebnisse holen
+cd /d "%~dp0.."
+set LOG=kaggle_upload\status_log_stufe2.txt
+echo Abfrage %DATE% %TIME% > %LOG%
+kaggle kernels status simon1543/ba-stufe2-yolo >> %LOG% 2>&1
+findstr /i "COMPLETE ERROR CANCEL" %LOG% >nul && (
+  echo Hole Ergebnisse ... >> %LOG%
+  kaggle kernels output simon1543/ba-stufe2-yolo -p kaggle_output\stufe2_yolo_aplus -o >> %LOG% 2>&1
+)
+echo Ende >> %LOG%
