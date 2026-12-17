@@ -1,0 +1,13 @@
+{
+  "id": "simon1543/ba-stufe2-yolo-m",
+  "title": "BA Stufe2 YOLO M",
+  "code_file": "ba_stufe2_yolo_m.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["simon1543/ba-stufe3-daten", "simon1543/ba-stufe2-daten"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

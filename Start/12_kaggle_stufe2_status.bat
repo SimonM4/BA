@@ -6,6 +6,6 @@ echo Abfrage %DATE% %TIME% > %LOG%
 kaggle kernels status simon1543/ba-stufe2-yolo >> %LOG% 2>&1
 findstr /i "COMPLETE ERROR CANCEL" %LOG% >nul && (
   echo Hole Ergebnisse ... >> %LOG%
-  kaggle kernels output simon1543/ba-stufe2-yolo -p kaggle_output\stufe2_yolo_aplus -o >> %LOG% 2>&1
+  kaggle kernels output simon1543/ba-stufe2-yolo -p kaggle_output\stufe2_yolo_aplus_v3 -o >> %LOG% 2>&1
 )
 echo Ende >> %LOG%

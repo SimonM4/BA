@@ -33,3 +33,6 @@ kaggle_upload/stufe2_daten/
 runs_stage3_fpo/**/*.keras
 runs_stage3_fpo/**/*.onnx
 kaggle_output/
+!Daten/testmenge/
+Daten/testmenge/fotos/
+Daten/testmenge/*.tmp
